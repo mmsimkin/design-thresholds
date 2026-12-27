@@ -1,0 +1,19 @@
+name = "design_thresholds"
+version = "0.1.0"
+defaultTargets = ["DesignThresholds"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "DesignThresholds"
+
+[[lean_lib]]
+name = "RefinedAbsorption"
+srcDir = "vendor/refined-absorption"
+leanOptions = { autoImplicit = true, maxHeartbeats = 1600000, maxRecDepth = 8192 }

@@ -1,0 +1,62 @@
+# Hitting times and sharp thresholds for partite and ordinary designs
+
+Fix integers **q > r ≥ 1** and **λ ≥ 1**. Take q parts of size n. Expose the transversal q-blocks in a uniformly random order. With probability tending to one, the first prefix covering every transversal r-face at least λ times already contains a set of distinct blocks covering each such face exactly λ times.
+
+For independent blocks the partite threshold is asymptotic to **r log(n) / n^(q−r)**. In the ordinary model, with n vertices and all q-sets available, the leading coefficient is **r · (q−r)!** along admissible orders. Both models admit a Poisson limit for deficient faces and an explicit critical-window law for designs.
+
+[Full paper (PDF)](paper/design-threshold-sharp.pdf) · [LaTeX](paper/design-threshold-sharp.tex) · [Bibliography](paper/references.bib) · [Proof map](docs/PAPER_MAP.md) · [External inputs](docs/EXTERNAL_INPUTS.md)
+
+## Priority and related work
+
+Dong Yeap Kang, Jaehoon Kim, Hyunwoo Lee and Abhishek Methuku first proved the general hitting-time theorem for ordinary (non-partite) designs, together with the sharp threshold and critical-window law. No priority is claimed here for any result in the ordinary case.
+
+See [*Hitting times for designs in random hypergraphs*](https://github.com/methuku-git-hub/ordinary-designs-lean) ([Palomar 196, version 1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000196&version=1)) and the same authors’ [*Hitting times for resolvable designs in random hypergraphs*](https://github.com/methuku-git-hub/resolvable-designs-lean) ([Palomar 197, version 1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000197&version=1)). In a resolvable design the blocks split into classes, each covering every vertex once. In a transversal design each block takes one vertex from each prescribed part.
+
+## Latin squares
+
+Take q = 3, r = 2 and λ = 1, with n rows, n columns and n symbols. A triple (i, j, a) permits symbol a in cell (i, j). Covering every transversal pair once fills every cell once and uses every symbol exactly once in each row and column. In a uniform ordering of triples, with high probability the first prefix covering all 3n² pairs supports a Latin square. At p = (2 log n + x)/n, the limiting probability is exp(−3 exp(−x)). These are direct specializations. No partial square is prescribed.
+
+## Reading the proof
+
+| Result | Lean declaration in `DesignThresholds` |
+| --- | --- |
+| Sharp thresholds | [`main_theorem : MainTarget`](DesignThresholds/MainTheorem.lean) |
+| Hitting times | [`Process.hitting_theorem : Process.HittingTarget`](DesignThresholds/HittingTheorem.lean) |
+| Critical-window probabilities | [`Process.partite_sharp_window` and `Process.ordinary_sharp_window`](DesignThresholds/HittingTheorem.lean) |
+| Poisson count laws | [`Process.partite_deficient_count` and `Process.ordinary_deficient_count`](DesignThresholds/WindowCounts.lean) |
+| Fixed success levels | [`partite_threshold_level` and `ordinary_threshold_level`](DesignThresholds/Quantile.lean) |
+
+Start with the [faces and design predicate](DesignThresholds/Basic.lean), [Bernoulli law](DesignThresholds/Bernoulli.lean), [threshold specification](DesignThresholds/Targets.lean) and [uniform-order specification](DesignThresholds/Process.lean). The [proof map](docs/PAPER_MAP.md) gives the precise admissibility, limiting probabilities and links for all 16 numbered results. The proofs use direct sampling and existential choices. They give no running-time guarantee.
+
+## Check the formalization
+
+Install [Elan](https://lean-lang.org/install/) and Git. Open the folder containing `lakefile.toml` in VS Code with the Lean 4 extension, or use a terminal in that folder. Keep the [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pinned. The first run needs internet access for dependencies and the Mathlib cache.
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+The project uses Lean 4.28.0 and [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365). The [umbrella module](DesignThresholds.lean) imports the development. [Audit.lean](Audit.lean) checks source coverage and the axiom closures of 608 project modules, including the umbrella, and 242 refined-absorption modules. It allows only `propext`, `Classical.choice` and `Quot.sound`. The cslib-frontier ports are counted within the project modules.
+
+## Build the manuscript
+
+From the repository root, use a full TeX Live installation with pdfLaTeX, BibTeX and latexmk.
+
+```sh
+cd paper
+latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -file-line-error design-threshold-sharp.tex
+```
+
+This produces `paper/design-threshold-sharp.pdf`. The source and `references.bib` contain all manuscript inputs. The [release notes](RELEASE_NOTES.md) summarize version 0.1.0. See [dependency credits and licenses](docs/EXTERNAL_INPUTS.md) for the two source ports and their uses.
+
+## Acknowledgments
+
+Generated by AI at the request of Michael Simkin.
+
+Michael Simkin is affiliated with the Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering at the Hebrew University of Jerusalem, Israel.
+
+Michael Simkin’s research is supported by the Israel Science Foundation (ISF), Beresheet grant 4287/26.
+
+AI generated the mathematical manuscript and was used to develop the Lean proofs, compare the exposition with the declarations and run the checks. Michael Simkin requested the work. The acknowledgments identify the requester and his research support. The manuscript has no author byline. Lean checks the formal declarations. The mathematical exposition and the translation into Lean require separate review.
