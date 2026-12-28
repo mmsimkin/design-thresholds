@@ -1,5 +1,9 @@
-import DesignThresholds.OrdinaryPrecover
-import DesignThresholds.OrdinaryBulk
+module
+
+public import DesignThresholds.OrdinaryPrecover
+public import DesignThresholds.OrdinaryBulk
+
+@[expose] public section
 
 /-! Ordinary §8 geometry after precover, with positive reserve, residual
 admissibility and physical freshness of every eligible main indicator. -/

@@ -1,6 +1,10 @@
-import DesignThresholds.BoxCorrection
-import DesignThresholds.CapacityUnits
-import DesignThresholds.ColumnLoads
+module
+
+public import DesignThresholds.BoxCorrection
+public import DesignThresholds.CapacityUnits
+public import DesignThresholds.ColumnLoads
+
+@[expose] public section
 
 /-! The fixed box list for a single face type. The same indexed copies serve
 all bounded targets with the required vanishing projections. -/

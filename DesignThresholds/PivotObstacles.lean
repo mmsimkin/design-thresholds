@@ -1,5 +1,9 @@
-import DesignThresholds.CleanLink
-import DesignThresholds.ReplacementLoads
+module
+
+public import DesignThresholds.CleanLink
+public import DesignThresholds.ReplacementLoads
+
+@[expose] public section
 
 /-! Counts of actual physical extensions lost to a sparse family of obstacles
 or to the saturation rule. -/

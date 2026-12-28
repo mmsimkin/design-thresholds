@@ -1,4 +1,5 @@
 module
+-- MODIFIED for DesignThresholds via TriangleHT (Lean 4.37.1): reduce embeddings explicitly in transport proofs.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.Absorber17.Theorem
 
@@ -31,7 +32,7 @@ theorem exists_absorber_fresh {q r : ℕ} (hr : 1 ≤ r) (hrq : r < q) {V : Type
     S.equivFin.symm.injective (Subtype.val_injective h)⟩
   have hψS : ∀ i, ψ i ∈ S := fun i => (S.equivFin.symm i).2
   have hrange : ∀ x ∈ S, ∃ i, ψ i = x := fun x hx =>
-    ⟨S.equivFin ⟨x, hx⟩, by simp [ψ]⟩
+    ⟨S.equivFin ⟨x, hx⟩, congrArg Subtype.val (S.equivFin.symm_apply_apply ⟨x, hx⟩)⟩
   have hpre : ∀ e ∈ L, (e.preimage ψ ψ.injective.injOn).map ψ = e := by
     intro e he
     ext x
@@ -66,7 +67,8 @@ theorem exists_absorber_fresh {q r : ℕ} (hr : 1 ≤ r) (hrq : r < q) {V : Type
       · exact Fin.ext h⟩
   have hφ : (Fin.castLEEmb hN).trans φ = ψ.trans Function.Embedding.inl := by
     ext i
-    simp [φ, i.2]
+    change (if h : i.1 < k then Sum.inl (ψ ⟨i.1, h⟩) else Sum.inr i.1) = Sum.inl (ψ i)
+    rw [dite_eq_left i.2]
   refine ⟨gmap φ A', ?_, ?_⟩
   · have h := habs.gmap φ
     change IsAbsorber q r (gmap φ (gmap (Fin.castLEEmb hN) LS)) _ at h
@@ -82,7 +84,8 @@ theorem exists_absorber_fresh {q r : ℕ} (hr : 1 ≤ r) (hrq : r < q) {V : Type
       by_contra h
       apply hno x.1
       refine mem_map.2 ⟨x, hx, ?_⟩
-      simp [φ, h]
+      change (if h : x.1 < k then Sum.inl (ψ ⟨x.1, h⟩) else Sum.inr x.1) = Sum.inr x.1
+      rw [dite_eq_right h]
     change x ∈ vertexSet (gmap (Fin.castLEEmb hN) LS)
     rw [vertexSet_gmap]
     refine mem_map.2 ⟨⟨x.1, hxk⟩, ?_, Fin.ext rfl⟩
@@ -157,11 +160,12 @@ theorem exists_attachedAbsorbers_fresh {q r : ℕ} (hr : 1 ≤ r) (hrq : r < q) 
     obtain ⟨f₀, -, rfl⟩ := mem_gmap.1 hf
     obtain ⟨y, -, hy⟩ := mem_map.1 hn
     cases y with
-    | inl y => simp [tagE] at hy
+    | inl y =>
+      change (Sum.inl y : V ⊕ (Finset (Finset V) × ℕ)) = Sum.inr (W₁, n) at hy
+      contradiction
     | inr y =>
-      simp only [tagE, Function.Embedding.coeFn_mk, Sum.elim_inr, Sum.inr.injEq,
-        Prod.mk.injEq] at hy
-      exact hy.1.symm
+      change (Sum.inr (W, y) : V ⊕ (Finset (Finset V) × ℕ)) = Sum.inr (W₁, n) at hy
+      exact (Prod.mk.inj (Sum.inr.inj hy)).1.symm
   refine ⟨A, fun W' => if h : HasDecomposition q r (A W' ∪ W') then Classical.choose h else ∅,
     fun W' => if h : HasDecomposition q r (A W') then Classical.choose h else ∅, ?_⟩
   refine ⟨fun W' hW' => ?_, fun W' hW' => ?_, fun W₁' hW₁' W₂' hW₂' hne => ?_,

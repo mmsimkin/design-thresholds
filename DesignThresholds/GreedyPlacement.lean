@@ -1,5 +1,9 @@
-import DesignThresholds.ReplacementLoads
-import Mathlib.Tactic.Positivity
+module
+
+public import DesignThresholds.ReplacementLoads
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! Physical greedy embeddings of one bounded replacement pattern in §4. -/
 noncomputable section

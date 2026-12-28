@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteClassDensity
-import DesignThresholds.MaskSizes
+module
+
+public import DesignThresholds.PartiteClassDensity
+public import DesignThresholds.MaskSizes
+
+@[expose] public section
 
 /-! Categorical class sizes and ridge bounds at the scale of a single part. -/
 noncomputable section

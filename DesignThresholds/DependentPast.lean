@@ -1,6 +1,10 @@
-import DesignThresholds.DependentInput
-import DesignThresholds.PrecoverInput
-import DesignThresholds.PartitePrecoverData
+module
+
+public import DesignThresholds.DependentInput
+public import DesignThresholds.PrecoverInput
+public import DesignThresholds.PartitePrecoverData
+
+@[expose] public section
 
 /-! Fixed lists control the main degrees lost to every earlier pivot prefix. -/
 noncomputable section
@@ -34,14 +38,14 @@ theorem ordinary_lists {n q r lam : ℕ} {γ : ℝ} (D : OrdinaryData q r lam n 
     ∀e∈ordinary n r,((lostList (ordinary n q) D.candidates e).card:ℝ)≤
       (r+1:ℕ)*(2:ℝ)^r*γ^(r+1)*(n:ℝ)^(q-r) := by
   intro e he
-  simpa only [mem_ordinary.mp he] using sparse_obstruction (q:=q) e D.candidates (fun _ he=>D.pivot_rank he) (pow_nonneg gp _)
+  simpa only [mem_ordinary.mp he] using! sparse_obstruction (q:=q) e D.candidates (fun _ he=>D.pivot_rank he) (pow_nonneg gp _)
     (D.past_ridge gp Subset.rfl)
 
 theorem partite_lists {n q r lam : ℕ} {γ : ℝ} (D : Precover.Partite.Data q r lam n γ) (qp : 1≤q) (gp : 0≤γ) :
     ∀e∈partite q n r,((lostList (partite q n q) D.candidates e).card:ℝ)≤
       (r+1:ℕ)*(2:ℝ)^r*((q:ℝ)^r*(q*γ^(r+1)))*(n:ℝ)^(q-r) := by
   intro e he
-  simpa only [(mem_partite.mp he).1] using Precover.Partite.sparse_obstruction e D.candidates qp (fun _ he=>D.pivot_rank he)
+  simpa only [(mem_partite.mp he).1] using! Precover.Partite.sparse_obstruction e D.candidates qp (fun _ he=>D.pivot_rank he)
     (mul_nonneg (Nat.cast_nonneg q (α:=ℝ)) (pow_nonneg gp _)) (D.past_ridge gp qp Subset.rfl)
 
 theorem fixed_losses {u a K : ℝ} (up : 0<u) (ap : 0<a) (kp : 0<K) :
@@ -58,7 +62,7 @@ theorem fixed_losses {u a K : ℝ} (up : 0<u) (ap : 0<a) (kp : 0<K) :
     split
     · next yes=>
         obtain ⟨e,he,hit⟩ := yes
-        simpa only [if_pos hit] using single_le_sum (f:=fun i=>if bad x i then w x else 0)
+        simpa only [ite_eq_left hit] using single_le_sum (f:=fun i=>if bad x i then w x else 0)
           (fun i _=>ite_nonneg (nn x hx) le_rfl) he
     · exact sum_nonneg fun i _=>ite_nonneg (nn x hx) le_rfl
   change mass w (U.filter (fun x=>∃e∈F,bad x e))≤_

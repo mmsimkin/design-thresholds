@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.EntropyCandidates
-import DesignThresholds.Shared.EntropyOrder
+module
+
+public import DesignThresholds.Shared.EntropyCandidates
+public import DesignThresholds.Shared.EntropyOrder
+
+@[expose] public section
 
 /-! Finite averages over independent priority assignments in the fixed-cover entropy bound. -/
 noncomputable section
@@ -89,6 +93,7 @@ theorem fiber_sum_eq {L : ℕ} (j : Fin L) (F : Finset (Finset E))
   let hit (π : I → Fin L) (e : E) := Available bd slot (fun x => (π x).val) P e
   have hrow (π : I → Fin L) : priorityCandidates F bd slot π P i = A.filter (hit π) := by
     ext e
+    conv_rhs => rw [Finset.mem_filter]
     simp only [priorityCandidates, A, Finset.mem_filter, and_assoc, hit, Available, Fin.lt_def]
   have hcol (e : E) (he : e ∈ A) : assignments bd slot j P e = T.filter (fun π => hit π e) := by
     ext π

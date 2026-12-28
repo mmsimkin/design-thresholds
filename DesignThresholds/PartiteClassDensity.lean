@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteStrong
-import DesignThresholds.PartiteMaskHost
-import DesignThresholds.MaskSwitch
+module
+
+public import DesignThresholds.PartiteStrong
+public import DesignThresholds.PartiteMaskHost
+public import DesignThresholds.MaskSwitch
+
+@[expose] public section
 
 /-! Positive density of full-demand faces within each physical r-type. -/
 noncomputable section

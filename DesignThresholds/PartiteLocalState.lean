@@ -1,4 +1,8 @@
-import DesignThresholds.PartitePlacementPlan
+module
+
+public import DesignThresholds.PartitePlacementPlan
+
+@[expose] public section
 
 /-! Current local records of the repaired partite physical template and
 uniform estimates for their underlying physical face pools. -/
@@ -45,7 +49,7 @@ theorem copy_degree (geo : StaticGeometry q h n mult orig Y blocks ε) (hn : p.N
     (low : p.lower.saved G P W) (st : CopyStage P G ban Y h (topWidth q h p.M) p.copyL ε z J F) (C : Physical q n) (small : C.card≤h) :
     (∑S∈Y,(signedDegree univ (h+1) (indicator (J S)) C:ℝ))≤p.copyL C.card*ε*(n:ℝ)^(h+1-C.card) := by
   have cap := st.load p.copies (p.large.2.1.trans hn) scale p.positive.le zero_le_one ep.le
-    (fun T ht=>by simpa only [one_mul] using geo.ridgeY T ht) (p.lower.degrees low h le_rfl) C small
+    (fun T ht=>by simpa only [one_mul] using! geo.ridgeY T ht) (p.lower.degrees low h le_rfl) C small
   simpa only [copyOccurrences,degree_levelOccurrences _ _ _ _ _ (empty_subset _),degree,filter_empty,card_empty,zero_add,Nat.cast_sum] using cap
 
 theorem piece_bounds (geo : StaticGeometry q h n mult orig Y blocks ε) (rq : h+1<q) (hn : p.N≤n) (ep : 0<ε) (scale : 1≤ε*n) (inside : X⊆orig)

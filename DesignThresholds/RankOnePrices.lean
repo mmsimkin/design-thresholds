@@ -1,4 +1,8 @@
-import DesignThresholds.RankOneGuard
+module
+
+public import DesignThresholds.RankOneGuard
+
+@[expose] public section
 
 /-! Rank-one parameter order: the auxiliary template and role tolerance
 precede the fixed reserve, while the number of bundles can depend on the

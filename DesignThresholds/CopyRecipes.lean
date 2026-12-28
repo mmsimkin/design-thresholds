@@ -1,4 +1,8 @@
-import DesignThresholds.OrdinaryCopies
+module
+
+public import DesignThresholds.OrdinaryCopies
+
+@[expose] public section
 
 /-! Uniform finite names for signed-copy recipes. A rebuilt site may have a
 different raw integer filling while all retained sites keep the same name type. -/

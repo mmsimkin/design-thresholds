@@ -1,0 +1,275 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Hitting times and sharp thresholds for partite designs, Latin squares and ordinary designs
+  description: >-
+    Fix integers q > r ≥ 1 and λ ≥ 1. In q labelled parts of size n, expose
+    all transversal q-sets in a uniformly random order. With probability
+    tending to one, the first prefix covering every transversal r-set at
+    least λ times contains a set of distinct blocks covering each exactly
+    λ times. For Latin squares, the first prefix covering every row-column,
+    row-symbol and column-symbol pair therefore already supports a square.
+    At independent triple probability (2 log n + x)/n, the probability of
+    a Latin square tends to exp(−3 exp(−x)) for every fixed real x.
+
+    The formalization also gives an independent proof for ordinary designs
+    on n vertices along admissible orders. Dong Yeap Kang, Jaehoon Kim,
+    Hyunwoo Lee and Abhishek Methuku established the ordinary result first.
+    No priority is claimed here for that case.
+
+    Write s = q − r and k = λ − 1. In the partite case put c = 1 and
+    A = binom(q,r). In the ordinary case put c = s! and A = 1/r!.
+    The sharp threshold for independent blocks, including the least
+    probability attaining each fixed success level in (0,1), is asymptotic
+    to c r log(n)/n^s. At p = c (r log n + k log log n + x)/n^s, the
+    number of faces covered fewer than λ times has a Poisson limit of
+    mean μ = A r^k exp(−x)/k!, and the design probability tends to
+    exp(−μ). The count law holds even at inadmissible ordinary orders.
+  authors: [Michael Simkin]
+  responsible_maintainers: [Michael Simkin]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05B05", "05B15", "05C80", "05C65"]
+sources:
+  - title: Hitting times and sharp thresholds for partite and ordinary designs
+    id: https://github.com/mmsimkin/design-thresholds/blob/dccb2dd7f1af21475c385099757abf8ca9fa4429/paper/design-threshold-sharp.pdf
+    location: Theorems 1 and 15, the fixed-level consequence of Theorem 1, and Appendix B.3
+    type: other
+    relationship: other
+    license: CC-BY-4.0
+    note: >-
+      The project's own AI-generated manuscript has no author byline.
+      It records both settings, including this project's transversal result
+      and the Latin-square specialization. The source-based classification
+      of the joint entry reflects the earlier ordinary result below.
+  - title: Hitting times for designs in random hypergraphs
+    authors: [Dong Yeap Kang, Jaehoon Kim, Hyunwoo Lee, Abhishek Methuku]
+    id: https://methuku-git-hub.github.io/papers/hitting-times-designs/
+    type: paper
+    relationship: independently-proves
+    location: Ordinary hitting-time theorem, sharp threshold and critical-window law
+    note: >-
+      Kang, Kim, Lee and Methuku proved these results first. This project
+      gives an independent proof for a complete host and fixed index
+      alongside its transversal theorem. See PALOMAR-2026-12-19-000196 v1. No priority is claimed for the ordinary case.
+  - title: Hitting times for resolvable designs in random hypergraphs
+    authors: [Dong Yeap Kang, Jaehoon Kim, Hyunwoo Lee, Abhishek Methuku]
+    id: https://methuku-git-hub.github.io/papers/hitting-times-resolvable-designs/
+    type: paper
+    relationship: background
+    note: >-
+      PALOMAR-2026-12-19-000197 v1 uses the earlier prescribing lemma.
+      Resolvability requires a partition of the blocks into classes each
+      covering every vertex once. Our partite result prescribes a partition
+      of the vertices and requires each block to meet every part once.
+  - title: "Thresholds for Latin squares and Steiner triple systems: Bounds within a logarithmic factor"
+    authors: [Dong Yeap Kang, Tom Kelly, Daniela Kühn, Abhishek Methuku, Deryk Osthus]
+    id: https://arxiv.org/abs/2206.14472
+    type: paper
+    location: Conjectures 1.13 and 1.14 and the ensuing threshold predictions
+    relationship: background
+    note: The independent sampling results give the predicted leading constants.
+  - title: "Refined Absorption: A New Proof of the Existence Conjecture"
+    authors: [Michelle Delcourt, Luke Postle]
+    id: https://arxiv.org/abs/2402.17855
+    type: paper
+    location: Theorems 1.7 and 2.8
+    relationship: background
+    note: >-
+      The ordinary template uses refined omni-absorption. Both models use
+      the nibble with reserves. The vendored library proves both inputs.
+  - title: Thresholds for (n,q,2)-Steiner Systems via Refined Absorption
+    authors: [Michelle Delcourt, Tom Kelly, Luke Postle]
+    id: https://arxiv.org/abs/2402.17858
+    type: paper
+    relationship: background
+    note: Earlier threshold application of refined absorption and related switching methods.
+  - title: A Short Proof of the Existence of K_q^r-absorbers
+    authors: [Michelle Delcourt, Tom Kelly, Luke Postle]
+    id: https://arxiv.org/abs/2412.09710
+    location: Section 2
+    type: paper
+    relationship: background
+    note: >-
+      The bounded absorber construction includes the anti-clique gadget.
+      The partite proof adds the colouring and rooted support conditions.
+  - title: An upper bound on the number of high-dimensional permutations
+    authors: [Nathan Linial, Zur Luria]
+    id: https://arxiv.org/abs/1106.0649
+    type: paper
+    relationship: background
+    note: Source of the entropy argument adapted to a common covered set.
+  - title: Signed hypergraph designs and diagonal forms for some incidence matrices
+    authors: [R. M. Wilson]
+    location: Designs, Codes and Cryptography 17 (1999), 289–297
+    type: paper
+    relationship: background
+    note: The project proves the required ordinary inclusion lattice statement locally.
+  - title: Explicit constructions of linear-sized superconcentrators
+    authors: [Ofer Gabber, Zvi Galil]
+    id: https://doi.org/10.1016/0022-0000(81)90040-4
+    type: paper
+    relationship: background
+    note: The Gabber–Galil shears give expansion on each level of the partite construction.
+related_formalizations:
+  - id: https://github.com/methuku-git-hub/ordinary-designs-lean/tree/5cfa8c31c6c37b527ba1541de214ee1827c43cb7
+    relationship: independent
+    note: >-
+      Kang, Kim, Lee and Methuku's earlier formalization of the ordinary
+      result, Palomar 196. The two projects give different proofs.
+      DesignThresholds imports no Lean code from this repository.
+  - id: https://github.com/methuku-git-hub/resolvable-designs-lean/tree/a3c373e0e45358c03d18f3d78119b5887f6ffaf3
+    relationship: other
+    note: >-
+      The same authors' resolvable result, Palomar 197, addresses a
+      different condition. It is cited for context only.
+  - id: https://github.com/jtraverso/refined-absorption-lean/tree/eceb8ee216e11e56e85f2b5db337b10e541b8672
+    relationship: builds-on
+    note: >-
+      Juan Pablo Traverso Gianini directed this formalization of
+      Delcourt and Postle's work. The project uses the reserve nibble,
+      refined absorption, bounded absorbers, fractional gadgets and
+      rounding arguments. Of the 242 vendored files, 20 come from
+      the public library and 222 from its source archive. See
+      vendor/refined-absorption/PROVENANCE.md and the formalization
+      note at https://doi.org/10.5281/zenodo.23715622.
+  - id: https://github.com/cslib-community/cslib-frontier/tree/f94cbdcf742ad773666384ac98f30f0ee19763e7
+    relationship: adapts
+    note: >-
+      The Gabber–Galil spectral bound in Appendix A uses proofs by
+      Edward Lockhart and Samuel Schlesinger, with Fourier and shear
+      lemmas by Samuel Schlesinger and Christian Reitwiessner. See
+      vendor/cslib-frontier/PROVENANCE.md for the four source files
+      and the local adaptations.
+  - id: https://github.com/mmsimkin/triangle-decomposition-hitting-time/tree/7009e5a40bae8f6ed95e5d675f3d7fbd8e3ff3a7
+    relationship: adapts
+    note: >-
+      TriangleHT adapted a subset of the earlier public DesignThresholds
+      development. This update brings back Lean 4.37.1 compatibility
+      changes for 54 shared DesignThresholds files and eight vendored
+      RefinedAbsorption files. The triangle decomposition theorem itself
+      plays no role in these proofs.
+automation:
+  methods:
+    - method: other
+      framework: OpenAI ChatGPT
+      models: [Astra 6.3]
+      tool_setup: >-
+        As recorded in the README, ChatGPT in Pro mode developed the
+        mathematical arguments in conversation with Michael Simkin.
+        AI generated the manuscript and produced the Lean formalization,
+        which was completed in Ultra mode.
+      prompting_notes: >-
+        Michael Simkin initiated and directed the investigation, set
+        the mathematical objectives and explored related results in
+        discussion with ChatGPT.
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: >-
+        For the Palomar submission, Codex agents used source searches,
+        Lean elaboration, Lake builds and Python checks to port the
+        development to Lean and Mathlib 4.37.1, prepare Challenge and
+        Solution, compare the statements with the manuscript, and
+        update the audit, documentation and provenance records.
+      prompting_notes: >-
+        Michael Simkin requested a joint presentation of the ordinary
+        and partite results, including Latin squares, with explicit
+        attribution and preservation of the full mathematical scope.
+  notes: >-
+    Project authorship records Michael Simkin's direction and responsibility
+    as maintainer. He attributes discovery of the proofs to AI and has
+    declined a byline on the manuscript. The upstream RefinedAbsorption
+    project credits Harmonic's Aristotle and OpenAI Codex.
+status:
+  scope: >-
+    Hitting times, sharp thresholds, fixed success levels, critical-window
+    probabilities and Poisson laws for deficient faces in both models.
+    The proof counts exclude the eight deliberate Challenge placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DesignThresholds.Registered.hitting_theorem
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: DesignThresholds.Registered.main_theorem
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: DesignThresholds.Registered.partite_threshold_level
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: DesignThresholds.Registered.ordinary_threshold_level
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: DesignThresholds.Registered.partite_sharp_window
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: DesignThresholds.Registered.ordinary_sharp_window
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: DesignThresholds.Registered.partite_deficient_count
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: DesignThresholds.Registered.ordinary_deficient_count
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+fidelity:
+  divergences: >-
+    Every design uses distinct blocks. Partite n is the size of each of
+    q labelled parts. Ordinary n is the total number of vertices, and
+    admissibility requires binom(q−i,r−i) to divide λ binom(n−i,r−i)
+    for every 0 ≤ i < r. The ordinary count law needs no divisibility.
+    The hitting-time theorem tests every prefix of a uniform ordering.
+    Monotonicity and the necessary degree bound turn this into equality
+    of the first times once the full host reaches degree λ.
+    Independent sampling uses a finite sum over all labelled hosts.
+    The threshold bounds hold uniformly in p on the two stated ranges.
+    At any fixed success level in (0,1), the infimum is eventually attained.
+    The count laws give the limiting probability at every fixed nonnegative
+    integer. Latin squares specialize the partite results to q = 3,
+    r = 2 and λ = 1 with rows, columns and symbols as the three parts.
+    No unproved literature assumption is added to the statements.
+review:
+  status: self-assessed
+  notes: >-
+    Codex compared the eight statements with the existing Lean results
+    and the manuscript. The complete build and axiom audits passed, as
+    did local Comparator on precomputed exports, Lean kernel replay,
+    con-ron and NanoDa. These macOS checks do not reproduce Palomar's
+    Linux isolation. Lean checks the formal declarations. Their
+    mathematical interpretation and the informal manuscript remain
+    subject to human review. No independent human verification is claimed.
+acknowledgements: >-
+  Michael Simkin is affiliated with the Einstein Institute of Mathematics and
+  the Rachel and Selim Benin School of Computer Science and Engineering at the
+  Hebrew University of Jerusalem, Israel.
+  Michael Simkin’s research is supported by the Israel Science Foundation
+  (ISF), Beresheet grant 4287/26.

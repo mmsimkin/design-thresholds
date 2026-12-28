@@ -1,4 +1,10 @@
-import DesignThresholds.AbsorberPlacement
+module
+
+public import DesignThresholds.AbsorberPlacement
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Physical absorber records retained across a change of their copy family. -/
 noncomputable section
@@ -72,10 +78,10 @@ theorem repair_absorber_state {n q h w b N faceCap n₀ : ℕ} {X Y forbidden D�
   let oldPat := extraPattern live₀ J₀ before.compact
   let pat := extraPattern live J compact
   have same (t) (ht:t∈seed) : pat t=oldPat t := by
-    simp only [pat,oldPat,extraPattern,dif_pos (kept ht),dif_pos (was ht),compact,dif_pos ht,move_pattern]
+    simp only [pat,oldPat,extraPattern,dite_eq_left (kept ht),dite_eq_left (was ht),compact,dite_eq_left ht,move_pattern]
   have old (t) (ht:t∈seed) : oldPiece (h+1) J t=oldPiece (h+1) J₀ t := congrArg (Finset.biUnion · id) (roots t ht).symm
   have pared := before.placed.retain seed was ((X∪Y).biUnion J) forbidden (copyRows (X∪Y) J) good
-    (fun t ht S hs => by obtain ⟨s₀,s₁,eq⟩ := children t ht S hs; simp only [copyRows,if_pos s₁,if_pos s₀,eq])
+    (fun t ht S hs => by obtain ⟨s₀,s₁,eq⟩ := children t ht S hs; simp only [copyRows,ite_eq_left s₁,ite_eq_left s₀,eq])
     survive
   have base : Stage (h:=h) (w:=b) ((X∪Y).biUnion J) seed forbidden (oldPiece (h+1) J) (copyRows (X∪Y) J)
       pat good B ε before.assign before.weights before.fresh (h+1) :=

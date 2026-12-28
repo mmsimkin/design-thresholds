@@ -1,6 +1,10 @@
-import DesignThresholds.ArmBudget
-import DesignThresholds.PhysicalDegrees
-import DesignThresholds.PartiteStars
+module
+
+public import DesignThresholds.ArmBudget
+public import DesignThresholds.PhysicalDegrees
+public import DesignThresholds.PartiteStars
+
+@[expose] public section
 
 /-! The complete, pre-generated union of all role samples and all unused or
 used arm lists. Forgetting tags still gives independent physical indicators. -/

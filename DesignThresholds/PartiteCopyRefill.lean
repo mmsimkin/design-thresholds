@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteCopySite
+module
+
+public import DesignThresholds.PartiteCopySite
+
+@[expose] public section
 
 /-! Simultaneous partite top-rank copy placement, with the full degree and
 half-budget estimates at every prefix and exact preservation of survivors. -/
@@ -28,7 +32,7 @@ theorem copyOccurs (sites : Finset (Physical q n)) (J : CopiesMap q n) {S : Phys
     {e : Physical q n} (present:e∈J S) (rank:e.card=h+1) : e∈(copyOccurrences h sites J).image Sigma.fst := by
   have pos := single_le_sum (f:=fun T=>(indicator (J T) e).natAbs) (fun _ _=>Nat.zero_le _) inS
   refine mem_image.mpr ⟨⟨e,0⟩,mem_sigma.mpr ⟨mem_powersetCard.mpr ⟨subset_univ _,rank⟩,mem_range.mpr ?_⟩,rfl⟩
-  simpa only [notMem_empty,if_false,zero_add,indicator,if_pos present,Int.natAbs_one] using pos
+  simpa only [notMem_empty,ite_false,zero_add,indicator,ite_eq_left present,Int.natAbs_one] using! pos
 
 theorem CopyStage.load {P z : RecordMap q n} {G : Set (Physical q n)} {ban sites : Finset (Physical q n)}
     {w n₀} {L : ℕ→ℝ} {ε δ₀ ε₀ K α a : ℝ} {J : CopiesMap q n} {F : Grounds q n}

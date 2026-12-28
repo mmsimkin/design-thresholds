@@ -1,5 +1,9 @@
-import DesignThresholds.MaskSwitch
-import DesignThresholds.PartiteSwitch
+module
+
+public import DesignThresholds.MaskSwitch
+public import DesignThresholds.PartiteSwitch
+
+@[expose] public section
 
 /-! Exponential uniformity of the prescribed switch colours on the actual
 part-respecting assignment pool. Every old root is ordered by its own parts. -/

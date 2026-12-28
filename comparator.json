@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DesignThresholds.Registered.hitting_theorem",
+    "DesignThresholds.Registered.main_theorem",
+    "DesignThresholds.Registered.partite_threshold_level",
+    "DesignThresholds.Registered.ordinary_threshold_level",
+    "DesignThresholds.Registered.partite_sharp_window",
+    "DesignThresholds.Registered.ordinary_sharp_window",
+    "DesignThresholds.Registered.partite_deficient_count",
+    "DesignThresholds.Registered.ordinary_deficient_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

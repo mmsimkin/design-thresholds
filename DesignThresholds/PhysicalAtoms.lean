@@ -1,5 +1,9 @@
-import DesignThresholds.PieceBalance
-import DesignThresholds.StaticBatches
+module
+
+public import DesignThresholds.PieceBalance
+public import DesignThresholds.StaticBatches
+
+@[expose] public section
 
 /-! Physical partite faces underlying signed list atoms. Actual atoms are
 in bijection with the fixed guest faces, with one potential positive copy

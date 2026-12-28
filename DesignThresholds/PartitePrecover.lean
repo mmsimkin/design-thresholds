@@ -1,4 +1,8 @@
-import DesignThresholds.PartitePrecoverTrial
+module
+
+public import DesignThresholds.PartitePrecoverTrial
+
+@[expose] public section
 
 /-! The partite precover lemma of §3, conditional only on the robust
 decomposition theorem in the strictly lower ranks. -/
@@ -37,7 +41,7 @@ theorem finished_packing (hr : 1≤r) (rq : r≤q) (np : 0<n) (hg : 0<γ) (unit 
     run.feasible.2,fun _ => run.protects,?_,?_,?_,?_,?_⟩
   · intro e marked
     have past : e∈x.past := done.symm ▸ (mem_union_right _ (D.markedDamaged marked))
-    simpa only [if_pos past] using run.marks marked
+    exact (run.marks marked).trans (ite_eq_left past)
   · intro e pos
     obtain ⟨rank,clean|⟨marked,_⟩⟩ := run.live pos
     · exact ⟨rank,Or.inr (D.finished_support rank (done ▸ clean))⟩

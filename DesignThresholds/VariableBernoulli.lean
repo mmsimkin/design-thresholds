@@ -1,5 +1,9 @@
-import DesignThresholds.Bernoulli
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import DesignThresholds.Bernoulli
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-! Independent thinning on a finite coordinate set with unequal inclusion
 probabilities. Inclusion moments are finite polynomial identities. -/
@@ -29,10 +33,10 @@ theorem expect_contains {R Q : Finset E} (inside : R ⊆ Q) (w : E → ℝ) :
       weight Q H w * (if R ⊆ H then 1 else 0) =
         (∏ e ∈ H, w e) * ∏ e ∈ Q \ H, miss e := by
     by_cases h : R ⊆ H
-    · rw [if_pos h,mul_one]
+    · rw [ite_eq_left h,mul_one]
       unfold weight
       congr 1
-      exact Finset.prod_congr rfl fun e he => (if_neg (fun heR => (Finset.mem_sdiff.mp he).2 (h heR))).symm
+      exact Finset.prod_congr rfl fun e he => (ite_eq_right (fun heR => (Finset.mem_sdiff.mp he).2 (h heR))).symm
     · obtain ⟨e,heR,heH⟩ := Finset.not_subset.mp h
       have zero := Finset.prod_eq_zero (Finset.mem_sdiff.mpr ⟨inside heR,heH⟩) (show miss e = 0 by simp [miss,heR])
       simp [h,zero]

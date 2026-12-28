@@ -1,4 +1,8 @@
-import DesignThresholds.BulkOrdinaryHost
+module
+
+public import DesignThresholds.BulkOrdinaryHost
+
+@[expose] public section
 
 /-! The law and exact first moments of the §2 ordinary construction, using
 physical permitted q-blocks as coordinates and the actual labelled alternatives. -/
@@ -24,7 +28,7 @@ theorem draw {n q r lam : ℕ} (rq : r ≤ q) (m : Face n → ℕ) (Y Z : Finset
     (cap : ∀ f,m f ≤ lam) (w : Face n → ℝ) (wn : ∀ t,0≤w t)
     (off : ∀ t,t ∉ Fractional.blocks q r m Y Z → w t=0)
     (rows : ∀ f∈ordinary n r, ∑ t∈star (ordinary n q) f,w t = Fractional.residual m Y f)
-    {p pAux scale P : ℝ} (hp : 0≤p ∧ p≤1) (ha : 0≤pAux ∧ pAux≤1) (hs : 0≤scale) (pp : 0≤P)
+    {p pAux scale P : ℝ} (hp : 0≤p ∧ p≤1) (ha : 0≤pAux ∧ pAux≤1) (hs : 0 ≤ scale) (pp : 0≤P)
     (budget : ∀ i : host q Z, scale*w i.val+(q.choose r*lam:ℕ)*P ≤ pAux) :
     ∃ W : ActionWeights (Alt (q := q) r m Y Z), MomentData m Y Z W lam p pAux scale P := by
   classical

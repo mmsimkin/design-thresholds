@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteRecord
+module
+
+public import DesignThresholds.PartiteRecord
+
+@[expose] public section
 
 /-! Part-preserving placement of one lower-rank signed successor. Its
 inclusion and marginal identities hold after the private labels are chosen. -/

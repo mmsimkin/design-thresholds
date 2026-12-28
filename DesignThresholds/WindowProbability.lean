@@ -1,7 +1,11 @@
-import DesignThresholds.WindowMoments
-import DesignThresholds.WindowNormalizers
-import DesignThresholds.WindowBinomial
-import DesignThresholds.WindowJoint
+module
+
+public import DesignThresholds.WindowMoments
+public import DesignThresholds.WindowNormalizers
+public import DesignThresholds.WindowBinomial
+public import DesignThresholds.WindowJoint
+
+@[expose] public section
 
 /-! Binomial moments and the Poisson zero probability in the window for regular
 physical stars with codegree at most n^(s-1). -/

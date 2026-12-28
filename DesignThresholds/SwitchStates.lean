@@ -1,6 +1,10 @@
-import DesignThresholds.SwitchHistory
-import DesignThresholds.PlacedStates
-import RefinedAbsorption.Absorber17.Maps
+module
+
+public import DesignThresholds.SwitchHistory
+public import DesignThresholds.PlacedStates
+public import RefinedAbsorption.Absorber17.Maps
+
+@[expose] public section
 
 /-! Indexed physical role and arm blocks in each state of a §6 switch. -/
 noncomputable section
@@ -108,8 +112,8 @@ private theorem state_decomp (sw : Pattern q r A) (on : Bool) :
     simp
   · intro f size
     cases on with
-    | false => simpa using sw.inactive_degree f size
-    | true => simpa [size] using sw.active_degree f size
+    | false => simpa using! sw.inactive_degree f size
+    | true => simpa [size] using! sw.active_degree f size
 
 theorem Visit.state (u : Visit q A n V) (sw : Pattern q r A) (on : Bool) :
     Matching (fun l => (u.row sw l).powersetCard r) (labels sw on) ∧

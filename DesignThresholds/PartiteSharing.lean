@@ -1,5 +1,9 @@
-import DesignThresholds.PartitePoolChance
-import DesignThresholds.PartiteSharingTail
+module
+
+public import DesignThresholds.PartitePoolChance
+public import DesignThresholds.PartiteSharingTail
+
+@[expose] public section
 
 /-! Simultaneous physical loads after embedding the extra labels of each link
 into a single common pool in each part. The unpermuted alphabet is fixed. -/

@@ -1,7 +1,11 @@
-import DesignThresholds.DependentPivot
-import DesignThresholds.DependentTrial
-import DesignThresholds.PivotUniform
-import DesignThresholds.PartitePivotUniform
+module
+
+public import DesignThresholds.DependentPivot
+public import DesignThresholds.DependentTrial
+public import DesignThresholds.PivotUniform
+public import DesignThresholds.PartitePivotUniform
+
+@[expose] public section
 
 /-! One ordinary or partite nonterminal pivot of Proposition 16. The local
 induction input applies to the entire conditional main law. The independent

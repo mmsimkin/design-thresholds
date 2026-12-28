@@ -1,15 +1,21 @@
+module
+
 /-
 Copyright (c) 2026 Christian Reitwiessner. All rights reserved.
 Released under Apache 2.0 license. See vendor/cslib-frontier/LICENSE.
 Authors: Christian Reitwiessner
+
+Modified for Lean 4.37.1 to use the module system and current Mathlib.
 
 Modified for the Lean 4.28 port from cslib-frontier revision
 f94cbdcf742ad773666384ac98f30f0ee19763e7. Source: Shear.lean and ZModProd.lean, retaining the two shears, the two-dimensional
 Fourier transform, Parseval, and their transformation rules.
 -/
 
-import DesignThresholds.GabberGalil.Fourier
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import DesignThresholds.GabberGalil.Fourier
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+
+@[expose] public section
 
 namespace Cslib
 

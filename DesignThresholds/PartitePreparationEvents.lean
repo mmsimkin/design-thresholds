@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteInstallation
-import DesignThresholds.PreparationEvents
+module
+
+public import DesignThresholds.PartiteInstallation
+public import DesignThresholds.PreparationEvents
+
+@[expose] public section
 
 /-! The sampled-degree and conditional arm estimates on the original
 partite installation law, with the entire role/arm union retained. -/

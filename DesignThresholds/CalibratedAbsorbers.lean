@@ -1,5 +1,9 @@
-import DesignThresholds.PhysicalPieces
-import DesignThresholds.StaticAbsBatch
+module
+
+public import DesignThresholds.PhysicalPieces
+public import DesignThresholds.StaticAbsBatch
+
+@[expose] public section
 
 /-! Attach a rooted absorber to each candidate piece. Its source budget counts
 old faces in the whole copy pool at each size below the rank. -/

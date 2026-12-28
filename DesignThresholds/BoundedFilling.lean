@@ -1,7 +1,11 @@
-import DesignThresholds.OrdinaryFilling
-import DesignThresholds.WilsonSquare
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import DesignThresholds.OrdinaryFilling
+public import DesignThresholds.WilsonSquare
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-! A uniform bound on signed multiplicities independent of the names of vertices.
 It follows from finite classification of the bounded incidence matrices and inputs. -/
@@ -42,7 +46,7 @@ private theorem small_solution (rows cols M : ℕ) :
     refine ⟨fun j => z (f.symm j),?_⟩
     intro i
     exact (f.symm.sum_comp (fun j => if m (e.symm i) j then z j else 0)).trans (hz (e.symm i))
-  have valid : solution d (pick d) := by simpa only [pick,dif_pos existsSol] using existsSol.choose_spec
+  have valid : solution d (pick d) := by simpa only [pick,dite_eq_left existsSol] using existsSol.choose_spec
   refine ⟨fun j => pick d (f j),?_,?_⟩
   · intro i
     have eq := valid (e i)
@@ -113,7 +117,7 @@ theorem shorten_filling_uniform {a b oldMax freshMax M : ℕ} :
     simp [incidence]
   have smallY (i : ↥rows) : (y i).natAbs ≤ M := by
     by_cases h : i.val ⊆ O
-    · simpa only [y,extend,if_pos h] using bounded i (Finset.mem_powersetCard.mpr ⟨h,(Finset.mem_powersetCard.mp i.prop).2⟩)
+    · simpa only [y,extend,ite_eq_left h] using bounded i (Finset.mem_powersetCard.mpr ⟨h,(Finset.mem_powersetCard.mp i.prop).2⟩)
     · simp [y,extend,h]
   obtain ⟨c,sol,budget⟩ := short (R := ↥rows) (C := ↥cols) (by simpa [rows] using cap b)
     (by simpa only [Fintype.card_coe] using (Finset.card_le_card sub).trans (cap a)) incidence y smallY existsSol
@@ -124,7 +128,7 @@ theorem shorten_filling_uniform {a b oldMax freshMax M : ℕ} :
   · intro T _ nz
     by_cases h : T ∈ cols
     · exact (Finset.mem_filter.mp h).2
-    · exact (nz (dif_neg h)).elim
+    · exact (nz (dite_eq_right h)).elim
   · have reduce : mass U a (on cols c) = ∑ T ∈ cols, (on cols c T).natAbs :=
       (Finset.sum_subset sub (fun T _ h => by simp [on,h])).symm
     rw [reduce,← Finset.sum_coe_sort]

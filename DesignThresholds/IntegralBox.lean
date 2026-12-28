@@ -1,5 +1,9 @@
-import DesignThresholds.BoxRounding
-import DesignThresholds.BoxSeparation
+module
+
+public import DesignThresholds.BoxRounding
+public import DesignThresholds.BoxSeparation
+
+@[expose] public section
 
 /-! Quantitative passage from real box duality and an integral particular
 solution to a bounded integral solution. The graph-dependent hypotheses

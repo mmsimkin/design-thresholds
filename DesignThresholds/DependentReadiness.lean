@@ -1,4 +1,8 @@
-import DesignThresholds.DependentBulkDraw
+module
+
+public import DesignThresholds.DependentBulkDraw
+
+@[expose] public section
 
 /-! Four physical obstructions control the final packing on a dependent
 main sample. Reserve-side counts only inspect the independent action draw. -/
@@ -59,7 +63,7 @@ theorem readiness_mass {w : X→ℝ} {T : Finset X} (nn : ∀x∈T,0≤w x) (M :
     have raw := readiness_cases bd U face Y roots inside ulive W v pick vBase pickBase disj eligible pos width mult
       hu scale ordMean rLower repair codeg (mark (M x) y) fail
     rcases raw with (((ball|short)|pair)|res)
-    · exact Or.inl (Or.inl (Or.inl (by simpa only [mark_bad,mark_main,mark_aux] using ball)))
+    · exact Or.inl (Or.inl (Or.inl (by simpa only [mark_bad,mark_main,mark_aux] using! ball)))
     · obtain ⟨f,live,small⟩ := short
       exact Or.inl (Or.inl (Or.inr ⟨f,live,by simpa only [sampled_available,repairSample,mark_main,mark_aux] using small⟩))
     · obtain ⟨p,pair,large⟩ := pair

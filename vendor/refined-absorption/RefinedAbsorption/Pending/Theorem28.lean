@@ -1,4 +1,6 @@
 module
+-- TriangleHT change for Lean 4.37.1: update the name and argument order
+-- of Real.exp_natCast_mul in the local lemma bound.
 public import RefinedAbsorption.Pending.Core28
 
 /-!
@@ -155,7 +157,7 @@ theorem thm28_eventually (r : ℕ) {β c Δ₀ : ℝ} (hβ : 0 < β) (hβ1 : β 
   have hT1 : (1 - p) ^ t ≤ Real.exp (-(D ^ α)) := by
     calc (1 - p) ^ t ≤ Real.exp (-p) ^ t :=
           pow_le_pow_left₀ (by linarith) (Real.one_sub_le_exp_neg p) t
-      _ = Real.exp (t * (-p)) := (Real.exp_nat_mul _ t).symm
+      _ = Real.exp (t * (-p)) := (Real.exp_natCast_mul t _).symm
       _ = Real.exp (-(D ^ α)) := by rw [← hpt]; ring_nf
   have hp_le : p ≤ D ^ (2 * α - 1) := by
     show D ^ α / t ≤ D ^ (2 * α - 1)

@@ -1,4 +1,8 @@
-import DesignThresholds.ReserveDamage
+module
+
+public import DesignThresholds.ReserveDamage
+
+@[expose] public section
 
 /-! Coordinate reordering for the physical ridge and hole tests in §7, Lemma 10. -/
 noncomputable section
@@ -111,16 +115,16 @@ theorem finite_damage_named (A : Finset (P → V)) (pattern : Finset (Finset P))
   apply finite_damage_on_reserve A pattern H good L bad pairs root positions S T holes reorder partialHole
     hp hn hκ hV rank (fun t ht => ⟨(geometry t ht).1.le,(geometry t ht).2.1⟩) manyRoots manyLosses witness
   · intro t ht
-    simpa only [reorder,dif_pos ht] using (inj ⟨t,ht⟩).injOn (s := ridgeHoleWords A (S t) (T t) L (holes t))
+    simpa only [reorder,dite_eq_left ht] using (inj ⟨t,ht⟩).injOn (s := ridgeHoleWords A (S t) (T t) L (holes t))
   · intro t ht w hw
     obtain ⟨ridge,lastEq,restEq⟩ := recover ⟨t,ht⟩ w
-    simp only [reorder,partialHole,dif_pos ht,lastEq,restEq]
+    simp only [reorder,partialHole,dite_eq_left ht,lastEq,restEq]
     refine ⟨ridge,?_,?_⟩
     · intro mem
       obtain ⟨i,hi,eq⟩ := Finset.mem_image.mp mem
       exact (Finset.mem_erase.mp hi).1 (placements w (Finset.mem_filter.mp hw).1 eq)
     · rw [← Finset.image_insert,Finset.insert_erase (geometry t ht).2.2.1]
   · intro t ht w hw
-    simpa only [reorder,partialHole,dif_pos ht,(recover ⟨t,ht⟩ w).2.2] using holeDegree t ht w hw
+    simpa only [reorder,partialHole,dite_eq_left ht,(recover ⟨t,ht⟩ w).2.2] using holeDegree t ht w hw
 
 end DesignThresholds.Damage

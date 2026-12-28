@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteMaskHost
-import DesignThresholds.MaskRegular
+module
+
+public import DesignThresholds.PartiteMaskHost
+public import DesignThresholds.MaskRegular
+
+@[expose] public section
 
 /-! Simultaneous near-regularity of the physical transversal rainbow host. -/
 noncomputable section

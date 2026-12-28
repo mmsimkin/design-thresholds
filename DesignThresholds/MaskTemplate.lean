@@ -1,5 +1,9 @@
-import DesignThresholds.ClosureRepair
-import DesignThresholds.CommonRealization
+module
+
+public import DesignThresholds.ClosureRepair
+public import DesignThresholds.CommonRealization
+
+@[expose] public section
 
 /-! Initialize the calibrated dynamic template on the reserve of the same
 physical mask used for role preparation, before the first closure. -/
@@ -10,7 +14,7 @@ open scoped Classical
 
 theorem choose_damage {q h n : ℕ} (rq : h+1≤q) (rn : h+1≤n) (H F : Finset (LowerSet n)) (ρ : ℝ) :
     ∃ D : OrdinaryDamage q h n,D.H=H ∧ D.defects=F ∧ D.ρ=ρ := by
-  obtain ⟨R,_,size⟩ := exists_subset_card_eq (s:=(univ : Finset (Fin q))) (by simpa using rq)
+  obtain ⟨R,_,size⟩ := exists_subset_card_eq (s:=(univ : Finset (Fin q))) (by simpa using! rq)
   obtain ⟨ord,labels⟩ := ordinary_root_orders R size rn
   exact ⟨⟨R,size,ord,labels,H,F,ρ⟩,rfl,rfl,rfl⟩
 

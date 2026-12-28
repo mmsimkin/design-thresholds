@@ -1,6 +1,10 @@
-import DesignThresholds.DynamicAccounting
-import DesignThresholds.DynamicRepair
-import DesignThresholds.DynamicStart
+module
+
+public import DesignThresholds.DynamicAccounting
+public import DesignThresholds.DynamicRepair
+public import DesignThresholds.DynamicStart
+
+@[expose] public section
 
 /-! An ordinary physical template maintained through an arbitrary history
 of admissible deletion batches. All parameters are calibrated at initialization. -/
@@ -26,7 +30,7 @@ variable {s : (Snapshot p original Y blocks ε)} (d : Batch s)
 variable (large : p.order≤n) (pos : 0<ε) (small : ε≤p.tolerance) (scale : 1≤ε*n)
 
 include large pos small scale in
-private theorem possible :
+theorem possible :
     ∃ after : DynamicState p original Y blocks (survivedX s.X d.drops d.retired)
         (s.forbidden∪d.retired) (goodAfter s.good d.drops) ε,
       (∀ t∈s.state.survivors d.drops d.retired,

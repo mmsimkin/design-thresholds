@@ -1,4 +1,5 @@
 module
+-- MODIFIED for DesignThresholds via TriangleHT (Lean 4.37.1): reduce root embeddings explicitly.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.Absorber17.Booster
 public import RefinedAbsorption.Absorber17.Maps
@@ -370,6 +371,7 @@ theorem Qhat_eq {a : Fin q → F} (ha : Function.Injective a) {I : Finset (Fin q
       refine ⟨x.1, hj, ?_⟩
       have h0 : x.2 = 0 := by rw [hx2]; exact (phiI_spec ha hIc).2 _ hj
       simp [gfun, h0, (phiI_spec ha hIc).2 _ hj]
+      rfl
     · right
       obtain ⟨s, hs⟩ := exists_jf hI hj
       have h0 : x.2 ≠ 0 := by rw [hx2]; exact phiI_ne_zero ha hIc hj
@@ -378,6 +380,7 @@ theorem Qhat_eq {a : Fin q → F} (ha : Function.Injective a) {I : Finset (Fin q
   · rintro (⟨i, hi, rfl⟩ | ⟨s, rfl⟩)
     · refine ⟨(i, 0), mem_graphOf.2 ((phiI_spec ha hIc).2 i hi).symm, ?_⟩
       simp [gfun, (phiI_spec ha hIc).2 i hi]
+      rfl
     · refine ⟨(jf q r I s, phiI r a I (jf q r I s)), mem_graphOf.2 rfl, ?_⟩
       rw [gfun_of_ne (phiI_ne_zero ha hIc (jf_notMem hI s))]; rfl
 
@@ -533,12 +536,13 @@ theorem RestZ_indep (hrq : r ≤ q) {a : Fin q → F} (ha : Function.Injective a
     · simp only [gEmb, Function.Embedding.coeFn_mk, gfun, hx, if_true] at hz' ⊢
       rcases mem_union.1 hz' with h1 | h1
       · obtain ⟨i, -, hi⟩ := mem_map.1 h1
-        simp only [rvE, Function.Embedding.coeFn_mk, Sum.inl.injEq, Prod.mk.injEq] at hi
+        change Sum.inl (i, (0 : F)) = (Sum.inl (x.1, phiI r a I x.1) : ZV q F) at hi
         have hxI : x.1 ∈ I := by
           by_contra hxI
-          exact phiI_ne_zero ha hIc hxI hi.2.symm
+          exact phiI_ne_zero ha hIc hxI (Prod.mk.inj (Sum.inl.inj hi)).2.symm
         refine mem_union_left _ (mem_map.2 ⟨x.1, hxI, ?_⟩)
         simp [rvE, (phiI_spec ha hIc).2 _ hxI]
+        rfl
       · obtain ⟨J, -, h2⟩ := mem_biUnion.1 h1
         obtain ⟨s, -, hs⟩ := mem_image.1 h2
         exact absurd hs (by simp [yvF])

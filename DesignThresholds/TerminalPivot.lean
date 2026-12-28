@@ -1,4 +1,8 @@
-import DesignThresholds.PivotInduction
+module
+
+public import DesignThresholds.PivotInduction
+
+@[expose] public section
 
 /-! The final, rank-r pivot of the ordinary precover. A fixed exponential
 tilt handles every demand multiplicity, including a marked face with one copy. -/
@@ -13,7 +17,7 @@ theorem count_moment (Q : Finset E) (p z : ℝ) :
   | insert e Q he ih =>
     rw [expect_insert he]
     have eq := expect_congr (Q := Q) p (X := fun H => z^(insert e H).card) (Y := fun H => z^H.card*z)
-      (by intro H hH; dsimp only; rw [Finset.card_insert_of_notMem (fun hit => he (hH hit)),pow_succ])
+      (by intro H hH; rw [Finset.card_insert_of_notMem (fun hit => he (hH hit)),pow_succ])
     rw [eq,expect_mul_const,ih,Finset.card_insert_of_notMem he,pow_succ]
     ring
 
@@ -28,7 +32,7 @@ theorem underfull {p z : ℝ} (hp : 0≤p) (hp' : p≤1) (hz : 0<z) (hz' : z≤1
   apply (le_div_iff₀ (pow_pos hz _)).mpr
   rw [mul_comm]
   apply tail.trans
-  rw [show -(1-z)*(p*(Q.card:ℝ)) = (Q.card:ℝ)*(-p*(1-z)) by ring,Real.exp_nat_mul]
+  rw [show -(1-z)*(p*(Q.card:ℝ)) = (Q.card:ℝ)*(-p*(1-z)) by ring,Real.exp_natCast_mul]
   apply pow_le_pow_left₀ (add_nonneg (sub_nonneg.mpr hp') (mul_nonneg hp hz.le))
   linarith [Real.add_one_le_exp (-p*(1-z))]
 
@@ -67,7 +71,7 @@ theorem terminal_batch {V : Type*} [DecidableEq V] (S : Finset V) (q r lam : ℕ
   · rw [deg,count]
     by_cases h : marked
     · have := positive h
-      simp only [if_pos h]
+      simp only [ite_eq_left h]
       omega
     · simp [h]
 

@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteRunMachine
+module
+
+public import DesignThresholds.PartiteRunMachine
+
+@[expose] public section
 
 /-! The run spends exactly the arm bundle assigned to each charged face.
 Every recorded arm bit comes from the same physical sample. -/
@@ -36,10 +40,10 @@ theorem trace_step (protect : z.Protected) (L : ℕ) (s : z.Node) (u : Physical 
     let next := (J.exposure M L).advance (s,u) K
     Trace next.1 next.2 F ∧ next.1.failures=(if (J.exposure M L).fails (s,u) K then 1 else 0)+s.failures := by
   by_cases live : (machinePolicy z protect).machine.enabled M s u
-  · simp only [Installation.exposure,live,if_true,true_and]
+  · simp only [Installation.exposure,live,ite_true,true_and]
     cases s with
     | stopped c high =>
-      have eq : (Node.stopped c high : z.Node).pick=none := dif_neg (fun ⟨i⟩=>i.elim)
+      have eq : (Node.stopped c high : z.Node).pick=none := dite_eq_right (fun ⟨i⟩=>i.elim)
       have no := live.1
       simp [machinePolicy,Policy.machine,eq] at no
     | active s =>
@@ -58,19 +62,19 @@ theorem trace_step (protect : z.Protected) (L : ℕ) (s : z.Node) (u : Physical 
         simp only [Policy.machine,machinePolicy,chosen,Option.elim_some]
         cases hit : winner u c.options c.code L K with
         | none =>
-          exact ⟨step_trace protect s i none old (by simp),by simpa [Nat.add_comm] using step_count protect s i none⟩
+          exact ⟨step_trace protect s i none old (by simp),by simpa [Nat.add_comm] using! step_count protect s i none⟩
         | some pair =>
           obtain ⟨l,f⟩ := pair
           have yes := winner_some hit
           have eligible : f∈((Node.active s).root i).options := yes.2.1
-          simp only [Policy.next,Option.some_ne_none,if_false,zero_add]
-          rw [dif_pos eligible]
-          refine ⟨step_trace protect s i (some ⟨f,yes.2.1⟩) old ?_,by simpa using step_count protect s i (some ⟨f,yes.2.1⟩)⟩
+          simp only [Policy.next,Option.some_ne_none,ite_false,zero_add]
+          rw [dite_eq_left eligible]
+          refine ⟨step_trace protect s i (some ⟨f,yes.2.1⟩) old ?_,by simpa using! step_count protect s i (some ⟨f,yes.2.1⟩)⟩
           intro v hv
           obtain rfl : v=⟨f,yes.2.1⟩ := by simpa using hv.symm
           intro x hx
           exact mem_image.mpr ⟨stamp u l x,part (yes.2.2.1 (mem_map_of_mem _ hx)),rfl⟩
-  · simp only [Installation.exposure,live,if_false,false_and,zero_add]
+  · simp only [Installation.exposure,live,ite_false,false_and,zero_add]
     exact ⟨old,trivial⟩
 
 theorem trace_run (protect : z.Protected) (L j : ℕ) (s : z.Node) (u : Physical q n→ℕ)
@@ -102,7 +106,7 @@ theorem done_of_stopped (protect : z.Protected) (s : z.Frame) (u : Physical q n�
   by_contra missed
   have available : Nonempty (Node.active s).Choice := ⟨⟨j,mem_sdiff.mpr ⟨hj,missed⟩⟩⟩
   let i := available.some
-  have eq : (Node.active s).pick=some i := dif_pos available
+  have eq : (Node.active s).pick=some i := dite_eq_left available
   have live := (mem_sdiff.mp i.prop).1
   have ok := s.root_properties live
   apply stopped

@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteClosedPreparation
-import DesignThresholds.PartiteSwitchHistory
-import DesignThresholds.TerminalInstallation
+module
+
+public import DesignThresholds.PartiteClosedPreparation
+public import DesignThresholds.PartiteSwitchHistory
+public import DesignThresholds.TerminalInstallation
+
+@[expose] public section
 
 /-! At a serviced terminal state the physical ticket roots determine the
 balanced packing. The retained role choices and listed arms then activate

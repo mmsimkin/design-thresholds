@@ -1,5 +1,9 @@
-import DesignThresholds.TypeProjection
-import DesignThresholds.PartiteProjection
+module
+
+public import DesignThresholds.TypeProjection
+public import DesignThresholds.PartiteProjection
+
+@[expose] public section
 
 /-! A word restricted to one face type is one physical transversal face.
 Marginal sums count every physical extension once, including on the empty

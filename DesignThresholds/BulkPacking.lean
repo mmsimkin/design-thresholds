@@ -1,5 +1,9 @@
-import DesignThresholds.BulkNibble
-import DesignThresholds.Basic
+module
+
+public import DesignThresholds.BulkNibble
+public import DesignThresholds.Basic
+
+@[expose] public section
 
 /-! Decode an exact labelled packing into the physical multidemands of §2. -/
 noncomputable section

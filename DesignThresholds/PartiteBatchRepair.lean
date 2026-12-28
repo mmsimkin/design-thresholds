@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteBatch
+module
+
+public import DesignThresholds.PartiteBatch
+
+@[expose] public section
 
 /-! Refill all three levels after one actual partite batch, preserving the
 complete signed copies and both physical absorber states at surviving sites. -/
@@ -53,7 +57,7 @@ theorem repair (s : LocalState p orig Y blocks X forbidden G ε) (drops retired 
     have bound (U V : Finset (Physical q n)) : (degree (U∪V) T:ℝ)≤degree U T+(degree V T:ℝ) := by
       exact_mod_cast (show degree (U∪V) T≤degree U T+degree V T by simp only [degree,filter_union];exact card_union_le ..)
     linarith only [bound (base∪X') hold,bound base X',xRidge,pooled,ban T live sz]
-  have ext := fun T ht=>show ((star Y T).card:ℝ)≤1*ε*n by simpa only [one_mul] using s.geo.ridgeY T ht
+  have ext := fun T ht=>show ((star Y T).card:ℝ)≤1*ε*n by simpa only [one_mul] using! s.geo.ridgeY T ht
   obtain ⟨z,J,F,copy,same⟩ := copy_refill P H (p.lower.prior low) ((base∪X')∪hold) Y keep (filter_subset ..) s.geo.extraRank p.copies rq
     (p.large.2.1.trans large) (ds.trans p.copySmall.1) ep (es.trans p.copySmall.2) scale p.positive.le zero_le_one
     (by have := (p.absorbers.placement.positive h).le;linarith) host cBan ext (p.lower.degrees low h le_rfl) _ _ _ saved

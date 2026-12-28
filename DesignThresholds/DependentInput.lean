@@ -1,6 +1,10 @@
-import DesignThresholds.DependentStars
-import DesignThresholds.BulkBallRate
-import DesignThresholds.Robust
+module
+
+public import DesignThresholds.DependentStars
+public import DesignThresholds.BulkBallRate
+public import DesignThresholds.Robust
+
+@[expose] public section
 
 /-! Proposition 16 under the Appendix B exposure condition. Finite weights
 describe the full conditional law of the main physical blocks. The auxiliary

@@ -1,6 +1,10 @@
-import DesignThresholds.ArrivalBands
-import DesignThresholds.UpperSampleBudget
-import DesignThresholds.DependentInput
+module
+
+public import DesignThresholds.ArrivalBands
+public import DesignThresholds.UpperSampleBudget
+public import DesignThresholds.DependentInput
+
+@[expose] public section
 
 /-! Choose the auxiliary and core marks before the first arrival cut.
 The auxiliary coefficient is the one supplied by the dependent theorem. -/

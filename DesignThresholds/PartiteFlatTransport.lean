@@ -1,6 +1,10 @@
-import DesignThresholds.PlacedStates
-import DesignThresholds.PartiteAbsorberRefill
-import DesignThresholds.PartitePieceSystem
+module
+
+public import DesignThresholds.PlacedStates
+public import DesignThresholds.PartiteAbsorberRefill
+public import DesignThresholds.PartitePieceSystem
+
+@[expose] public section
 
 /-! Physical transport through signed copies and two-state absorbers. -/
 noncomputable section
@@ -42,7 +46,7 @@ theorem transport {X live Y blocks forbidden : Finset (Physical q n)} {G : Set (
   have nil : admissible q (h+1) n ∅ := by intro i hi I hI S hS T hT s t;simp [Robust.projection]
   have apart := base.disjoint.mono_left sub
   have atY (f) (hf : f∈Y) : fragment live Y J f=J f := by simp [fragment,hf,show f∉live from fun inc=>disjoint_left.mp apart inc hf]
-  have fixed (f) (hf : f∈live) : fragment live Y J f={f} := if_pos hf
+  have fixed (f) (hf : f∈live) : fragment live Y J f={f} := ite_eq_left hf
   have distinct (f) (_ : f∈live∪Y) (g) (_ : g∈live∪Y) (ne : f≠g) := fragment_disjoint copy (subset_union_right (s₁:=forbidden)) f g ne
   have copyY : Y.biUnion (fragment live Y J)=Y.biUnion J := biUnion_congr rfl atY
   have joint : (live∪Y).biUnion (fragment live Y J)=live∪Y.biUnion J := by
@@ -60,7 +64,7 @@ theorem transport {X live Y blocks forbidden : Finset (Physical q n)} {G : Set (
     exact mem_union_right _ bad
   obtain ⟨T,physical,membership⟩ := physical_of_placed nil rq base live sub (fragment live Y J) (fun S=>(d S).extra)
     (fun S=>(d S).on) (fun S=>(d S).off) fixed distinct absorbers.disjoint safe
-    (fun S hs=>⟨(absorbers.records S hs).inactive,by simpa only [union_comm] using (absorbers.records S hs).active⟩)
+    (fun S hs=>⟨(absorbers.records S hs).inactive,by simpa only [union_comm] using! (absorbers.records S hs).active⟩)
   have eq : T=tickets sites d := by ext x; obtain ⟨S,bit,Q⟩ := x;exact (membership ..).trans mem_tickets.symm
   subst T
   rw [copyY] at physical
@@ -68,7 +72,7 @@ theorem transport {X live Y blocks forbidden : Finset (Physical q n)} {G : Set (
   · rintro ⟨S,bit,Q⟩ hQ
     obtain ⟨hs,hQ⟩ := mem_tickets.mp hQ
     apply (absorbers.records S hs).blocks
-    cases bit <;> simp_all only [Bool.false_eq_true,if_false,if_true,mem_union,true_or,or_true]
+    cases bit <;> simp_all only [Bool.false_eq_true,ite_false,ite_true,mem_union,true_or,or_true]
   · intro f hf
     rcases mem_union.mp hf with ex|y
     · obtain ⟨S,hs,hf⟩ := mem_biUnion.mp ex;exact (absorbers.records S hs).rank hf

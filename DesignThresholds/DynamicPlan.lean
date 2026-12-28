@@ -1,7 +1,11 @@
-import DesignThresholds.HierarchyRepair
-import DesignThresholds.CopyRepair
-import DesignThresholds.BatchDiscard
-import DesignThresholds.InstalledTransport
+module
+
+public import DesignThresholds.HierarchyRepair
+public import DesignThresholds.CopyRepair
+public import DesignThresholds.BatchDiscard
+public import DesignThresholds.InstalledTransport
+
+@[expose] public section
 
 /-! A single calibration and complete saved state for ordinary template repairs. -/
 noncomputable section

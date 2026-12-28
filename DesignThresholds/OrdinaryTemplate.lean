@@ -1,5 +1,9 @@
-import DesignThresholds.LocalAbsorber
-import RefinedAbsorption.Faithful2024.Section1
+module
+
+public import DesignThresholds.LocalAbsorber
+public import RefinedAbsorption.Faithful2024.Section1
+
+@[expose] public section
 
 /-! Ordinary abstract template, using the refined omni-absorber of Delcourt and Postle. -/
 namespace DesignThresholds.Template

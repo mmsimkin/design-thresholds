@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteTicketPrices
-import DesignThresholds.VisitIndex
+module
+
+public import DesignThresholds.PartiteTicketPrices
+public import DesignThresholds.VisitIndex
+
+@[expose] public section
 
 /-! Partite attempted-generation counts, with persistent charges for
 cancelled tickets as well as the last unpublished repair batch. -/

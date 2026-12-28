@@ -1,9 +1,13 @@
-import DesignThresholds.Shared.GreedyDrift
-import DesignThresholds.Shared.Extraction
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Order.Interval.Finset.Fin
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import DesignThresholds.Shared.GreedyDrift
+public import DesignThresholds.Shared.Extraction
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Order.Interval.Finset.Fin
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Nat.Choose.Basic
+
+@[expose] public section
 
 /-! The nonexceptional candidates, their distinct blocking slots and their exact
 finite-priority availability counts in the entropy argument of Lemma 6. -/

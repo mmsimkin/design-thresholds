@@ -1,5 +1,9 @@
-import DesignThresholds.BulkScale
-import DesignThresholds.Targets
+module
+
+public import DesignThresholds.BulkScale
+public import DesignThresholds.Targets
+
+@[expose] public section
 
 /-! Explicit categorical rates on physical blocks in the ordinary packing. -/
 noncomputable section

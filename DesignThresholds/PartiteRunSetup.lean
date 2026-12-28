@@ -1,7 +1,11 @@
-import DesignThresholds.PartiteTicketSafety
-import DesignThresholds.PartiteTicketAccount
-import DesignThresholds.PartiteClosedTickets
-import DesignThresholds.PartitePhysicalCascade
+module
+
+public import DesignThresholds.PartiteTicketSafety
+public import DesignThresholds.PartiteTicketAccount
+public import DesignThresholds.PartiteClosedTickets
+public import DesignThresholds.PartitePhysicalCascade
+
+@[expose] public section
 
 /-! Partite runtime configuration and no-refusal prices. -/
 noncomputable section

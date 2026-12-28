@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteCompression
+module
+
+public import DesignThresholds.PartiteCompression
+
+@[expose] public section
 
 /-! Exact row counts after adjoining a current or parent label to each link
 block. Each projection in the remaining parts uses the same embedding for all

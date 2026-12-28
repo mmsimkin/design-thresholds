@@ -1,4 +1,8 @@
-import DesignThresholds.PrecoverTrace
+module
+
+public import DesignThresholds.PrecoverTrace
+
+@[expose] public section
 
 /-! Residual support and marked or protected faces along the entire actual
 ordinary precover history. -/
@@ -65,7 +69,7 @@ theorem live (run : Run D x) {e : Finset (Fin n)} (pos : residual (x.restriction
     refine ⟨rank,?_⟩
     by_cases hit : S⊆e
     · have left := b.through e (mem_ordinary.mpr rank) hit
-      have both : S=e ∧ S∈D.marked := by by_contra no; exact pos (left.trans (if_neg no))
+      have both : S=e ∧ S∈D.marked := by by_contra no; exact pos (left.trans (ite_eq_right no))
       obtain ⟨rfl,marked⟩ := both
       exact Or.inr ⟨marked,by simp⟩
     · rcases prior with clean|⟨marked,earlier⟩

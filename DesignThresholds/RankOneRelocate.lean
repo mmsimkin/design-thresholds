@@ -1,4 +1,8 @@
-import DesignThresholds.RankOneRepair
+module
+
+public import DesignThresholds.RankOneRepair
+
+@[expose] public section
 
 /-! Relocate only auxiliary singleton vertices that have become forbidden.
 Every changed candidate is charged to a moved vertex through the bounded

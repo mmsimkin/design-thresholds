@@ -1,4 +1,8 @@
-import DesignThresholds.DynamicPlan
+module
+
+public import DesignThresholds.DynamicPlan
+
+@[expose] public section
 
 /-! Initialization of the same physical state used for every ordinary repair. -/
 noncomputable section

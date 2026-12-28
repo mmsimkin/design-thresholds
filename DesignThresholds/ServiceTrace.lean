@@ -1,4 +1,8 @@
-import DesignThresholds.RolePreparation
+module
+
+public import DesignThresholds.RolePreparation
+
+@[expose] public section
 
 /-! Persistent histories of successful placements in independently serviced roles. -/
 noncomputable section
@@ -64,7 +68,7 @@ theorem global (s : ServiceTrace p faces row) {k : ℕ} (width : ∀ w∈s.visit
   refine ⟨u.trans (add_le_add p.small (by exact_mod_cast small)),?_⟩
   have per (i : I) : ((host \ Pruning.support (s.current i)).card:ℝ)≤(ν*N+C*s.visits.length)*D := by
     have req : (traceRequests row s.visits i).card≤s.visits.length := by
-      simpa only [List.length_map] using (s.visits.map (fun w=>row w i)).toFinset_card_le
+      simpa only [List.length_map] using! (s.visits.map (fun w=>row w i)).toFinset_card_le
     exact ((p.service i (mem_univ _)).missing (s.state i)).trans
       (mul_le_mul_of_nonneg_right (add_le_add le_rfl (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr req) cp)) dp)
   have all := Nat.cast_le (α:=ℝ).mpr (card_biUnion_le (s:=univ) (t:=fun i=>host \ Pruning.support (s.current i)))

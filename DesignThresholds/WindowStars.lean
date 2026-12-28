@@ -1,5 +1,9 @@
-import DesignThresholds.LowStars
-import DesignThresholds.PivotSample
+module
+
+public import DesignThresholds.LowStars
+public import DesignThresholds.PivotSample
+
+@[expose] public section
 
 /-! Exact finite factorial-moment inputs in the critical window. -/
 noncomputable section

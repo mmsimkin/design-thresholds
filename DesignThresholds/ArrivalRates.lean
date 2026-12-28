@@ -1,4 +1,8 @@
-import DesignThresholds.ArrivalGeometry
+module
+
+public import DesignThresholds.ArrivalGeometry
+
+@[expose] public section
 
 /-! Rates for the exceptional low faces in the actual early and late levels. -/
 noncomputable section

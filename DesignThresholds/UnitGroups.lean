@@ -1,4 +1,8 @@
-import DesignThresholds.CopyPartitions
+module
+
+public import DesignThresholds.CopyPartitions
+
+@[expose] public section
 
 /-! The two partitions of the unit occurrences of an integer filling. -/
 namespace DesignThresholds.Template.Copies

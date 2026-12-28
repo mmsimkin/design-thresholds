@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteLift
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
+module
+
+public import DesignThresholds.PartiteLift
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Complete signed partite fillings with a bounded list and rooted support
 (Appendix A, bounded rooted fillings). -/
@@ -24,7 +28,9 @@ private theorem mass_sub {X : Type*} (a b : X →₀ ℤ) : mass (a-b) ≤ mass 
   classical
   rw [mass_on (a-b) Finsupp.support_sub,mass_on a (Finset.subset_union_left (s₂ := b.support)),
     mass_on b (Finset.subset_union_right (s₁ := a.support)),← Finset.sum_add_distrib]
-  exact Finset.sum_le_sum (fun x _ => by simpa only [Finsupp.sub_apply,sub_eq_add_neg,abs_neg] using abs_add_le (a x) (-(b x)))
+  exact Finset.sum_le_sum (fun x _ => by
+    rw [sub_apply, sub_eq_add_neg]
+    simpa only [abs_neg] using abs_add_le (a x) (-(b x)))
 
 theorem mass_push {X Y : Type*} (f : X → Y) (a : X →₀ ℤ) : mass (Finsupp.mapDomain f a) ≤ mass a := by
   classical
@@ -33,11 +39,11 @@ theorem mass_push {X Y : Type*} (f : X → Y) (a : X →₀ ℤ) : mass (Finsupp
     _ ≤ ∑ y ∈ a.support.image f, ∑ x ∈ a.support, if f x = y then |a x| else 0 := by
       apply Finset.sum_le_sum
       intro y _
-      simp only [Finsupp.mapDomain,Finsupp.sum,Finsupp.finset_sum_apply,Finsupp.single_apply]
+      simp only [Finsupp.mapDomain,Finsupp.sum,_root_.sum_apply,Finsupp.single_apply]
       apply (Finset.abs_sum_le_sum_abs ..).trans_eq
       apply Finset.sum_congr rfl
       intro x _
-      split <;> simp
+      by_cases h : y = f x <;> simp [h, eq_comm (a := f x)]
     _ = _ := by
       rw [Finset.sum_comm]
       change _ = ∑ x ∈ a.support, |a x|
@@ -50,7 +56,7 @@ theorem marginal_self {I : Finset K} {b : SignedRows K V} (typed : ∀ t ∈ b.s
     marginal I b = b := by
   unfold marginal
   conv_rhs => rw [← Finsupp.mapDomain_id (v := b)]
-  apply Finsupp.mapDomain_congr
+  apply Finsupp.mapDomain_congr rfl
   intro t ht
   apply Finset.filter_true_of_mem
   intro x hx
@@ -178,7 +184,7 @@ theorem rooted_boundary_filling (A : Finset K) (r : ℕ) (Z : SignedRows K V) {M
   refine ⟨F,?_,?_,by simpa only [Finset.card_powersetCard] using cost⟩
   · rw [inclusion_eq_marginals r (fun t ht => (support t ht).1),Finset.sum_congr rfl proj]
     ext u
-    simp only [Finsupp.finset_sum_apply,slice,Finsupp.filter_apply,Finset.sum_ite_eq]
+    simp only [_root_.sum_apply,slice,Finsupp.filter_apply,Finset.sum_ite_eq]
     by_cases hu : u ∈ Z.support
     · simp [(shape u hu).1]
     · simp [Finsupp.notMem_support_iff.mp hu]

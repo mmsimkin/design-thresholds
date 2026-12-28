@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteLinkPool
-import DesignThresholds.PartiteStage
+module
+
+public import DesignThresholds.PartiteLinkPool
+public import DesignThresholds.PartiteStage
+
+@[expose] public section
 
 /-! Interpreting the common-pool experiment as actual embedded filling lists. -/
 
@@ -49,8 +53,8 @@ theorem project_shuffle (L : (ι → O ⊕ V) → ℕ) (s : Draw ι V) (S : Fins
   intro y _
   have eq := test_iff S u (relabel s y)
   by_cases h : fits (testOf S u) (relabel s y)
-  · exact (if_pos (eq.mp h)).trans (if_pos h).symm
-  · exact (if_neg (eq.not.mp h)).trans (if_neg h).symm
+  · exact (ite_eq_left (eq.mp h)).trans (ite_eq_left h).symm
+  · exact (ite_eq_right (eq.not.mp h)).trans (ite_eq_right h).symm
 
 theorem fills_shuffle {r : ℕ} (C : Rows ι O ℕ) (L : (ι → O ⊕ V) → ℕ)
     (h : Fills r (pushRows (fun _ => Sum.inl) C) L) (s : Draw ι V) :
@@ -80,8 +84,8 @@ theorem fixed_load (L : (ι → O ⊕ V) → ℕ) (s : Draw ι V) {t : Test ι O
     · have inc : i∈fresh t := mem_filter.mpr ⟨mem_univ _,w,ht⟩
       exact (notMem_empty i (h ▸ inc)).elim
   by_cases yes : agrees t b
-  · rw [if_pos yes,if_pos (eq.mpr yes)]
-  · rw [if_neg yes,if_neg (eq.not.mpr yes)]
+  · rw [ite_eq_left yes,ite_eq_left (eq.mpr yes)]
+  · rw [ite_eq_right yes,ite_eq_right (eq.not.mpr yes)]
 
 theorem current_count (L : (ι → O ⊕ V) → ℕ) (S : Finset ι) (u : S → O) :
     oldCount L (testOf S (fun j => (Sum.inl (u j):O⊕V))) = project S L (fun j => .inl (u j)) := by

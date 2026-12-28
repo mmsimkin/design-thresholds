@@ -1,6 +1,10 @@
-import DesignThresholds.MarkedCoordinates
-import DesignThresholds.FreeCoordinates
-import DesignThresholds.LowResidual
+module
+
+public import DesignThresholds.MarkedCoordinates
+public import DesignThresholds.FreeCoordinates
+public import DesignThresholds.LowResidual
+
+@[expose] public section
 
 /-! Conditioning on the entire low-face set is equivalent to degree
 inequalities only on the free core, after all marks on low stars are fixed. -/

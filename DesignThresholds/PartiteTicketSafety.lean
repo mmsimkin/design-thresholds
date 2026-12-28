@@ -1,7 +1,11 @@
-import DesignThresholds.PartiteCurrent
-import DesignThresholds.PartiteArmRun
-import DesignThresholds.PartiteClosureRepair
-import DesignThresholds.RankOneArmMachine
+module
+
+public import DesignThresholds.PartiteCurrent
+public import DesignThresholds.PartiteArmRun
+public import DesignThresholds.PartiteClosureRepair
+public import DesignThresholds.RankOneArmMachine
+
+@[expose] public section
 
 /-! Eligibility of every pending physical ticket in a closed partite state.
 The order on its transversal block uses its actual part labels. -/

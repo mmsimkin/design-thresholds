@@ -1,5 +1,9 @@
-import DesignThresholds.BulkExtensions
-import RefinedAbsorption.Boost
+module
+
+public import DesignThresholds.BulkExtensions
+public import RefinedAbsorption.Boost
+
+@[expose] public section
 
 /-! Clean (q+r)-vertex gadgets for weighted ordinary bulk packing.
 Forbidden physical q-blocks are excluded on every q-subset of the gadget. -/

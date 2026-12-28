@@ -1,5 +1,9 @@
-import DesignThresholds.LowSeparation
-import Mathlib.Algebra.Order.Ring.Abs
+module
+
+public import DesignThresholds.LowSeparation
+public import Mathlib.Algebra.Order.Ring.Abs
+
+@[expose] public section
 
 /-! Physical arrival coordinates and the accuracy of their star sizes,
 including the first-order error needed in the critical window. -/

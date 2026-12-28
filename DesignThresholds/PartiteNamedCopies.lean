@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteCopyBalance
-import DesignThresholds.PartiteTopTerms
+module
+
+public import DesignThresholds.PartiteCopyBalance
+public import DesignThresholds.PartiteTopTerms
+
+@[expose] public section
 
 /-! Physical part-preserving signed copies. Each absolute unit of a signed
 row gets an independent set of private coordinates. -/
@@ -22,7 +26,7 @@ variable (O : X↪Fin q×Fin n) (root : Finset (Fin q)) (row : I→Finset X)
 variable (tp : ∀i,(row i).image (fun x=>(O x).1)=root)
 variable (rb : ∀i,Set.InjOn (fun x=>(O x).1) (row i : Set X))
 
-private theorem fixed_inj : Set.InjOn Prod.fst ((fixed root : Finset (Position q)): Set (Position q)) := by
+theorem fixed_inj : Set.InjOn Prod.fst ((fixed root : Finset (Position q)): Set (Position q)) := by
   have eq := face_parts root root root
   exact injOn_of_card_image_eq ((congrArg card eq).trans (card_fixed root).symm)
 
@@ -41,7 +45,7 @@ def color : X⊕(I×Position q)→Fin q := Sum.elim (fun x=>(O x).1) part
 omit [DecidableEq X] [DecidableEq I] in
 theorem emb_part (i : I) (v : Position q) : color O (emb O root row tp rb i v)=v.1 := by
   by_cases fixed : v∈ReservePattern.fixed root
-  · simpa only [emb,placePoint,Function.Embedding.coeFn_mk,dif_pos fixed,color,Sum.elim_inl] using rootMap_part O root row tp rb i ⟨v,fixed⟩
+  · simpa only [emb,placePoint,Function.Embedding.coeFn_mk,dite_eq_left fixed,color,Sum.elim_inl] using rootMap_part O root row tp rb i ⟨v,fixed⟩
   · simp [emb,placePoint,fixed,color,part]
 
 def pieces (pos : I→Bool) (i : I) :=

@@ -1,4 +1,8 @@
-import DesignThresholds.ClosingDamage
+module
+
+public import DesignThresholds.ClosingDamage
+
+@[expose] public section
 
 /-! Carry the cascade certificate and the historical damage observations
 through consecutive adaptive batches and through a putative empty deletion. -/

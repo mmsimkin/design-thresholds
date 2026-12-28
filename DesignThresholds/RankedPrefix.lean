@@ -1,6 +1,10 @@
-import DesignThresholds.ArrivalOrder
-import DesignThresholds.HittingSemantics
-import Mathlib.Data.Finset.Max
+module
+
+public import DesignThresholds.ArrivalOrder
+public import DesignThresholds.HittingSemantics
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 /-! Finite initial segments, whether ranked in the whole host or just
 inside an exposed star. -/

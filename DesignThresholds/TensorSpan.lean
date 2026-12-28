@@ -1,7 +1,11 @@
-import DesignThresholds.TensorLocalSpan
-import DesignThresholds.TensorInteger
-import DesignThresholds.TensorDual
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import DesignThresholds.TensorLocalSpan
+public import DesignThresholds.TensorInteger
+public import DesignThresholds.TensorDual
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-! The bounded graph cycles and endpoint relations span the full real kernel
 of the admissible matrix. The path section is used in every coordinate. -/

@@ -1,4 +1,8 @@
-import DesignThresholds.CopyPairing
+module
+
+public import DesignThresholds.CopyPairing
+
+@[expose] public section
 
 /-! Place separate copies on private labels indexed by the physical occurrence.
 Only the named root is identified with previously assigned labels. -/
@@ -12,7 +16,7 @@ def placePoint (i : I) (e : Finset V) (g : fixed root ≃ e) : Position q ↪ V 
   inj' := by
     intro x y h
     dsimp only at h
-    by_cases hx : x ∈ fixed root <;> by_cases hy : y ∈ fixed root <;> simp only [hx,hy,dif_pos] at h
+    by_cases hx : x ∈ fixed root <;> by_cases hy : y ∈ fixed root <;> simp only [hx,hy,dite_eq_left] at h
     · exact congrArg Subtype.val (g.injective (Subtype.ext (Sum.inl.inj h)))
     · cases h
     · cases h
@@ -57,7 +61,7 @@ theorem named_disjoint {i j : I} (ne : i ≠ j) {e f : Finset V} (g : fixed root
   obtain ⟨v,_,vp⟩ := Finset.mem_map.mp mem
   by_cases vf : v ∈ fixed root
   · simp [placePoint,vf,zf] at vp
-  · simp only [placePoint,Function.Embedding.coeFn_mk,dif_neg vf,dif_neg zf,Sum.inr.injEq,Prod.mk.injEq] at vp
+  · simp only [placePoint,Function.Embedding.coeFn_mk,dite_eq_right vf,dite_eq_right zf,Sum.inr.injEq,Prod.mk.injEq] at vp
     exact ne vp.1.symm
 
 
@@ -72,7 +76,7 @@ private theorem indicator_family_map (p : A ↪ B) (E : Finset (Finset A)) (t : 
 omit [DecidableEq A] in
 private theorem indicator_outside (p : A ↪ B) (E : Finset (Finset A)) (t : Finset B)
     (outside : ¬∃ u : Finset A, u.map p = t) : indicator (familyMap p E) t = 0 :=
-  if_neg (by rintro ht; obtain ⟨u,_,eq⟩ := Finset.mem_map.mp ht; exact outside ⟨u,eq⟩)
+  ite_eq_right (by rintro ht; obtain ⟨u,_,eq⟩ := Finset.mem_map.mp ht; exact outside ⟨u,eq⟩)
 end Image
 
 /-- Physical identities hold at every queried face after an embedding, including

@@ -1,5 +1,9 @@
-import DesignThresholds.BulkCounts
-import DesignThresholds.BulkBallRate
+module
+
+public import DesignThresholds.BulkCounts
+public import DesignThresholds.BulkBallRate
+
+@[expose] public section
 
 /-! Uniform count bounds for the three scalar tests in the bulk matching. -/
 noncomputable section
@@ -33,7 +37,6 @@ theorem available_tilt (R slack : ℝ) (hr : 0 ≤ R) (hs : 0 < slack) :
   have b := mul_le_mul_of_nonpos_left mean (show v-1 ≤ 0 by linarith only [vl])
   have a := mul_le_mul_of_nonneg_right paid xnon
   have c := congrArg (fun x : ℝ => x*Real.log n) prod
-  dsimp only at c
   linarith only [b,a,c,mul_le_mul_of_nonpos_left hz tn]
 
 /-- A fixed θ>0 works for every face whose mean availability is at least

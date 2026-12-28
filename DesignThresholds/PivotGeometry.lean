@@ -1,5 +1,9 @@
-import DesignThresholds.PivotHistory
-import DesignThresholds.TemplateUpdates
+module
+
+public import DesignThresholds.PivotHistory
+public import DesignThresholds.TemplateUpdates
+
+@[expose] public section
 
 /-! The ordinary pivot geometry of §3. All degree estimates count actual
 sets and blocks, including when a pivot is a singleton. -/

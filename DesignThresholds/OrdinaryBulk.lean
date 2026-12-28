@@ -1,6 +1,10 @@
-import DesignThresholds.BulkOrdinaryDraw
-import DesignThresholds.BulkPhysical
-import DesignThresholds.BulkRates
+module
+
+public import DesignThresholds.BulkOrdinaryDraw
+public import DesignThresholds.BulkPhysical
+public import DesignThresholds.BulkRates
+
+@[expose] public section
 
 /-! The ordinary case of the logarithmic bulk packing lemma in §2. -/
 noncomputable section

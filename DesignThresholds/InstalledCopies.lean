@@ -1,5 +1,9 @@
-import DesignThresholds.PhysicalAtoms
-import DesignThresholds.ListSiteBounds
+module
+
+public import DesignThresholds.PhysicalAtoms
+public import DesignThresholds.ListSiteBounds
+
+@[expose] public section
 
 /-! Combine signed copies with the actual singleton guest copies. -/
 noncomputable section
@@ -51,7 +55,7 @@ def installed (G : Network rows X) (rootRank : ∀ a : Atom G,a.1∈partite q n 
         · rfl
       simp [ha,raw,ps]
     · have ex := (work a (by simp [privateAtoms,ha])).2.2.2
-      cases hp : positive G a <;> simpa [ha,raw,hp,signUnit,Pi.sub_def] using ex
+      cases hp : positive G a <;> simpa [ha,raw,hp,signUnit,Pi.sub_def] using! ex
 
 def PlacedCopies.base (z : PlacedCopies G r) := (privateAtoms G).biUnion z.copy
 

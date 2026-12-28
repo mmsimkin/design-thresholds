@@ -1,6 +1,10 @@
-import DesignThresholds.Cascade
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import DesignThresholds.Cascade
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Nat.Choose.Bounds
+
+@[expose] public section
 
 /-! Incidence and dependency charges for the dynamic template in §4.
 Occurrence identifiers distinguish equal blocks issued at different times. -/
@@ -143,6 +147,6 @@ theorem prefix_issuance {T : Type*} (edits : Finset T) (kind : T → ℕ) (r : �
       congr 2
       apply Finset.sum_congr rfl
       intro c hc
-      rw [if_neg (Nat.ne_of_lt (Finset.mem_range.mp hc))]
+      rw [ite_eq_right (Nat.ne_of_lt (Finset.mem_range.mp hc))]
 
 end DesignThresholds.Template

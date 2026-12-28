@@ -1,6 +1,10 @@
-import DesignThresholds.Shared.GreedyCount
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.Linarith
+module
+
+public import DesignThresholds.Shared.GreedyCount
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Finite concentration for an adapted observable on the stopped greedy matching
 experiment in §5. The state can include the entire past and a stopping flag.
@@ -20,7 +24,7 @@ theorem historyExpect_succ {H : Finset E} (live : H.Nonempty) (u : ℕ) (f : Lis
       (H.card:ℝ)⁻¹ * ∑ e ∈ H, historyExpect bd (afterPick bd H e) u (fun l => f (e::l)) := by
   classical
   unfold historyExpect
-  rw [histories, if_pos live, Finset.sum_biUnion, Finset.mul_sum]
+  rw [histories, ite_eq_left live, Finset.sum_biUnion, Finset.mul_sum]
   · apply Finset.sum_congr rfl
     intro e he
     rw [Finset.sum_image (fun _ _ _ _ h => (List.cons.inj h).2), Finset.mul_sum]
@@ -107,7 +111,7 @@ theorem history_mgf {next : S → Finset E → E → S} {X : S → Finset E → 
           rw [← Real.exp_add, Nat.cast_succ]
           congr 1
           ring
-    · simp only [historyExpect, histories, if_neg live, Finset.sum_singleton, historyWeight,
+    · simp only [historyExpect, histories, ite_eq_right live, Finset.sum_singleton, historyWeight,
         cumulative, mul_zero, Real.exp_zero, mul_one]
       exact Real.one_le_exp (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (sq_nonneg _)) hv)
 

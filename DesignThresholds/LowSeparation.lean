@@ -1,4 +1,8 @@
-import DesignThresholds.LowStars
+module
+
+public import DesignThresholds.LowStars
+
+@[expose] public section
 
 /-! The two separation obstructions at the late arrival level.  Counting a
 path prescribes its distinct physical blocks and retains the core tail on
@@ -50,7 +54,7 @@ theorem low_path_probability {d : ℕ} (width : ∀ i,(bd i).card≤d) {B u : �
     by_cases ok : g∈faces ∧ f≠g
     · exact (prob_le_of_imp L _ _ (fun x h=>⟨h.1,h.2.2.2⟩)).trans (pair J few f hf g ok.1 ok.2)
     · have no x : ¬(cylinder J late x ∧ tail f g x) := fun h=>ok ⟨h.2.1,h.2.2.1⟩
-      simp only [prob,if_neg (no _),sum_const_zero]
+      simp only [prob,ite_eq_right (no _),sum_const_zero]
       exact mul_nonneg (prod_nonneg fun i _=>sum_nonneg fun o _=>L.nonneg i o) un
   let reaches (f : F) (x : ∀i,Ω i) :=
     ∃ g, Near bd (sampled late x) f g ∧ ∃ e, Near bd (sampled late x) g e ∧ tail f e x

@@ -1,6 +1,10 @@
-import DesignThresholds.Shared.Extraction
-import Mathlib.Data.Finset.Card
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import DesignThresholds.Shared.Extraction
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-! Greedy repair of exceptional physical faces in the logarithmic bulk packing (§2).
 An installation is indexed by the labelled pivot copy and its physical main block. -/

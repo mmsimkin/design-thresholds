@@ -1,6 +1,10 @@
-import DesignThresholds.DependentPhysicalBalls
-import DesignThresholds.DependentPhysicalPairs
-import DesignThresholds.BulkScale
+module
+
+public import DesignThresholds.DependentPhysicalBalls
+public import DesignThresholds.DependentPhysicalPairs
+public import DesignThresholds.BulkScale
+
+@[expose] public section
 
 /-! The sampled action geometry is ready outside the inverse-power error
 and the explicit event of too few eligible main blocks for repair. -/

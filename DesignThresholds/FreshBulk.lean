@@ -1,6 +1,10 @@
-import DesignThresholds.OrdinaryBulk
-import DesignThresholds.PivotSample
-import DesignThresholds.VariableConcentration
+module
+
+public import DesignThresholds.OrdinaryBulk
+public import DesignThresholds.PivotSample
+public import DesignThresholds.VariableConcentration
+
+@[expose] public section
 
 /-! Transfer of the labelled bulk failure law to a fresh set of main physical
 coordinates, with an independent auxiliary draw on the whole physical host. -/
@@ -18,7 +22,7 @@ theorem expect_mask (Q : Finset E) (P : E→Prop) [DecidablePred P] (p : ℝ) (X
   | @insert e Q off ih =>
     rw [expect_insert off,filter_insert]
     by_cases keep : P e
-    · rw [if_pos keep,if_pos keep,Bernoulli.expect_insert (fun h => off (mem_filter.mp h).1),ih,ih]
+    · rw [ite_eq_left keep,ite_eq_left keep,Bernoulli.expect_insert (fun h => off (mem_filter.mp h).1),ih,ih]
     · simp [keep,ih]
 
 theorem expect_constant_rate (Q : Finset E) (p : ℝ) (X : Finset E→ℝ) :

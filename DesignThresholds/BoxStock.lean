@@ -1,4 +1,8 @@
-import DesignThresholds.TypeShapes
+module
+
+public import DesignThresholds.TypeShapes
+
+@[expose] public section
 
 /-! The finite rank-by-rank box stock supplies every allowable signed
 target before the complementary coordinates are placed. -/

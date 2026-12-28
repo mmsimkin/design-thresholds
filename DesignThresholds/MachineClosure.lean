@@ -1,7 +1,11 @@
-import DesignThresholds.SwitchMachine
-import DesignThresholds.ClosingOverload
-import DesignThresholds.ClosureRepair
-import DesignThresholds.TicketBudget
+module
+
+public import DesignThresholds.SwitchMachine
+public import DesignThresholds.ClosingOverload
+public import DesignThresholds.ClosureRepair
+public import DesignThresholds.TicketBudget
+
+@[expose] public section
 
 /-! The ordinary post-installation callback. The context stores the actual
 lower records and all proposed retirements, including on a refused repair. -/
@@ -48,8 +52,8 @@ structure Valid (st : St) : Prop where
   archive : Nonempty (Archive D z.κ z.χ z.η z.init st.context.2.1 st.context.2.2 (st.context.1.over z.σ))
   closed : (D.rule st.context.2.2 (st.context.1.over z.σ) z.κ z.χ z.η).closed st.context.2.1
   aligned : st.context.1.visits=st.visits
-  count : st.visits.length≤st.book.log.attempts.card
-  charge : (st.context.2.2.card:ℝ)≤st.book.log.failed.card+
+  count : st.visits.length ≤ st.book.log.attempts.card
+  charge : (st.context.2.2.card:ℝ) ≤ st.book.log.failed.card+
     st.book.log.attempts.card*(q.choose (h+1):ℝ)/M
   sync : st.refused=none → st.snap.good=liveComplex h st.context.2.1 ∧
     st.snap.X=D.remaining st.context.2.1 st.context.2.2 ∧ st.snap.forbidden=z.fixed∪st.context.2.2 ∧
@@ -142,7 +146,7 @@ theorem callback_valid (st : St) (v : z.Valid st) (mp : 0<M) (c : st.Choice) (ou
     z.Valid (st.applyResult large pos small scale c out (after,data.1) data.2) := by
   intro after data
   have reply := z.can_reply st v c out after (post_mono st.context.1 out z.σ)
-  simpa only [data,callback,dif_pos reply] using z.reply_valid large pos small scale st v mp c out after visits reply.some
+  simpa only [data,callback,dite_eq_left reply] using z.reply_valid large pos small scale st v mp c out after visits reply.some
 
 /-- Verification at the initial, already closed reserve before the first arm query. -/
 theorem start_valid (snap : Snapshot p original Y blocks ε) (start : e.History) (noVisits : start.visits=[])
@@ -187,9 +191,9 @@ theorem run_valid (st : St) (initial : z.Valid st) (mp : 0<M)
     apply ih
     change z.Valid next.1
     by_cases live : (machine).enabled M st u
-    · simpa only [next,exposure,ArmLists.Installation.exposure,if_pos live] using
+    · simpa only [next,exposure,ArmLists.Installation.exposure,ite_eq_left live] using
         z.update_valid large pos small scale st initial mp u L F
-    · simpa only [next,exposure,ArmLists.Installation.exposure,if_neg live] using initial
+    · simpa only [next,exposure,ArmLists.Installation.exposure,ite_eq_right live] using initial
 
 end ClosingSetup
 end DesignThresholds.Switch.Machine

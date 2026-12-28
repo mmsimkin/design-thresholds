@@ -1,5 +1,9 @@
-import DesignThresholds.Monotone
-import DesignThresholds.VariableConcentration
+module
+
+public import DesignThresholds.Monotone
+public import DesignThresholds.VariableConcentration
+
+@[expose] public section
 
 /-! Exponential tails for bounded differences on the finite Bernoulli host. -/
 noncomputable section

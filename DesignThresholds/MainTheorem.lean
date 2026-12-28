@@ -1,6 +1,10 @@
-import DesignThresholds.OrdinaryThreshold
-import DesignThresholds.PartiteStaticTemplate
-import DesignThresholds.PartiteThreshold
+module
+
+public import DesignThresholds.OrdinaryThreshold
+public import DesignThresholds.PartiteStaticTemplate
+public import DesignThresholds.PartiteThreshold
+
+@[expose] public section
 
 /-! The sharp threshold for ordinary and transversal designs at every fixed
 positive rank and multiplicity. -/

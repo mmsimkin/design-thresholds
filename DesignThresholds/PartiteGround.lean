@@ -1,6 +1,10 @@
-import DesignThresholds.SwitchGround
-import DesignThresholds.PartiteLift
-import DesignThresholds.PartiteStars
+module
+
+public import DesignThresholds.SwitchGround
+public import DesignThresholds.PartiteLift
+public import DesignThresholds.PartiteStars
+
+@[expose] public section
 
 /-! Transversal grounds for strong extensions and switch placements. -/
 noncomputable section
@@ -16,7 +20,12 @@ def part (n : ℕ) (i : Fin q) : Finset (Vertex q n) :=
 
 @[simp] theorem mem_part {i : Fin q} {v : Vertex q n} : v∈part n i ↔ v.1=i := by
   rcases v with ⟨j,u⟩
-  simp [part,eq_comm]
+  constructor
+  · intro h
+    obtain ⟨x,_,e⟩ := mem_map.mp h
+    exact congrArg Prod.fst e.symm
+  · intro h
+    exact mem_map.mpr ⟨u,mem_univ _,by subst i; rfl⟩
 
 @[simp] theorem part_card (i : Fin q) : (part n i).card=n := by simp [part]
 

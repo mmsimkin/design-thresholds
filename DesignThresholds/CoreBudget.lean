@@ -1,6 +1,10 @@
-import DesignThresholds.FreeCoordinates
-import DesignThresholds.ArrivalRates
-import DesignThresholds.BulkScale
+module
+
+public import DesignThresholds.FreeCoordinates
+public import DesignThresholds.ArrivalRates
+public import DesignThresholds.BulkScale
+
+@[expose] public section
 
 /-! Constants for verifying the exposure condition uniformly over all small
 low-face sets and all admissible revelations in the actual process. -/

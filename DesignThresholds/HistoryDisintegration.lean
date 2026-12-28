@@ -1,5 +1,9 @@
-import DesignThresholds.MarkedCoordinates
-import DesignThresholds.Expectation
+module
+
+public import DesignThresholds.MarkedCoordinates
+public import DesignThresholds.Expectation
+
+@[expose] public section
 
 /-! Integrate the untouched core and auxiliary samples independently on a
 fixed physical history. The mass of the history is kept explicit. -/

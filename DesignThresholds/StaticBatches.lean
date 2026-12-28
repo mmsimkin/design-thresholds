@@ -1,5 +1,9 @@
-import DesignThresholds.StaticCopyStep
-import DesignThresholds.PartiteAbsorberSite
+module
+
+public import DesignThresholds.StaticCopyStep
+public import DesignThresholds.PartiteAbsorberSite
+
+@[expose] public section
 
 /-! Shared calibration for finite sections of static placement. Every source
 estimate is charged at its own dimension, including the empty test. -/

@@ -1,10 +1,14 @@
-import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Finite incidence accounting for a prefix of the closing procedure in §8. -/
 
@@ -140,7 +144,7 @@ theorem cascade_two_thresholds {k : ℕ} {n κ χ : ℝ} {exceptional B}
     | zero => simp [multiplier]
     | succ j ih =>
       rw [multiplier, Finset.prod_range_succ, ← multiplier, ih (by omega)]
-      simp only [threshold, if_neg (by omega : j ≠ k), Nat.factorial_succ, Nat.cast_mul,
+      simp only [threshold, ite_eq_right (by omega : j ≠ k), Nat.factorial_succ, Nat.cast_mul,
         Nat.cast_add_one, pow_succ]
       ring
   have hfinal : multiplier threshold (k+1) = ((k+1).factorial : ℝ)/(κ^k*χ) := by

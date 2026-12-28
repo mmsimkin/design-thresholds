@@ -1,6 +1,10 @@
-import DesignThresholds.MachineClosure
-import DesignThresholds.MaskTemplate
-import DesignThresholds.PhysicalCascade
+module
+
+public import DesignThresholds.MachineClosure
+public import DesignThresholds.MaskTemplate
+public import DesignThresholds.PhysicalCascade
+
+@[expose] public section
 
 /-! Close the initial role residuals and repair the template before querying
 the first arm bit. Both the initial good complex and the physical reserve

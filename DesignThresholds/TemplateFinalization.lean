@@ -1,6 +1,10 @@
-import DesignThresholds.PlacedStates
-import DesignThresholds.SwitchActivation
-import DesignThresholds.PartiteGround
+module
+
+public import DesignThresholds.PlacedStates
+public import DesignThresholds.SwitchActivation
+public import DesignThresholds.PartiteGround
+
+@[expose] public section
 
 /-! From placed signed copies and rooted absorber states to a single physical
 partite template. Duplicate candidate blocks are identified after the

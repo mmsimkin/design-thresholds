@@ -1,5 +1,11 @@
-import DesignThresholds.ArmUnion
-import DesignThresholds.BulkRates
+module
+
+public import DesignThresholds.ArmUnion
+public import DesignThresholds.BulkRates
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Physical stochastic comparison for the final upper-threshold sample
 in §8, with the complete main sample included once. -/
@@ -129,7 +135,7 @@ theorem physical_comparison (D : Installation I B X S) (roles : Finset (R × B))
     dsimp only [Z,allSources]
     rw [Finset.sum_disjSum,Finset.sum_disjSum]
     dsimp only [allPhysical,w,allRates,Sum.elim_inl,Sum.elim_inr,id_eq]
-    rw [Finset.sum_ite_eq' _ _ (fun _ => pMain),Finset.sum_ite_eq' _ _ (fun _ => pAux),if_pos hb,if_pos hb]
+    rw [Finset.sum_ite_eq' _ _ (fun _ => pMain),Finset.sum_ite_eq' _ _ (fun _ => pAux),ite_eq_left hb,ite_eq_left hb]
     have cost := D.source_sum roles ids bd M L d pr.1 pa.1 (fun _ h => (ri _ h).1)
       (fun _ h => (ai _ h).1) (width b hb)
     linarith only [cost,budget]

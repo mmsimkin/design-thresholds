@@ -1,7 +1,11 @@
-import DesignThresholds.Shared.RandomResidual
-import DesignThresholds.Shared.SlotCount
-import DesignThresholds.Shared.Pruning
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import DesignThresholds.Shared.RandomResidual
+public import DesignThresholds.Shared.SlotCount
+public import DesignThresholds.Shared.Pruning
+public import Mathlib.Data.Nat.Choose.Sum
+
+@[expose] public section
 
 /-! Entropy consequences of the random restriction selection in Lemma 6.
 A free positive parameter bounds both binomial losses uniformly, including at k=0. -/
@@ -28,7 +32,7 @@ theorem Selection.count_upper (s : Selection F bd J d Λ z H) (D : ℕ)
     exact (F.unique M hM).mono (Finset.subset_union_right.trans hsub))
   calc
     _ ≤ _ := hd
-    _ ≤ ∏ _i ∈ F.slots \ s.L, D := Finset.prod_le_prod' fun i hi => cap i (Finset.mem_sdiff.mp hi).1
+    _ ≤ ∏ _i ∈ F.slots \ s.L, D := Finset.prod_le_prod fun i hi => cap i (Finset.mem_sdiff.mp hi).1
     _ = _ := by simp [Finset.card_sdiff_of_subset s.locations]
 
 /-- Binomial entropy bound with any positive tilt, including a zero-size choice. -/

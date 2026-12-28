@@ -1,6 +1,10 @@
-import DesignThresholds.PostPrecover
-import DesignThresholds.FreshBulk
-import RefinedAbsorption.Basic
+module
+
+public import DesignThresholds.PostPrecover
+public import DesignThresholds.FreshBulk
+public import RefinedAbsorption.Basic
+
+@[expose] public section
 
 /-! Deterministic activation and physical disjointness at the end of §8. -/
 noncomputable section
@@ -63,7 +67,7 @@ theorem finish {early main aux Y : Finset (Finset (Fin n))} (sampled : Y⊆early
     rw [counts e face]
     by_cases h : e∈L
     · have pos := D.reserve_positive pack P.available (remaining h)
-      rw [if_pos h];omega
+      rw [ite_eq_left h];omega
     · simp [h]
   have admissible := divisible_of_bits rDiv (remaining.trans D.special_rank) bits
   obtain ⟨A,installedA,repair⟩ := P.activate L remaining admissible

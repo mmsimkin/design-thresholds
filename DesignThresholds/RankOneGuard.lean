@@ -1,4 +1,8 @@
-import DesignThresholds.RankOneArmMachine
+module
+
+public import DesignThresholds.RankOneArmMachine
+
+@[expose] public section
 
 /-! Scalar and physical bounds for the guarded rank-one run. The prospective
 retirement test includes the next outcome before that bundle is read. -/

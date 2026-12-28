@@ -1,5 +1,11 @@
-import DesignThresholds.ReserveDiscrepancy
-import DesignThresholds.ReserveThinning
+module
+
+public import DesignThresholds.ReserveDiscrepancy
+public import DesignThresholds.ReserveThinning
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Named assignments through an ordered root give ordered physical trees for reserve thinning. -/
 noncomputable section
@@ -78,9 +84,9 @@ private theorem chartFace (hR : R.card = r) (hw : w ∈ rootedPool R r a alphabe
     have hpos : point R F i ∈ face R F I := Finset.mem_map.mpr ⟨i,hi,rfl⟩
     rcases Finset.mem_union.mp (pos hR F i).prop with h | h
     · apply Finset.mem_union_left
-      exact Finset.mem_image.mpr ⟨⟨_,h⟩,by simpa [coordinates] using hpos,(readFixed _).symm⟩
+      exact Finset.mem_image.mpr ⟨⟨_,h⟩,by simpa [coordinates] using! hpos,(readFixed _).symm⟩
     · apply Finset.mem_union_right
-      exact Finset.mem_image.mpr ⟨⟨_,h⟩,by simpa [coordinates] using hpos,(readFree _).symm⟩
+      exact Finset.mem_image.mpr ⟨⟨_,h⟩,by simpa [coordinates] using! hpos,(readFree _).symm⟩
 
 private theorem baseFace (hR : R.card = r) (hw : w ∈ rootedPool R r a alphabet) :
     R.map (chart hR hw (base hR)) = Finset.univ.map a := by
@@ -301,7 +307,7 @@ theorem named_count_le_ordered (hR : R.card = r) (a : ↥(fixed R) ↪ V) (alpha
     have e : tr i = tr j := congrArg Subtype.val h
     exact Subtype.ext (tree_unique hR (Finset.mem_filter.mp i.prop).1 (Finset.mem_filter.mp j.prop).1
       (rep i) (e ▸ rep j))
-  simpa only [Fintype.card_coe] using Fintype.card_le_of_injective enc inj
+  simpa only [Fintype.card_coe] using! Fintype.card_le_of_injective enc inj
 
 /-- The physical thinning expectation at an undamaged ordered root, measured directly
 by the named assignment count in the surviving reserve. -/

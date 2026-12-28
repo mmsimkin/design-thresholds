@@ -1,6 +1,10 @@
-import DesignThresholds.Shared.Restriction
-import DesignThresholds.Shared.RestrictionMass
-import Mathlib.Data.Finset.Max
+module
+
+public import DesignThresholds.Shared.Restriction
+public import DesignThresholds.Shared.RestrictionMass
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 /-! The deterministic fallback at one step of §5. Its output is a genuine global
 deletion and has exactly the weight of the selected symbol fiber multiplied by Λ. -/
@@ -101,7 +105,7 @@ theorem Run.deletion_fallback {slot : E → I} {original W : Finset (Finset E)}
     obtain ⟨x, hxA, hxP⟩ := occupied P hp
     calc
       wordWeight m Λ P = (if x ∈ P then wordWeight m Λ P else 0) := by simp [hxP]
-      _ ≤ _ := Finset.single_le_sum (f := fun y => if y ∈ P then wordWeight m Λ P else 0) (fun y _ => by dsimp only; split_ifs <;> simp [wordWeight, pow_nonneg hΛ]) hxA
+      _ ≤ _ := Finset.single_le_sum (f := fun y => if y ∈ P then wordWeight m Λ P else 0) (fun y _ => by split_ifs <;> simp [wordWeight, pow_nonneg hΛ]) hxA
   have hmax' : ∀ x ∈ A, familyMass m Λ (fiber x) ≤ familyMass m Λ (fiber e) := by
     intro x hx
     by_cases hf : (fiber x).Nonempty

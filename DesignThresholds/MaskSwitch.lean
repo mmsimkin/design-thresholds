@@ -1,5 +1,9 @@
-import DesignThresholds.MaskRates
-import DesignThresholds.SwitchPositions
+module
+
+public import DesignThresholds.MaskRates
+public import DesignThresholds.SwitchPositions
+
+@[expose] public section
 
 /-! The prescribed colouring of the switch in the common categorical draw. -/
 noncomputable section
@@ -21,7 +25,7 @@ theorem prescribed_image {E I C : Type*} [Fintype E] [DecidableEq E] [Fintype C]
   let tint (e : E) := if he:e∈coords then col (pre e he).choose else Classical.choice (Fintype.card_pos_iff.mp inh)
   have agree (i : ↥tests) : tint (face i)=col i := by
     have mem : face i∈coords := mem_image_of_mem face i.property
-    simp only [tint,dif_pos mem]
+    simp only [tint,dite_eq_left mem]
     exact congrArg col (Subtype.ext (distinct (pre _ mem).choose.property i.property (pre _ mem).choose_spec))
   have ev : (fun x : E→Outcome C => ∀ i : ↥tests,x (face i)=some (some (col i))) =
       (fun x => (∀ e∈coords,x e=some (some (tint e))) ∧ ∀ e∈(∅:Finset E), x e=some none) := by

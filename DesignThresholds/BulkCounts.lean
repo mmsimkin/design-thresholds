@@ -1,4 +1,8 @@
-import DesignThresholds.BulkBalls
+module
+
+public import DesignThresholds.BulkBalls
+
+@[expose] public section
 
 /-! Exponential tails for physical block counts from independent categorical
 outcomes. The tests cover available main blocks, physical codegrees and
@@ -28,18 +32,18 @@ theorem indicator_tilt (test : ∀ i, Finset (Ω i)) (t z : ℝ) :
   have mark (x) : (@ite ℝ (t*z ≤ t*(sampled test x).card) (Classical.propDecidable _) (∏ i,L.p i (x i)) 0)*
       Real.exp (t*z) ≤ ∏ i,a i (x i) := by
     by_cases h : t*z ≤ t*(sampled test x).card
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       apply (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr h) (Finset.prod_nonneg fun i _ => L.nonneg i _)).trans_eq
       have count : ((sampled test x).card:ℝ) = ∑ i,X i (x i) := by simp [sampled,X]
       rw [count,Finset.mul_sum,Real.exp_sum,← Finset.prod_mul_distrib]
-    · rw [if_neg h,zero_mul]
+    · rw [ite_eq_right h,zero_mul]
       exact Finset.prod_nonneg (fun i _ => mul_nonneg (L.nonneg ..) (Real.exp_pos _).le)
   have m := Finset.sum_le_sum (fun x (_ : x ∈ Finset.univ) => mark x)
   rw [← Finset.sum_mul,← Fintype.prod_sum] at m
   apply le_of_mul_le_mul_right (a := Real.exp (t*z)) _ (Real.exp_pos _)
   unfold prob
   apply m.trans
-  apply (Finset.prod_le_prod (fun i _ => Finset.sum_nonneg (fun o _ => mul_nonneg (L.nonneg ..) (Real.exp_pos _).le)) (fun i _ => moment i)).trans_eq
+  apply (Finset.prod_le_prod₀ (fun i _ => Finset.sum_nonneg (fun o _ => mul_nonneg (L.nonneg ..) (Real.exp_pos _).le)) (fun i _ => moment i)).trans_eq
   rw [← Real.exp_sum,← Finset.mul_sum,← Real.exp_add]
   congr 1; dsimp [countMean]; ring
 

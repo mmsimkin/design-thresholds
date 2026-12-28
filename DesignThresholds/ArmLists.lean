@@ -1,5 +1,9 @@
-import DesignThresholds.AdaptiveBundles
-import DesignThresholds.PatternLoads
+module
+
+public import DesignThresholds.AdaptiveBundles
+public import DesignThresholds.PatternLoads
+
+@[expose] public section
 
 /-! Physical arm lists for one switch installation in §6. Each bit carries
 the root-face index as well as the extending block. -/
@@ -26,7 +30,7 @@ theorem prescribed_mass (Q H : Finset E) {N : ℝ} {d : ℕ}
   have hc : (((Q \ H).card):ℝ) ≤ d*N :=
     (Nat.cast_le.mpr (Finset.card_le_card (Finset.sdiff_subset))).trans cap
   have floor : Real.exp (-2*d) ≤ (1-N⁻¹)^(Q \ H).card := by
-    rw [← Real.exp_log pos,← Real.exp_nat_mul,Real.exp_le_exp]
+    rw [← Real.exp_log pos,← Real.exp_natCast_mul,Real.exp_le_exp]
     calc
       _ = (d*N)*(-(2*N⁻¹)) := by field_simp
       _ ≤ (((Q \ H).card):ℝ)*(-(2*N⁻¹)) :=
@@ -106,23 +110,23 @@ theorem fiber_bound (roots : Finset I) (fixed : I → Finset V) (slots : I → F
     apply Fintype.mem_piFinset.mpr
     intro i
     by_cases hi : i ∈ U
-    · rw [show choices i = V₀ from if_pos hi]
+    · rw [show choices i = V₀ from ite_eq_left hi]
       obtain ⟨j,hj,hji⟩ := Finset.mem_biUnion.mp hi
       apply Finset.mem_biUnion.mpr
       refine ⟨(j,fixed j ∪ (slots j).image f), ?_,
         Finset.mem_union_right _ (Finset.mem_image_of_mem f hji)⟩
       rw [← hcode]
       exact Finset.mem_image_of_mem (fun j => (j,fixed j ∪ (slots j).image f)) hj
-    · simpa only [choices,if_neg hi] using Fintype.mem_piFinset.mp (sub hf) i
+    · simpa only [choices,ite_eq_right hi] using Fintype.mem_piFinset.mp (sub hf) i
   apply (Finset.card_le_card subset).trans
   rw [Fintype.card_piFinset,← Finset.prod_sdiff (Finset.subset_univ U),mul_comm]
   apply Nat.mul_le_mul
   · rw [← uc,← Finset.prod_const]
-    exact Finset.prod_le_prod' (fun i hi => by simpa only [choices,if_pos hi] using vc)
+    exact Finset.prod_le_prod (fun i hi => by simpa only [choices,ite_eq_left hi] using vc)
   · have sz : (Finset.univ \ U).card = Fintype.card P-roots.card*s := by
       rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,uc]
     rw [← sz,← Finset.prod_const]
-    exact Finset.prod_le_prod' (fun i hi => by simpa only [choices,if_neg (Finset.mem_sdiff.mp hi).2] using domains i)
+    exact Finset.prod_le_prod (fun i hi => by simpa only [choices,ite_eq_right (Finset.mem_sdiff.mp hi).2] using domains i)
 
 /-- Number of independent uniform choices of one member from each list. -/
 def choices (roots : Finset I) (H : Finset (I × Finset V)) : ℕ :=
@@ -219,7 +223,7 @@ theorem trial (roots : Finset I) (fixed : I → Finset V) (slots : I → Finset 
       (fun H _ => by split_ifs <;> norm_num) ?_)
     intro H hH
     obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hH
-    rw [if_pos ⟨a,ha,Finset.Subset.refl _⟩, div_le_one cp]
+    rw [ite_eq_left ⟨a,ha,Finset.Subset.refl _⟩, div_le_one cp]
     exact (Nat.cast_le.mpr (Finset.card_le_card (Finset.filter_subset_filter _ sub))).trans
       (fiber _ (Finset.mem_image_of_mem _ ha))
 

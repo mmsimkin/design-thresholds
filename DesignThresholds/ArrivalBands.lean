@@ -1,4 +1,8 @@
-import DesignThresholds.ArrivalOrder
+module
+
+public import DesignThresholds.ArrivalOrder
+
+@[expose] public section
 
 /-! A homogeneous finite mark records the independent core and auxiliary bits
 and the block's position relative to the early and late arrival cutoffs. -/

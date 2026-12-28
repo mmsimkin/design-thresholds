@@ -1,5 +1,9 @@
-import DesignThresholds.TypeProjection
-import DesignThresholds.CapacityUnits
+module
+
+public import DesignThresholds.TypeProjection
+public import DesignThresholds.CapacityUnits
+
+@[expose] public section
 
 /-! Previously solved face types force actual zero projections of every
 subsequent residual. The coordinate fibers are tested on the full overlap,

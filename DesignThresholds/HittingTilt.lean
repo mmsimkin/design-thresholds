@@ -1,5 +1,9 @@
-import DesignThresholds.BulkCountRates
-import DesignThresholds.LowerTail
+module
+
+public import DesignThresholds.BulkCountRates
+public import DesignThresholds.LowerTail
+
+@[expose] public section
 
 /-! A pinned path can be exposed in the arrival sample before checking low
 core degrees. The exponential bound below retains the exact path probability.
@@ -21,7 +25,7 @@ theorem cylinder_count_tilt (L : Law Ω) (J U : Finset E) (separate : Disjoint J
       (@ite ℝ (cylinder J allow x ∧ t*z≤t*((U∩sampled hit x).card:ℝ)) (Classical.propDecidable _)
          (∏i,L.p i (x i)) 0)*Real.exp (t*z) ≤ ∏i,a i (x i) := by
     by_cases event : cylinder J allow x ∧ t*z≤t*((U∩sampled hit x).card:ℝ)
-    · rw [if_pos event]
+    · rw [ite_eq_left event]
       apply (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr event.2) (prod_nonneg fun i _ => L.nonneg ..)).trans_eq
       have cnt : t*((U∩sampled hit x).card:ℝ)=∑i,if i∈U ∧ x i∈hit i then t else 0 := by
         have eq : univ.filter (fun i => i∈U ∧ x i∈hit i) = U∩sampled hit x := by ext i;simp [sampled]
@@ -32,7 +36,7 @@ theorem cylinder_count_tilt (L : Law Ω) (J U : Finset E) (separate : Disjoint J
       · have out : i∉U := fun h => disjoint_left.mp separate pinned h
         simp [a,pinned,event.1 i pinned,out]
       · simp [a,pinned]
-    · simp only [if_neg event,zero_mul];exact prod_nonneg (fun i _ => non i _)
+    · simp only [ite_eq_right event,zero_mul];exact prod_nonneg (fun i _ => non i _)
   have total := sum_le_sum (fun x (_ : x∈univ) => point x)
   rw [←sum_mul,←Fintype.prod_sum] at total
   have each (i : E) : (∑o,a i o) ≤
@@ -44,11 +48,11 @@ theorem cylinder_count_tilt (L : Law Ω) (J U : Finset E) (separate : Disjoint J
     · by_cases here : i∈U
       · have calcOne (o : Ω i) : a i o = L.p i o + (Real.exp t-1)*(if o∈hit i then L.p i o else 0) := by
           by_cases yes : o∈hit i <;> simp [a,pinned,here,yes];ring
-        simp only [calcOne,sum_add_distrib,←mul_sum,L.total,if_neg pinned,if_pos here,one_mul]
+        simp only [calcOne,sum_add_distrib,←mul_sum,L.total,ite_eq_right pinned,ite_eq_left here,one_mul]
         simp only [←sum_filter,filter_mem_eq_inter,univ_inter]
         linarith only [Real.add_one_le_exp ((Real.exp t-1)*(∑o∈hit i,L.p i o))]
       · simp [a,pinned,here,L.total]
-  have prodBound := prod_le_prod (s := univ) (fun i _ => sum_nonneg fun o _ => non i o) (fun i _ => each i)
+  have prodBound := prod_le_prod₀ (s := univ) (fun i _ => sum_nonneg fun o _ => non i o) (fun i _ => each i)
   have factor : (∏i,((if i∈J then ∑o∈allow i,L.p i o else 1) *
       Real.exp (if i∈U then (Real.exp t-1)*(∑o∈hit i,L.p i o) else 0))) =
       cylinderMass L J allow * Real.exp ((Real.exp t-1)*(∑i∈U,∑o∈hit i,L.p i o)) := by

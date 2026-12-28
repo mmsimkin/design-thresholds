@@ -1,6 +1,10 @@
-import DesignThresholds.MainTheorem
-import DesignThresholds.BulkScale
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import DesignThresholds.MainTheorem
+public import DesignThresholds.BulkScale
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 /-! The boxed threshold of Theorem 1 as the first sampling probability
 with a prescribed success probability. The median is the level 1/2. -/

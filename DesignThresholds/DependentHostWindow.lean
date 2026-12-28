@@ -1,6 +1,10 @@
-import DesignThresholds.DependentWindow
-import DesignThresholds.DependentBulkGeometry
-import DesignThresholds.DependentBulkTransfer
+module
+
+public import DesignThresholds.DependentWindow
+public import DesignThresholds.DependentBulkGeometry
+public import DesignThresholds.DependentBulkTransfer
+
+@[expose] public section
 
 /-! A packing on genuine physical rows from a dependent untouched main
 domain and one independent Bernoulli auxiliary sample. -/

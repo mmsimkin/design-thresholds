@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: combine the subtype sums by congruence to match the predicate instances.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.Local.Affine
 public import RefinedAbsorption.Local.LocalAssembly
@@ -255,7 +256,7 @@ theorem card_univ_filter_sum {α β γ : Type*} (s : Finset α) (t : Finset β) 
       (s.filter fun a => Φ (f a)).card + (t.filter fun b => Φ (g b)).card := by
   classical
   simp only [card_filter, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr]
-  rw [sum_coe_sort s (fun a => if Φ (f a) then 1 else 0),
-    sum_coe_sort t (fun b => if Φ (g b) then 1 else 0)]
+  exact congrArg₂ (· + ·) (sum_coe_sort s (fun a => if Φ (f a) then 1 else 0))
+    (sum_coe_sort t (fun b => if Φ (g b) then 1 else 0))
 
 end RefinedAbsorption.Local

@@ -1,4 +1,8 @@
-import DesignThresholds.RootedRate
+module
+
+public import DesignThresholds.RootedRate
+
+@[expose] public section
 
 /-! Uniform normalization of the prefix charge in Lemma 10 and selection of root types. -/
 noncomputable section

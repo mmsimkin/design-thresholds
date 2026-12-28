@@ -1,5 +1,9 @@
-import DesignThresholds.MachineClosure
-import DesignThresholds.PhysicalCascade
+module
+
+public import DesignThresholds.MachineClosure
+public import DesignThresholds.PhysicalCascade
+
+@[expose] public section
 
 /-! The charged last attempt is included when ruling out an empty deletion.
 The good set of arm samples is defined on all prefixes of one fixed experiment. -/
@@ -38,7 +42,7 @@ theorem protected_state {lam : ℕ} {O : Set (Site n)} {m : Site n→ℕ} {Z : F
   have bound := (normalize_account st.book ep np mp limit).2
   have scale : 0<(n:ℝ)^(h+1) := pow_pos (Nat.cast_pos.mpr np) _
   have ret := (div_le_div_of_nonneg_right v.charge scale.le)
-  have normalize : (st.context.2.2.card:ℝ)/(n:ℝ)^(h+1)≤st.book.log.failed.card/(n:ℝ)^(h+1)+
+  have normalize : (st.context.2.2.card:ℝ)/(n:ℝ)^(h+1) ≤ st.book.log.failed.card/(n:ℝ)^(h+1)+
       st.book.log.attempts.card/(n:ℝ)^(h+1)*(q.choose (h+1):ℝ)/M := by
     apply ret.trans_eq
     field_simp

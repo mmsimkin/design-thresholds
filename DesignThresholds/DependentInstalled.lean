@@ -1,5 +1,9 @@
-import DesignThresholds.InstalledComparison
-import DesignThresholds.DependentTrial
+module
+
+public import DesignThresholds.InstalledComparison
+public import DesignThresholds.DependentTrial
+
+@[expose] public section
 
 /-! Compare the independent installation, pivot and bulk samples with one
 physical auxiliary sample, keeping the weighted main family intact. -/
@@ -47,7 +51,7 @@ theorem installed_failure {Ω I R X S B : Type*} [DecidableEq I] [DecidableEq R]
       (∑x∈U,w x*primary x layers)≤ mass w U*(if ¬prepared layers then 1 else 0)+mass w U*e₂ := by
     by_cases yes : prepared layers
     · simpa only [not_not_intro yes,if_false,mul_zero,zero_add] using finish layers yes
-    · rw [if_pos yes,mul_one]
+    · rw [ite_eq_left yes,mul_one]
       apply le_trans _ (le_add_of_nonneg_right (mul_nonneg (mass_nonneg nn) eb))
       unfold mass
       apply sum_le_sum;intro x hx

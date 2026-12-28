@@ -1,4 +1,10 @@
-import DesignThresholds.SignedCorners
+module
+
+public import DesignThresholds.SignedCorners
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! A bounded-degree graph gives boundedly many graph-box corners through
 each cell. The estimate counts all indexed directions and repeated corners,

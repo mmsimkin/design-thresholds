@@ -1,5 +1,9 @@
-import DesignThresholds.TensorBox
-import DesignThresholds.TowerCycles
+module
+
+public import DesignThresholds.TensorBox
+public import DesignThresholds.TowerCycles
+
+@[expose] public section
 
 /-! Short local integral relations for the admissible tensor box matrix.
 An edge slot carries a graph cycle. A singleton slot can be replaced by an
@@ -82,7 +86,7 @@ theorem unit (cycles : Tower.CycleFamily ends J b) (c : Column V E earlier)
   · by_cases first : edgeAt (widen s) e = c
     · subst c
       simp [relation,(edge_ne s e _).symm]
-    · simp only [relation, if_neg first]
+    · simp only [relation, ite_eq_right first]
       split_ifs <;> norm_num
 
 theorem support [Fintype V] (cycles : Tower.CycleFamily ends J b) (j : Index V E J earlier) :

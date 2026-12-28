@@ -1,5 +1,9 @@
-import DesignThresholds.InstalledTransport
-import DesignThresholds.PhysicalAbsorberStage
+module
+
+public import DesignThresholds.InstalledTransport
+public import DesignThresholds.PhysicalAbsorberStage
+
+@[expose] public section
 
 /-! Ordinary static template proposition of §4 with τ = ε. -/
 namespace DesignThresholds.Template

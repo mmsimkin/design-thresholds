@@ -1,6 +1,10 @@
-import DesignThresholds.HistoryDisintegration
-import DesignThresholds.BandRates
-import DesignThresholds.PivotSample
+module
+
+public import DesignThresholds.HistoryDisintegration
+public import DesignThresholds.BandRates
+public import DesignThresholds.PivotSample
+
+@[expose] public section
 
 /-! Transfer the dependent theorem to the actual auxiliary bits off the low
 stars. Every block in the revealed domain may be included as a dummy at this

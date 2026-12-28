@@ -1,6 +1,10 @@
-import DesignThresholds.SparseStageOld
-import DesignThresholds.SparseParent
-import DesignThresholds.EmptyLinks
+module
+
+public import DesignThresholds.SparseStageOld
+public import DesignThresholds.SparseParent
+public import DesignThresholds.EmptyLinks
+
+@[expose] public section
 
 /-! Successively install the two-sided link corrections and the dense parent
 list. All lists are chosen before the signed target. -/
@@ -65,7 +69,7 @@ theorem sparse_run (s b : ℕ) (p : V→V) (fib : ∀ a, (univ.filter (p · = a)
       ListDegree (s+1) L (Sᶜ.card*stepH+tH) ∧ StageOld (s+1) S C L := by
     generalize eq : Sᶜ.card=d
     induction d using Nat.strong_induction_on generalizing S with
-    | h d ih =>
+    | ind d ih =>
       rw [←eq]
       by_cases done : S=univ
       · subst S

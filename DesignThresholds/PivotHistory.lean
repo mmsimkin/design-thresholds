@@ -1,4 +1,10 @@
-import DesignThresholds.TerminalPivot
+module
+
+public import Mathlib.Data.Nat.Choose.Bounds
+
+public import DesignThresholds.TerminalPivot
+
+@[expose] public section
 
 /-! Chronological precover exposures on one fixed Bernoulli sample.
 Each pivot owns the remaining physical blocks which contain it. Bounds may
@@ -42,7 +48,10 @@ theorem failure_bound (L : List I) (Q : Finset E) (s : S) {p : ℝ} (hp : 0≤p)
     prob Q p (T.bad L Q s) ≤ (L.map δ).sum := by
   classical
   induction L generalizing Q s with
-  | nil => simp [bad,prob]
+  | nil =>
+    unfold prob
+    rw [Finset.sum_eq_zero (fun H h => False.elim (by simpa [bad] using (Finset.mem_filter.mp h).2))]
+    simp
   | cons i L ih =>
     let A := T.pool Q i
     let B := Q \ A
@@ -65,7 +74,7 @@ theorem failure_bound (L : List I) (Q : Finset E) (s : S) {p : ℝ} (hp : 0≤p)
       · have eq : expect B p (fun K => if T.bad (i::L) Q s (H∪K) then 1 else 0)=1 := by
           apply (Bernoulli.expect_congr p ?_).trans (Bernoulli.expect_const _ _ 1)
           intro K hK
-          apply if_pos
+          apply ite_eq_left
           apply Or.inl
           change T.fails i s ((H∪K)∩A)
           rwa [(sums H hH K hK).1]
@@ -79,7 +88,7 @@ theorem failure_bound (L : List I) (Q : Finset E) (s : S) {p : ℝ} (hp : 0≤p)
             change T.fails i s ((H∪K)∩A) ∨ T.bad L B (T.advance i s ((H∪K)∩A)) ((H∪K) \ A) ↔ _
             simp only [(sums H hH K hK).1,(sums H hH K hK).2,failed,false_or]
           simp only [equiv]
-        rw [eq,if_neg failed,zero_add]
+        rw [eq,ite_eq_right failed,zero_add]
         exact ih B _ (fun j hj => nonnegative j (List.mem_cons_of_mem _ hj)) (valid.2 H hH failed)
     rw [←expect_indicator]
     conv_lhs => arg 1; rw [←partition]
@@ -135,7 +144,7 @@ theorem ordinary_pivot_failures {n r : ℕ} (hn : 1≤n)
     have cap : (F.card:ℝ)≤(n:ℝ)^j := by exact_mod_cast size
     apply (mul_le_mul_of_nonneg_right cap (mul_nonneg hc (Real.exp_pos _).le)).trans_eq
     rw [show -(d+(j:ℝ))*Real.log n= -d*Real.log n - (j:ℝ)*Real.log n by ring,
-      Real.exp_sub,Real.exp_nat_mul,Real.exp_log pos]
+      Real.exp_sub,Real.exp_natCast_mul,Real.exp_log pos]
     field_simp
   apply total.trans (le_trans (sum_le_sum (fun j _ => each j)) ?_)
   simp [mul_assoc]

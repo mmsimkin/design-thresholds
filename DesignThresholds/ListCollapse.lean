@@ -1,5 +1,9 @@
-import DesignThresholds.SparseListTheorem
-import DesignThresholds.ArcLoads
+module
+
+public import DesignThresholds.SparseListTheorem
+public import DesignThresholds.ArcLoads
+
+@[expose] public section
 
 /-! Map a completed filling list back to its original alphabet, controlling
 multiplicities throughout the pushforward. -/

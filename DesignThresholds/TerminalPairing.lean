@@ -1,8 +1,12 @@
-import Mathlib.Combinatorics.Hall.Basic
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Finset.Sum
-import Mathlib.Tactic
+module
+
+public import Mathlib.Combinatorics.Hall.Basic
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Pair the optional terminals and the two ends of each directed arc as
 required by Appendix A. Hall's theorem gives the physical pairs directly. -/

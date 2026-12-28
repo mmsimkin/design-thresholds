@@ -1,4 +1,8 @@
-import DesignThresholds.ProjectionRecords
+module
+
+public import DesignThresholds.ProjectionRecords
+
+@[expose] public section
 
 /-! Construction of the ordinary signed records in Proposition 5. Designated
 identity records form a downward-closed family, including the empty record. -/
@@ -68,7 +72,7 @@ private theorem identity_record {U S : Finset V} {keep : Finset (Finset V)} {W :
   classical
   refine ⟨?_,?_,fun _ => rfl,?_,fun out => (out hS).elim⟩
   · intro B nz
-    have eq : B = S := by_contra fun ne => nz (if_neg ne)
+    have eq : B = S := by_contra fun ne => nz (ite_eq_right ne)
     subst B
     exact ⟨rfl,Finset.subset_union_left⟩
   · simp [mass,unitRow,apply_ite Int.natAbs,Finset.mem_powersetCard,inU,Finset.sum_ite_eq']
@@ -152,10 +156,10 @@ theorem record_hierarchy_uniform (height : ℕ) :
       simp [Q,off]
     by_cases eq : S.card = k+1
     · have proof := ((construct S hs eq).choose_spec).update (Nat.le_refl _) same
-      simpa only [Q,dif_pos (And.intro hs eq)] using proof
+      simpa only [Q,dite_eq_left (And.intro hs eq)] using proof
     · have off : ¬ (S ∈ sites ∧ S.card = k+1) := fun h => eq h.2
       have proof := (hP S hs (by omega)).update oldCap same
-      simpa only [Q,dif_neg off] using proof
+      simpa only [Q,dite_eq_right off] using proof
 
 /-- Specialization to fixed label types. -/
 theorem record_hierarchy (height : ℕ) :
@@ -201,7 +205,7 @@ theorem record_label_supply (height : ℕ) (U : Finset V)
     exact Finset.exists_subset_card_eq (by dsimp [m] at eq; omega)
   let W (S : Finset V) := if h : S.card ≤ height then (existsW S h).choose else ∅
   have spec (S : Finset V) (hs : S.card ≤ height) : W S ⊆ pool (index S hs) \ S ∧ (W S).card = S.card+(S.card-1) := by
-    simpa only [W,dif_pos hs] using (existsW S hs).choose_spec
+    simpa only [W,dite_eq_left hs] using (existsW S hs).choose_spec
   refine ⟨W,?_⟩
   intro S hs
   obtain ⟨sub,size⟩ := spec S hs

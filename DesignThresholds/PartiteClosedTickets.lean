@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteBatchTickets
-import DesignThresholds.PartiteDependencyCosts
+module
+
+public import DesignThresholds.PartiteBatchTickets
+public import DesignThresholds.PartiteDependencyCosts
+
+@[expose] public section
 
 /-! Close the full partite deletion rule and repair its exact output.
 The same log certifies freshness, survivor identity and ticket issuance. -/
@@ -52,7 +56,8 @@ theorem closed_tickets (a : Archive D κ χ η initial R T overloaded)
   have x : nextX (D.remaining R T) drops ret=D.remaining Z (T∪ret) := by
     convert xEq using 1
     ext f
-    simp only [nextX,mem_filter,safeFace,Survives,drops]
+    rw [nextX,mem_filter,mem_filter]
+    rfl
   have g : afterDrops (terminalGood (h+1) R) drops=terminalGood (h+1) Z := good.symm
   have b : (fixed∪T)∪ret=fixed∪(T∪ret) := union_assoc ..
   rw [←g] at host fee

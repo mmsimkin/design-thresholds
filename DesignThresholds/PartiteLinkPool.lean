@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteSharingDegrees
+module
+
+public import DesignThresholds.PartiteSharingDegrees
+
+@[expose] public section
 
 /-! The two load estimates when sharing fresh labels across links in Appendix A.3. -/
 noncomputable section

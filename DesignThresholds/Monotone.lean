@@ -1,5 +1,9 @@
-import DesignThresholds.Expectation
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+module
+
+public import DesignThresholds.Expectation
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+
+@[expose] public section
 
 /-! Monotonicity in the sampling parameter for the project's finite Bernoulli law. -/
 noncomputable section

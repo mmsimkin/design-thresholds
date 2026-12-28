@@ -1,4 +1,8 @@
-import DesignThresholds.Shared.Extraction
+module
+
+public import DesignThresholds.Shared.Extraction
+
+@[expose] public section
 
 /-! A deterministic family restriction for Lemma 6, §5.
 

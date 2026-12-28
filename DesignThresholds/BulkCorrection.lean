@@ -1,5 +1,9 @@
-import RefinedAbsorption.Boost
-import DesignThresholds.Isolation
+module
+
+public import RefinedAbsorption.Boost
+public import DesignThresholds.Isolation
+
+@[expose] public section
 
 /-! Averaging the public RefinedAbsorption clique gadget on host-restricted
 pools with arbitrary real residuals. The local adaptations use permitted
@@ -36,7 +40,7 @@ theorem adjustment_row {n q r : ℕ} (hrq : r ≤ q) (E H : Finset (Finset (Fin 
     · exact gadget_sum hrq (disjoint_of_subset_right outside disjoint_sdiff) (mem_ordinary.mp (ranks he))
         wq sub (mem_ordinary.mp (ranks hf))
     · have ne : f≠e := fun h => sub (h ▸ subset_union_left)
-      rw [if_neg ne]
+      rw [ite_eq_right ne]
       apply sum_eq_zero
       exact fun Q hQ => (sub ((mem_filter.mp hQ).2.trans (mem_powersetCard.mp (mem_filter.mp hQ).1).1)).elim
   unfold adjustment
@@ -45,7 +49,7 @@ theorem adjustment_row {n q r : ℕ} (hrq : r ≤ q) (E H : Finset (Finset (Fin 
   · simp only [if_true,mul_one,sum_const,nsmul_eq_mul]
     field_simp [Nat.cast_ne_zero.mpr haveG.card_ne_zero]
   · intro e _ ne
-    exact sum_eq_zero (fun W _ => by rw [if_neg ne.symm,mul_zero])
+    exact sum_eq_zero (fun W _ => by rw [ite_eq_right ne.symm,mul_zero])
   · exact fun h => (h hf).elim
 
 /-- The bound uses the upstream count of physical root/gadget pairs containing

@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteBulkDraw
-import DesignThresholds.PartiteBulkPhysical
-import DesignThresholds.PartiteBulkRates
+module
+
+public import DesignThresholds.PartiteBulkDraw
+public import DesignThresholds.PartiteBulkPhysical
+public import DesignThresholds.PartiteBulkRates
+
+@[expose] public section
 
 /-! The partite case of the logarithmic bulk packing lemma in §2. -/
 noncomputable section

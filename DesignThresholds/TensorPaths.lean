@@ -1,5 +1,9 @@
-import DesignThresholds.TensorBox
-import DesignThresholds.GabberTower
+module
+
+public import DesignThresholds.TensorBox
+public import DesignThresholds.GabberTower
+
+@[expose] public section
 
 /-! Integer path chains on a connected graph and a one-coordinate section
 of the augmented incidence matrix. A vertex is represented by a fixed base
@@ -15,7 +19,7 @@ structure Paths (ends : E→V×V) (base : V) where
   boundary : ∀ u v,∑ e,entry ends v (.inl e)*flow u e=
     (if u=v then 1 else 0)-(if base=v then 1 else 0)
 
-private theorem path_flow (ends : E→V×V) {u w : V} (h : Tower.Path ends u w) :
+theorem path_flow (ends : E→V×V) {u w : V} (h : Tower.Path ends u w) :
     ∃ z : E→ℤ,∀ v,∑ e,entry ends v (.inl e)*z e=(if w=v then 1 else 0)-(if u=v then 1 else 0) := by
   induction h with
   | rel a b h =>

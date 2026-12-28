@@ -1,5 +1,9 @@
-import DesignThresholds.DependentTerminal
-import DesignThresholds.DependentRates
+module
+
+public import DesignThresholds.DependentTerminal
+public import DesignThresholds.DependentRates
+
+@[expose] public section
 
 /-! Uniform rank tolerances and auxiliary prices for dependent precover
 calls. Every choice precedes the ambient order, pivot, transcript and law. -/
@@ -81,7 +85,7 @@ theorem ordinary_lower_price {q r j lam : ℕ} (jr : j<r) (rq : r<q) (lower : Or
       (q-S.card) (r-S.card) lam (n-S.card) ζ (auxiliaryRate s (n-S.card) C)
       ((2*K)*Real.log (n-S.card:ℕ)/((n-S.card:ℕ):ℝ)^s) ((τ/4)*((n-S.card:ℕ):ℝ)^s)
       ((b/2)*Real.log (n-S.card:ℕ)) (((n-S.card:ℕ):ℝ)^(-(2*a))) := by
-    simpa only [se] using atN
+    simpa only [se] using! atN
   have mn : ((n-S.card:ℕ):ℝ)≤n := by exact_mod_cast Nat.sub_le n S.card
   have lp := Real.log_nonneg (by exact_mod_cast np : (1:ℝ)≤n)
   have credit := pow_le_pow_left₀ (Nat.cast_nonneg (n-S.card)) mn s
@@ -119,7 +123,7 @@ theorem partite_lower_price {q r j lam : ℕ} (jr : j<r) (rq : r<q) (lower : Par
   intro F O m₀ marked S stage clean _ support p _ p1 pay Ω w U P R value nn legal rv vv ex past initial tested
   have atStep : AtOrder (partite (q-j) n) (Robust.partClasses (q-j) n) (Robust.Balanced (q-j) (r-j) n)
       (q-j) (r-j) lam n ζ (auxiliaryRate s n C) ((2*K)*Real.log n/(n:ℝ)^s) ((τ/4)*(n:ℝ)^s)
-      ((b/2)*Real.log n) ((n:ℝ)^(-a)) := by simpa only [se] using atN
+      ((b/2)*Real.log n) ((n:ℝ)^(-a)) := by simpa only [se] using! atN
   have lp := Real.log_nonneg (by exact_mod_cast np : (1:ℝ)≤n)
   apply partite_rank_call stage S jr rq np gp unit ((div_le_iff₀ gp).mp large |>.trans_eq (mul_comm ..))
     ((mul_comm E γ).le.trans eγ) ((mul_comm X γ).le.trans xγ) clean support atStep w U P nn legal rv vv past ex

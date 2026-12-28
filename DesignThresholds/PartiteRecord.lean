@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteSparse
-import DesignThresholds.PartiteFilling
+module
+
+public import DesignThresholds.PartiteSparse
+public import DesignThresholds.PartiteFilling
+
+@[expose] public section
 
 /-! The partite signed successor at one abstract site. The finite named
 pattern precedes private-label placement and includes every supported row
@@ -45,7 +49,7 @@ theorem lift_mass {K V : Type*} [DecidableEq K] [DecidableEq V] (A : Finset K) (
       intro I hi
       by_cases eq : I=A
       · simp [term,eq,mass]
-      · rw [term,if_neg eq,sign_mass]
+      · rw [term,ite_eq_right eq,sign_mass]
         exact (mass_push _ _).trans (cap I (mem_powerset.mp hi) eq)
     _ = _ := by simp
 

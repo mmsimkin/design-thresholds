@@ -1,7 +1,11 @@
-import DesignThresholds.DependentFinishFibers
-import DesignThresholds.DependentPrecoverRate
-import DesignThresholds.DependentOrdinaryBulk
-import DesignThresholds.PreparedInput
+module
+
+public import DesignThresholds.DependentFinishFibers
+public import DesignThresholds.DependentPrecoverRate
+public import DesignThresholds.DependentOrdinaryBulk
+public import DesignThresholds.PreparedInput
+
+@[expose] public section
 
 /-! Complete the ordinary design on the actual main-exposure fibres. -/
 noncomputable section

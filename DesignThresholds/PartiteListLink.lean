@@ -1,7 +1,11 @@
-import DesignThresholds.FillingList
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+module
+
+public import DesignThresholds.FillingList
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+
+@[expose] public section
 
 /-! The signed link at a fixed part and current label in Appendix A.3. -/
 noncomputable section
@@ -82,7 +86,7 @@ theorem marginal_link [AddCommMonoid R] (i : ι) (u : V) (x : Rows ι V R)
        _ = _ := by
          rw [Fintype.sum_prod_type_right]
          simp [g,linkRows,ite_and]
-         exact sum_congr (by ext; simp) fun z _ => by by_cases e : restrict h z = v <;> simp only [e,if_true,if_false]
+         exact sum_congr (by ext; simp) fun z _ => by by_cases e : restrict h z = v <;> simp only [e,ite_true,ite_false]
 
 omit [Fintype ι] in
 theorem compatible_link {r : ℕ} [AddCommMonoid R] (i : ι) (u : V) (x : Rows ι V R)
@@ -108,12 +112,12 @@ theorem project_assemble [AddCommMonoid R] (i : ι) (g : V → (Other i → V) �
            rw [← Equiv.apply_eq_iff_eq (upEquiv i S),Equiv.apply_symm_apply]
            exact Iff.of_eq (Prod.mk.injEq ..)
          by_cases h : z i=u ∧ (fun k : S => z k.val.val)=v
-         · simp only [eq.mpr h,if_true]; exact (if_pos h).symm
-         · simp only [eq.not.mpr h,if_false]; exact (if_neg h).symm
+         · simp only [eq.mpr h,ite_true]; exact (ite_eq_left h).symm
+         · simp only [eq.not.mpr h,ite_false]; exact (ite_eq_right h).symm
        _ = _ := by
          rw [Fintype.sum_prod_type_right]
          simp [G,ite_and]
          exact sum_congr (by ext; simp) fun z _ => by
-           by_cases e : (fun k : S => z k.val)=v <;> simp only [e,if_true,if_false]
+           by_cases e : (fun k : S => z k.val)=v <;> simp only [e,ite_true,ite_false]
 
 end DesignThresholds.PartiteList

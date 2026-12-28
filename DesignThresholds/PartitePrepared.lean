@@ -1,5 +1,9 @@
-import DesignThresholds.PartitePostPrecover
-import DesignThresholds.PartiteCompletion
+module
+
+public import DesignThresholds.PartitePostPrecover
+public import DesignThresholds.PartiteCompletion
+
+@[expose] public section
 
 /-! The interface between the completed pivot history and the sampled
 absorber. The reserve and the subtracted demand are the same in both phases. -/

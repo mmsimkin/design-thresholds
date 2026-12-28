@@ -1,4 +1,8 @@
-import DesignThresholds.Expectation
+module
+
+public import DesignThresholds.Expectation
+
+@[expose] public section
 
 /-! Finite weighted hit estimates for the random restriction in §5. The groups may
 overlap arbitrarily. The bounds apply to fixed group data, in particular after an
@@ -11,7 +15,7 @@ open Bernoulli
 
 variable {E I : Type*} [DecidableEq E]
 
-private def miss (A H : Finset E) : ℝ := if Disjoint H A then 1 else 0
+def miss (A H : Finset E) : ℝ := if Disjoint H A then 1 else 0
 
 /-- The weight contributed by the groups that contain at least one sampled symbol. -/
 def hitWeight (G : Finset I) (A : I → Finset E) (w : I → ℝ) (H : Finset E) : ℝ :=
@@ -43,7 +47,7 @@ private theorem centered_product {Q A B : Finset E} (p : ℝ) (ha : A ⊆ Q) (hb
   let a := (1-p)^A.card
   let b := (1-p)^B.card
   have both (H : Finset E) : miss (A ∪ B) H = miss A H * miss B H := by
-    by_cases ha : Disjoint H A <;> simp [miss, Finset.disjoint_union_right, ha]
+    by_cases ha : Disjoint H A <;> simp [miss, ha]
   have term (H : Finset E) : (a - miss A H) * (b - miss B H) =
       (miss (A ∪ B) H - a * miss B H) - (b * miss A H - a * b) := by rw [both]; ring
   change expect Q p (fun H => (a - miss A H) * (b - miss B H)) = _

@@ -1,7 +1,11 @@
-import DesignThresholds.RankOneCertificate
-import DesignThresholds.RankOneClosure
-import DesignThresholds.PartiteServicedInstallation
-import DesignThresholds.PartiteSources
+module
+
+public import DesignThresholds.RankOneCertificate
+public import DesignThresholds.RankOneClosure
+public import DesignThresholds.PartiteServicedInstallation
+public import DesignThresholds.PartiteSources
+
+@[expose] public section
 
 /-! Activation from a completed rank-one service on its actual tested
 arm lists. The remaining reserve is the original flexible set minus

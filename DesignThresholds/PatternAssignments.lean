@@ -1,4 +1,8 @@
-import DesignThresholds.PatternLoads
+module
+
+public import DesignThresholds.PatternLoads
+
+@[expose] public section
 
 /-! Counts for injective placements avoiding already assigned root labels.
 The alphabets may coincide, overlap, or be distinct part classes. -/
@@ -52,12 +56,12 @@ theorem placement_count (alphabet : P → Finset V) (old : Finset V) {n : ℕ}
     · apply Finset.mem_union_right
       by_cases inj : Function.Injective f
       · have ho : ¬ ∀ i, f i ∉ old := fun h => hp (Finset.mem_filter.mpr ⟨hf,inj,h⟩)
-        push_neg at ho
+        push Not at ho
         obtain ⟨i,hi⟩ := ho
         exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr
           ⟨(i,f i),Finset.mem_product.mpr ⟨Finset.mem_univ _,hi⟩,Finset.mem_filter.mpr ⟨hf,rfl⟩⟩)
       · unfold Function.Injective at inj
-        push_neg at inj
+        push Not at inj
         obtain ⟨i,j,eq,ne⟩ := inj
         exact Finset.mem_union_left _ (Finset.mem_biUnion.mpr
           ⟨(i,j),Finset.mem_product.mpr ⟨Finset.mem_univ _,Finset.mem_univ _⟩,Finset.mem_filter.mpr ⟨hf,ne,eq⟩⟩)

@@ -1,5 +1,9 @@
-import DesignThresholds.DenseStage
-import DesignThresholds.PartiteListMove
+module
+
+public import DesignThresholds.DenseStage
+public import DesignThresholds.PartiteListMove
+
+@[expose] public section
 
 /-! Successive type corrections use a fixed unsigned list. Its only
 nonuniform contribution to the load on a face is the original capacity

@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteInstallComparison
-import DesignThresholds.RobustReduction
+module
+
+public import DesignThresholds.PartiteInstallComparison
+public import DesignThresholds.RobustReduction
+
+@[expose] public section
 
 /-! The exact remaining random preparation input for the partite theorem.
 The rank induction, four-source rate budget, and reduction to PartiteSharp
@@ -91,7 +95,7 @@ theorem partite_robust_of_installations (s lam : ℕ) (sp : 0<s) (hl : 1≤lam) 
     (input : ∀ k,1≤k → k≤r → InstallationInput (s+k) k lam) :
     Robust.PartiteInput (s+r) r lam := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     apply partite_step_of_installation hr (by omega) hl (input r hr le_rfl)
     intro j pos less
     rw [show s+r-j=s+(r-j) by omega]

@@ -1,4 +1,8 @@
-import DesignThresholds.PivotForbidden
+module
+
+public import DesignThresholds.PivotForbidden
+
+@[expose] public section
 
 /-! Projection of the physical exclusions to the link. Positive-coordinate
 restriction is restored to the entire past-independent exposure domain. -/
@@ -59,7 +63,7 @@ theorem outside_pool {q r lam : ℕ} (O : Set (Finset (Fin n))) (γ : ℝ)
     obtain ⟨R,rec,part⟩ : ∃ R∈F.past,R⊆lift S t := by simpa [Cascade.Survives] using old
     exact Or.inl (mem_filter.mpr ⟨rank,mem_filter.mpr ⟨mem_filter.mpr ⟨mem_ordinary.mpr
       (by rw [lift_card,mem_ordinary.mp rank]; omega),base_subset ..⟩,pos,Or.inr (Or.inr (Or.inl ⟨R,rec,part⟩))⟩⟩)
-  · push_neg at pos
+  · push Not at pos
     obtain ⟨E,mem,through,zero⟩ := pos
     obtain ⟨e,rfl⟩ := exists_lift through
     obtain ⟨part,sz⟩ := mem_powersetCard.mp mem

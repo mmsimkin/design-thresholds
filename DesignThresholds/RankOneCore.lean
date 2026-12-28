@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Logic.Equiv.Fintype
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Nat.Choose.Bounds
-import Mathlib.Tactic
-import DesignThresholds.BulkProduct
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Logic.Equiv.Fintype
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.Tactic
+public import DesignThresholds.BulkProduct
+
+@[expose] public section
 
 /-! Finite sampling without replacement for bounded-degree partite templates. -/
 noncomputable section
@@ -119,10 +123,10 @@ theorem choose_tilt (n s : ℕ) (ns : 0<s) (sn : s≤n) :
       (f:=fun j => z^j*(1:ℝ)^(n-j)*(n.choose j:ℝ)) (fun j _ => by positivity) (mem_range.mpr (by omega : s<n+1)))
   have powcap : (1+z)^n≤Real.exp (s:ℝ) := by
     have bound := pow_le_pow_left₀ (by positivity : 0≤1+z) (by linarith only [Real.add_one_le_exp z] : 1+z≤Real.exp z) n
-    rw [← Real.exp_nat_mul,show (n:ℝ)*z=s by dsimp [z]; field_simp] at bound
+    rw [← Real.exp_natCast_mul,show (n:ℝ)*z=s by dsimp [z]; field_simp] at bound
     exact bound
   have small : Real.exp (s:ℝ)≤(3:ℝ)^s := by
-    rw [← mul_one (s:ℝ),Real.exp_nat_mul]
+    rw [← mul_one (s:ℝ),Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (Real.exp_pos _).le Real.exp_one_lt_three.le s
   have pos := pow_pos zp s
   apply le_of_mul_le_mul_left (a:=z^s) _ pos
@@ -235,12 +239,12 @@ theorem core_exists {m : ℕ} (large : 2≤m) (lcard : Fintype.card L=3*m) (rcar
       have finish := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤1/4) (by norm_num : (1/4:ℝ)≤1/2) j
       have fin := mul_le_mul_of_nonneg_left finish (show 0≤count/4 by positivity)
       change ((level a).card:ℝ)≤_
-      rw [show level a=(T a).biUnion (fun p => failures p.1 p.2) from if_pos small]
+      rw [show level a=(T a).biUnion (fun p => failures p.1 p.2) from ite_eq_left small]
       change count*(((3*m).choose a:ℝ)*((2*m).choose a:ℝ)*rate)≤count*(1/4:ℝ)^(j+1) at shrinks
       rw [pow_succ] at shrinks
       change (((T a).biUnion family).card:ℝ)≤_
       linarith only [each,shrinks,fin]
-    · rw [show level (j+1)=∅ from if_neg small];simp;positivity
+    · rw [show level (j+1)=∅ from ite_eq_right small];simp;positivity
   let bad := (range (3*m)).biUnion (fun j => level (j+1))
   have bound : (bad.card:ℝ)<count := by
     have raw := Nat.cast_le (α:=ℝ).mpr (card_biUnion_le (s:=range (3*m)) (t:=fun j => level (j+1)))
@@ -268,7 +272,7 @@ theorem core_exists {m : ℕ} (large : 2≤m) (lcard : Fintype.card L=3*m) (rcar
   have capL := card_le_univ S
   rw [lcard] at capL
   refine mem_biUnion.mpr ⟨S.card-1,mem_range.mpr (by omega),?_⟩
-  rw [Nat.sub_add_cancel sz,show level S.card= _ from if_pos small]
+  rw [Nat.sub_add_cancel sz,show level S.card= _ from ite_eq_left small]
   exact mem_biUnion.mpr ⟨(S,T'),pair,actual⟩
 
 end

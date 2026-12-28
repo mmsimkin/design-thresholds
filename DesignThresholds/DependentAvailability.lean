@@ -1,4 +1,8 @@
-import DesignThresholds.DependentDegreeCap
+module
+
+public import DesignThresholds.DependentDegreeCap
+
+@[expose] public section
 
 /-! Lists excluded at a clean face can depend on the independent auxiliary
 experiment. The conditional main moment bound pays for those lists. -/

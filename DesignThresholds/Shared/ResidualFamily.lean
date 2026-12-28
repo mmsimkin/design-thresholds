@@ -1,4 +1,8 @@
-import DesignThresholds.Shared.SelectionBounds
+module
+
+public import DesignThresholds.Shared.SelectionBounds
+
+@[expose] public section
 
 /-! Physical output of the shared-residual construction (Lemma 6). -/
 

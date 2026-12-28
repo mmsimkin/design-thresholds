@@ -1,6 +1,10 @@
-import DesignThresholds.DependentTheorem
-import DesignThresholds.HittingWrappers
-import DesignThresholds.WindowTransfer
+module
+
+public import DesignThresholds.DependentTheorem
+public import DesignThresholds.HittingWrappers
+public import DesignThresholds.WindowTransfer
+
+@[expose] public section
 
 /-! The original uniform-order hitting-time theorem and the solution
 probabilities in its additive window. -/

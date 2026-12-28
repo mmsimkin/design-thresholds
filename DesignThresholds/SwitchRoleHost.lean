@@ -1,6 +1,12 @@
-import DesignThresholds.SwitchAvailability
-import DesignThresholds.MaskHost
-import DesignThresholds.MaskSwitch
+module
+
+public import DesignThresholds.SwitchAvailability
+public import DesignThresholds.MaskHost
+public import DesignThresholds.MaskSwitch
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! The physical §6 rainbow host contains every role of every correctly coloured switch. -/
 noncomputable section

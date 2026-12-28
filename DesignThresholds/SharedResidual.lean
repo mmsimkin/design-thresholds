@@ -1,6 +1,10 @@
-import DesignThresholds.Shared.ResidualFamily
-import DesignThresholds.Shared.StartingFamily
-import DesignThresholds.Shared.RestrictionParameters
+module
+
+public import DesignThresholds.Shared.ResidualFamily
+public import DesignThresholds.Shared.StartingFamily
+public import DesignThresholds.Shared.RestrictionParameters
+
+@[expose] public section
 
 /-! The shared-residual theorem of §5 with finite uniform tolerances. -/
 noncomputable section

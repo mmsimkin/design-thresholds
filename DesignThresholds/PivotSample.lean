@@ -1,5 +1,9 @@
-import DesignThresholds.FreshSteps
-import DesignThresholds.OrdinaryLink
+module
+
+public import DesignThresholds.FreshSteps
+public import DesignThresholds.OrdinaryLink
+
+@[expose] public section
 
 /-! Transfer from a lower-rank link sample to its assigned physical block
 coordinates in the precover. A zero-demand face can rule out an unassigned block. -/

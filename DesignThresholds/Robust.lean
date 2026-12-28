@@ -1,5 +1,9 @@
-import DesignThresholds.Targets
-import DesignThresholds.PartiteStars
+module
+
+public import DesignThresholds.Targets
+public import DesignThresholds.PartiteStars
+
+@[expose] public section
 
 /-! The robust decomposition input (Theorem 2, §1) and its complete-host specialization. -/
 noncomputable section
@@ -89,7 +93,7 @@ theorem complete_instance (ambient : ℕ → Finset (Finset V)) (classes : Finse
     intro t ht
     have h := hcard r e he
     exact ⟨(Finset.card_lt_card ht).trans_eq h, hdown e (by rwa [h]) t ht.1⟩
-  refine ⟨⟨by simpa using hr, by simpa using h0⟩, fun _ h => h, ?_, ?_, ?_, ?_, ?_,
+  refine ⟨⟨by simpa using (show 0 < r from hr), by simpa using h0⟩, fun _ h => h, ?_, ?_, ?_, ?_, ?_,
     Finset.empty_subset _, ?_⟩
   · intro I hI S hs
     exact ⟨(Finset.card_le_card hs).trans_lt hI.1, hdown I hI.2 S hs⟩
@@ -111,7 +115,7 @@ theorem complete_instance (ambient : ℕ → Finset (Finset V)) (classes : Finse
       apply Finset.eq_empty_iff_forall_notMem.mpr
       intro e he
       obtain ⟨hm, _, hn⟩ := Finset.mem_filter.mp he
-      exact hn (if_pos hm)
+      exact hn (ite_eq_left hm)
     simp [he, degree, mul_nonneg hζ]
   · intro e _
     simp [degree, mul_nonneg hζ]
@@ -127,7 +131,7 @@ theorem ordinary_full_divisible {q r n lam : ℕ} (h : Admissible q r lam n) :
   intro i hi I hI
   have card := mem_ordinary.mp hI
   have hs : ∀ e ∈ star (ordinary n r) I, fullDemand (ordinary n r) lam e = lam :=
-    fun _ he => if_pos (Finset.mem_filter.mp he).1
+    fun _ he => ite_eq_left (Finset.mem_filter.mp he).1
   rw [Finset.sum_const_nat hs, card_ordinary_star _ (by omega), card, Nat.mul_comm]
   exact h i hi
 
@@ -147,7 +151,7 @@ theorem partite_full_balanced (q r n lam : ℕ) :
     unfold projection
     rw [Finset.sum_const_nat (m := lam) (fun e he => ?_), card_partite_star_fixed_parts S I hs hinj,
       hc, (mem_partite.mp hI).1]
-    apply if_pos
+    apply ite_eq_left
     have hmem := (Finset.mem_filter.mp (Finset.mem_filter.mp he).1).1
     rwa [hc] at hmem
   exact (proj S hS hs).trans (proj T hT ht).symm

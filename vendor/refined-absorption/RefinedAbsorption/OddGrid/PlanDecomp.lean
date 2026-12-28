@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: give the missing incidence explicitly when reducing the conditional.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.OddGrid.Plan
 
@@ -108,9 +109,8 @@ lemma plan_stRes (hok : PlanOK sp X) {t : ℕ} (ht : t < sp.length) (Ls : Finset
       · simp [pwP, hu]
       · intro e' he'' hne
         simp only [pwP]
-        rw [if_neg]
-        intro hu'
-        exact hne (hlon e' (by rw [← outs_inp (K := K) q t]; exact he'') hu')
+        exact if_neg (show u ∉ e' from fun hu' =>
+          hne (hlon e' (by rw [← outs_inp (K := K) q t]; exact he'') hu'))
       · intro h; exact absurd he h
     rw [hcls, castHom_eq_zero_iff hd] at hc
     simp [hc]

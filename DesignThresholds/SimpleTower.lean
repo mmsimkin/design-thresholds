@@ -1,5 +1,11 @@
-import DesignThresholds.GabberTower
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import DesignThresholds.GabberTower
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! A simple graph realization of the graph input to Appendix A.2.
 Replacing every indexed edge by a three-edge path also turns each old
@@ -136,7 +142,7 @@ theorem order_bound {D : ℕ} (bound : ∀v,valency ends v≤D) :
   omega
 
 omit [Fintype V] in
-private theorem lift_cycle (z : E→ℝ) (circ : Circulation ends z) :
+theorem lift_cycle (z : E→ℝ) (circ : Circulation ends z) :
     Circulation (liftEnds ends) (fun i=>z (original i)) := by
   intro f
   have old := circ (fun v=>f (.inl v))

@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteLink
-import DesignThresholds.PivotSample
+module
+
+public import DesignThresholds.PartiteLink
+public import DesignThresholds.PivotSample
+
+@[expose] public section
 
 /-! Fixed-pivot physical batches and their probability on the actually
 assigned transversal blocks. A fictitious bit through a zero-demand row

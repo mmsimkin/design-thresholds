@@ -1,5 +1,9 @@
-import DesignThresholds.Isolation
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import DesignThresholds.Isolation
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-! Enumeration of transversal faces and their stars for the partite lower bound. -/
 

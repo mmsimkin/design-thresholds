@@ -1,6 +1,10 @@
-import DesignThresholds.PhysicalPieces
-import DesignThresholds.TemplateFinalization
-import DesignThresholds.PredicateTransport
+module
+
+public import DesignThresholds.PhysicalPieces
+public import DesignThresholds.TemplateFinalization
+public import DesignThresholds.PredicateTransport
+
+@[expose] public section
 
 /-! Assemble the installed physical sites, charging their candidate blocks
 to the copy pool and added faces. -/

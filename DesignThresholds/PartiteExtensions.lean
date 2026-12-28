@@ -1,5 +1,9 @@
-import DesignThresholds.OrderedExtensions
-import DesignThresholds.PatternAssignments
+module
+
+public import DesignThresholds.OrderedExtensions
+public import DesignThresholds.PatternAssignments
+
+@[expose] public section
 
 /-! Ordered extensions of a live physical ground with prescribed position
 alphabets. Several variables may use the same part. -/

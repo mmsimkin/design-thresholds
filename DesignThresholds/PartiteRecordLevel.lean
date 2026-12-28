@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteRecordPlacement
-import DesignThresholds.PhysicalLevel
-import DesignThresholds.PartitePivotObstacles
+module
+
+public import DesignThresholds.PartiteRecordPlacement
+public import DesignThresholds.PhysicalLevel
+public import DesignThresholds.PartitePivotObstacles
+
+@[expose] public section
 
 /-! Count the absolute multiplicities of partite lower-rank records after
 deleting any obsolete sites. An existing parent occurrence may be used by at

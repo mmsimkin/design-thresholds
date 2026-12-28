@@ -1,4 +1,8 @@
-import DesignThresholds.BulkBalls
+module
+
+public import DesignThresholds.BulkBalls
+
+@[expose] public section
 
 /-! The manuscript's integer choices of D and k give an exceptional-ball bound
 smaller than any prescribed inverse power, uniformly over the finite input. -/

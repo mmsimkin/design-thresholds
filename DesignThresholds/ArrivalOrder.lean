@@ -1,7 +1,11 @@
-import DesignThresholds.Process
-import DesignThresholds.BulkProduct
-import Mathlib.Data.Fintype.Sort
-import Mathlib.Data.Prod.Lex
+module
+
+public import DesignThresholds.Process
+public import DesignThresholds.BulkProduct
+public import Mathlib.Data.Fintype.Sort
+public import Mathlib.Order.Prod.Lex.Basic
+
+@[expose] public section
 
 /-! Generate an exact uniform order of physical blocks by sorting independent
 categorical arrival bands, using an independent uniform ordering within ties.
@@ -12,18 +16,18 @@ open Finset Bulk.Product
 open scoped Classical
 variable {E Ω : Type} [Fintype E] [Fintype Ω] {N : ℕ}
 
-private def key (v : Fin N→ℕ) (i : Fin N) : Lex (ℕ × Fin N) := toLex (v i,i)
-private def keys (v : Fin N→ℕ) := univ.image (key v)
-private theorem key_inj (v : Fin N→ℕ) : Function.Injective (key v) :=
+def key (v : Fin N→ℕ) (i : Fin N) : Lex (ℕ × Fin N) := toLex (v i,i)
+def keys (v : Fin N→ℕ) := univ.image (key v)
+theorem key_inj (v : Fin N→ℕ) : Function.Injective (key v) :=
   fun _ _ eq => congrArg (fun p => (ofLex p).2) eq
-private theorem key_size (v : Fin N→ℕ) : (keys v).card=N := by
+theorem key_size (v : Fin N→ℕ) : (keys v).card=N := by
   rw [keys,card_image_of_injective _ (key_inj v),card_univ,Fintype.card_fin]
-private def labelled (v : Fin N→ℕ) : Fin N ≃ ↥(keys v) :=
+def labelled (v : Fin N→ℕ) : Fin N ≃ ↥(keys v) :=
   Equiv.ofBijective (fun i => ⟨key v i,mem_image.mpr ⟨i,mem_univ _,rfl⟩⟩) ⟨
     fun _ _ eq => key_inj v (congrArg Subtype.val eq),fun a=>by
       obtain ⟨i,_,eq⟩ := mem_image.mp a.property
       exact ⟨i,Subtype.ext eq⟩⟩
-private def sorter (v : Fin N→ℕ) : Equiv.Perm (Fin N) :=
+def sorter (v : Fin N→ℕ) : Equiv.Perm (Fin N) :=
   (labelled v).trans ((keys v).orderIsoOfFin (key_size v)).symm.toEquiv
 
 private theorem sorter_lt (v : Fin N→ℕ) (i j : Fin N) :

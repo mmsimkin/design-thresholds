@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteGround
-import DesignThresholds.PartiteExtensions
+module
+
+public import DesignThresholds.PartiteGround
+public import DesignThresholds.PartiteExtensions
+
+@[expose] public section
 
 /-! Strong transversal block extensions, retaining the leading coefficient one. -/
 noncomputable section

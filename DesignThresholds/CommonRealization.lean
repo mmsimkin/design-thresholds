@@ -1,6 +1,10 @@
-import DesignThresholds.MaskRegular
-import DesignThresholds.MaskAvailability
-import DesignThresholds.MaskClasses
+module
+
+public import DesignThresholds.MaskRegular
+public import DesignThresholds.MaskAvailability
+public import DesignThresholds.MaskClasses
+
+@[expose] public section
 
 /-! A single realization of the auxiliary mask and reserve on the ordinary
 host. All roots, slot vertices, ridge tests, and reserve patterns see this
@@ -19,11 +23,11 @@ theorem avoid_six {E C : Type*} [Fintype E] [DecidableEq E] [Fintype C]
   by_contra no
   have hit (x : E→Outcome C) : a x ∨ b x ∨ c x ∨ d x ∨ e x ∨ f x := by
     by_contra missed
-    push_neg at missed
+    push Not at missed
     exact no ⟨x,missed⟩
   let ab (x : E→Outcome C) := a x ∨ b x ∨ c x ∨ d x ∨ e x ∨ f x
   have total : prob L ab=1 := by
-    simp only [prob,ab,if_pos (hit _),←Fintype.prod_sum,L.total,prod_const_one]
+    simp only [prob,ab,ite_eq_left (hit _),←Fintype.prod_sum,L.total,prod_const_one]
   have h := add a (fun x => b x ∨ c x ∨ d x ∨ e x ∨ f x)
   change prob L ab≤_ at h
   rw [total] at h

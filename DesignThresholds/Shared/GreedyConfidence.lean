@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.GreedyLossTail
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import DesignThresholds.Shared.GreedyLossTail
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-! Positive mass of greedy histories with small centered losses under c log N ≪ D. -/
 noncomputable section
@@ -29,7 +33,7 @@ private theorem prefactor {N d n u : ℕ} (hN : max 2 (8*d) ≤ N) (hn : n ≤ d
   have pos : 0 < (N:ℝ) := by linarith
   have exp_eq : Real.exp (-5*Real.log N) = ((N:ℝ)^5)⁻¹ := by
     rw [neg_mul, Real.exp_neg]
-    exact congrArg Inv.inv (by simpa [Real.exp_log pos] using Real.exp_nat_mul (Real.log N) 5)
+    exact congrArg Inv.inv (by simpa [Real.exp_log pos] using Real.exp_natCast_mul 5 (Real.log N))
   rw [exp_eq, ← div_eq_mul_inv, div_le_iff₀ (pow_pos pos _)]
   have count := mul_le_mul hs us (by positivity : 0 ≤ (u:ℝ)+1) (by positivity : 0 ≤ (d:ℝ)*N)
   have cube := pow_le_pow_right₀ (show 1 ≤ (N:ℝ) by linarith) (by decide : 3 ≤ 5)

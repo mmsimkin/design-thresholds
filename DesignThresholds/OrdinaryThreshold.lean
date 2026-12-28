@@ -1,10 +1,14 @@
-import DesignThresholds.FinalConstants
-import DesignThresholds.InitialClosure
-import DesignThresholds.OrdinarySources
-import DesignThresholds.ServicedRun
-import DesignThresholds.MachineSafety
-import DesignThresholds.PreparedRunRate
-import DesignThresholds.PhysicalInstallationRate
+module
+
+public import DesignThresholds.FinalConstants
+public import DesignThresholds.InitialClosure
+public import DesignThresholds.OrdinarySources
+public import DesignThresholds.ServicedRun
+public import DesignThresholds.MachineSafety
+public import DesignThresholds.PreparedRunRate
+public import DesignThresholds.PhysicalInstallationRate
+
+@[expose] public section
 
 /-! The ordinary installation on the common mask. All constants precede
 the host and its physical role and arm arrays. -/

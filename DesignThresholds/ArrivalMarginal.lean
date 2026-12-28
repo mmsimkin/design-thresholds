@@ -1,5 +1,9 @@
-import DesignThresholds.PhysicalSeparation
-import DesignThresholds.PivotSample
+module
+
+public import DesignThresholds.PhysicalSeparation
+public import DesignThresholds.PivotSample
+
+@[expose] public section
 
 /-! Forgetting all but one arrival flag gives exactly the Bernoulli law
 on the original physical block set. -/
@@ -42,11 +46,11 @@ theorem sampled_event {E : Type} [Fintype E] [DecidableEq E] {惟 : E鈫扵ype} [鈭
   simp only [powerset_univ,sum_filter]
   apply sum_congr rfl;intro H _
   by_cases h : event H
-  路 rw [if_pos h,鈫恠ampled_atom L hit marginal H]
+  路 rw [ite_eq_left h,鈫恠ampled_atom L hit marginal H]
     unfold prob;apply sum_congr rfl
     intro x _
     by_cases eq : sampled hit x=H <;> simp [cost,eq,h,atom]
-  路 rw [if_neg h]
+  路 rw [ite_eq_right h]
     exact sum_eq_zero (fun x hx=>by
       by_cases eq : sampled hit x=H <;> simp [cost,eq,h])
 

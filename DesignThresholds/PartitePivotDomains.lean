@@ -1,4 +1,8 @@
-import DesignThresholds.PartitePivotForbidden
+module
+
+public import DesignThresholds.PartitePivotForbidden
+
+@[expose] public section
 
 /-! The predetermined exposure domain, including unused auxiliary link bits
 on forbidden or zero-demand coordinates. -/
@@ -34,8 +38,9 @@ theorem link_pool_domain (m : Row q n→ℕ) (S : Pivot q n j) (jq : j≤q) :
   intro Q hQ
   obtain ⟨t,ht,rfl⟩ := mem_map.mp hQ
   obtain ⟨rank,live,_⟩ := mem_filter.mp ht
-  exact mem_filter.mpr ⟨mem_filter.mpr ⟨by simpa only [Nat.add_sub_of_le jq] using S.lift_transversal.mpr rank,
-    subset_union_left⟩,live⟩
+  have grown : S.lift t ∈ partite q n q := by
+    simpa only [Nat.add_sub_of_le jq] using S.lift_transversal.mpr rank
+  exact mem_filter.mpr ⟨mem_filter.mpr ⟨grown,subset_union_left⟩,live⟩
 
 theorem outside_pool (O : Set (Row q n)) (γ : ℝ) (m : Row q n→ℕ) (S : Pivot q n j) (jr : j≤r) (jq : j≤q)
     {t} (rank : t∈partite (q-j) n (q-j)) (out : t∉F.linkPool r m S) :
@@ -47,7 +52,7 @@ theorem outside_pool (O : Set (Row q n)) (γ : ℝ) (m : Row q n→ℕ) (S : Piv
       fun live => old (fun P hP => live P (mem_union_right _ hP))
     exact Or.inl (mem_filter.mpr ⟨rank,mem_filter.mpr ⟨mem_filter.mpr ⟨grown,subset_union_left⟩,
       pos,Or.inr (Or.inr (Or.inl dirty))⟩⟩)
-  · push_neg at pos
+  · push Not at pos
     obtain ⟨E,inQ,base,zero⟩ := pos
     obtain ⟨inc,sz⟩ := mem_powersetCard.mp inQ
     have legal := Bulk.Partite.downward grown inc

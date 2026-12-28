@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteRunFrame
-import DesignThresholds.PartiteServicedInstallation
-import DesignThresholds.PartiteSources
+module
+
+public import DesignThresholds.PartiteRunFrame
+public import DesignThresholds.PartiteServicedInstallation
+public import DesignThresholds.PartiteSources
+
+@[expose] public section
 
 /-! A completed installation has one serviced switch for every current
 physical ticket. Transfer the packed tickets to those distinct visit positions. -/

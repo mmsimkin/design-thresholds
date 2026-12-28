@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteMultiData
+module
+
+public import DesignThresholds.PartiteMultiData
+
+@[expose] public section
 
 /-! Physical balance of a simple family implies the equal signed marginals
 needed by the rooted partite filling, including rows outside their type. -/
@@ -25,7 +29,7 @@ theorem restricted_eq {e u : Face} {I T : Finset (Fin q)} (sub : T⊆I)
 
 private theorem marginal_indicator (J : Finset Face) (I T : Finset (Fin q)) (u : Face) :
     marginal T (slice I (indicatorRows J)) u=((J.filter (fun e=>e.image Prod.fst=I ∧ restrict T e=u)).card:ℤ) := by
-  simp only [marginal,Finsupp.mapDomain,Finsupp.sum,Finsupp.finset_sum_apply,slice,Finsupp.support_filter,
+  simp only [marginal,Finsupp.mapDomain,Finsupp.sum,_root_.sum_apply,slice,Finsupp.support_filter,
     indicatorRows_support,Finsupp.filter_apply,indicatorRows_apply,sum_filter]
   rw [←sum_boole (R:=ℤ)]
   apply sum_congr rfl

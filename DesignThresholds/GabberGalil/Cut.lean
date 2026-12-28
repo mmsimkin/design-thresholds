@@ -1,6 +1,10 @@
-import DesignThresholds.GabberGalil.Energy
-import DesignThresholds.TowerDegrees
-import DesignThresholds.CutVariation
+module
+
+public import DesignThresholds.GabberGalil.Energy
+public import DesignThresholds.TowerDegrees
+public import DesignThresholds.CutVariation
+
+@[expose] public section
 
 /-! Edge expansion for the single-level unit-shear graph on the two-dimensional torus.
 Each forward move has its own edge index, including when endpoints coincide. -/

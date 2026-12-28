@@ -1,5 +1,9 @@
-import DesignThresholds.DamageCoordinates
-import DesignThresholds.DeletedExtensions
+module
+
+public import DesignThresholds.DamageCoordinates
+public import DesignThresholds.DeletedExtensions
+
+@[expose] public section
 
 /-! Historical witnesses for the reserve damage rule in §7, before each ridge deletion. -/
 noncomputable section

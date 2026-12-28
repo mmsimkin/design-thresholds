@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteLinkMass
+module
+
+public import DesignThresholds.PartiteLinkMass
+
+@[expose] public section
 
 /-! Link lists installed in a common pool. All degree statements concern
 the realised lists simultaneously over prescriptions. -/
@@ -96,7 +100,7 @@ theorem shared_link_lists [Nonempty F] (i : ι) (h n : ℕ) (C : Rows ι V ℕ)
       have small : (scope (strip (testOf S u))).card ≤ h := by omega
       have size : (scope (testOf S u)).card = h+1 := (congrArg card (scope_test S u)).trans rank
       have out := successful (testOf S u) size.ge (by omega) fr
-      rw [if_pos small,size,show h+2-(h+1)=1 by omega,pow_one,loadEq] at out
+      rw [ite_eq_left small,size,show h+2-(h+1)=1 by omega,pow_one,loadEq] at out
       have normalized : ((∑ a, project S (W a) u:ℕ):ℝ) ≤ 2*(D^h*ξ*n)+logTerm := by
         convert out using 1
         congr! 8

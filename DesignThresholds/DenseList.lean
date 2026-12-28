@@ -1,5 +1,9 @@
-import DesignThresholds.DenseRun
-import DesignThresholds.RidgeLines
+module
+
+public import DesignThresholds.DenseRun
+public import DesignThresholds.RidgeLines
+
+@[expose] public section
 
 /-! Appendix A, Lemma 13. A single filling list for all balanced integer
 targets at the given capacities, on the unaltered graph labels. -/

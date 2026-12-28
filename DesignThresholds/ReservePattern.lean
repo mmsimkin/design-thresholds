@@ -1,5 +1,9 @@
-import DesignThresholds.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import DesignThresholds.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 /-! The named depth-two extension pattern in §7. The first component of a
 position is its part, which is preserved by all block and face embeddings. -/
@@ -21,6 +25,9 @@ this gives the entire base block, including its q−r extension positions. -/
 def point (f : Finset (Fin q)) : Fin q ↪ Position q :=
   ⟨fun i => (i, if i ∈ f then none else tag root f), fun _ _ h => congrArg Prod.fst h⟩
 
+@[simp] theorem point_apply (f : Finset (Fin q)) (i : Fin q) :
+    point root f i = (i, if i ∈ f then none else tag root f) := rfl
+
 def face (f I : Finset (Fin q)) := I.map (point root f)
 
 def block (f : Finset (Fin q)) := face root f Finset.univ
@@ -41,7 +48,7 @@ def required (r : ℕ) := (ordinary q r).biUnion (requests root r)
 
 theorem face_parts (f I : Finset (Fin q)) : (face root f I).image Prod.fst = I := by
   ext i
-  simp [face, Finset.map_eq_image, Finset.image_image, Function.comp_def, point]
+  simp [face, Finset.map_eq_image, Finset.image_image, Function.comp_def]
 
 theorem requests_eq_boundary (r : ℕ) (f : Finset (Fin q)) :
     requests root r f = ((block root f).powersetCard r).erase (face root f f) := by
@@ -58,11 +65,11 @@ private theorem mem_group {f : Finset (Fin q)} {i : Fin q} {t : Option (Finset (
     obtain ⟨k,hk,heq⟩ := Finset.mem_map.mp h
     obtain ⟨_,hn⟩ := Finset.mem_sdiff.mp hk
     change (k,if k ∈ f then none else tag root f) = (i,t) at heq
-    rw [if_neg hn] at heq
+    rw [ite_eq_right hn] at heq
     cases heq
     exact ⟨hn,rfl⟩
   · rintro ⟨h,rfl⟩
-    exact Finset.mem_map.mpr ⟨i,Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,h⟩, by simp [point,h]⟩
+    exact Finset.mem_map.mpr ⟨i,Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,h⟩, by simp [h]⟩
 
 theorem groups_disjoint {f g : Finset (Fin q)} (hne : f ≠ g) : Disjoint (group root f) (group root g) := by
   apply Finset.disjoint_left.mpr
@@ -75,11 +82,11 @@ private theorem fixed_mem {i : Fin q} {t : Option (Finset (Fin q))} :
   · intro h
     obtain ⟨k,hk,he⟩ := Finset.mem_map.mp h
     change (k,if k ∈ root then none else tag root root) = (i,t) at he
-    rw [if_pos hk] at he
+    rw [ite_eq_left hk] at he
     cases he
     exact ⟨hk,rfl⟩
   · rintro ⟨hi,rfl⟩
-    exact Finset.mem_map.mpr ⟨i,hi,by simp [point,hi]⟩
+    exact Finset.mem_map.mpr ⟨i,hi,by simp [hi]⟩
 
 theorem free_disjoint_fixed (r : ℕ) : Disjoint (free root r) (fixed root) := by
   apply Finset.disjoint_left.mpr
@@ -190,7 +197,7 @@ theorem positions_eq {r : ℕ} (hroot : root.card = r) :
     obtain ⟨f,hf,hx⟩ := Finset.mem_biUnion.mp hx
     obtain ⟨i,_,rfl⟩ := Finset.mem_map.mp hx
     by_cases hi : i ∈ f
-    · have eq : point root f i = (i,none) := by simp [point,hi]
+    · have eq : point root f i = (i,none) := by simp [hi]
       rw [eq]
       by_cases hir : i ∈ root
       · exact Finset.mem_union_left _ ((fixed_mem root).mpr ⟨hir,rfl⟩)

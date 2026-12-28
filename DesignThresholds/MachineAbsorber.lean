@@ -1,4 +1,8 @@
-import DesignThresholds.SwitchTrace
+module
+
+public import DesignThresholds.SwitchTrace
+
+@[expose] public section
 
 /-! The physical absorber on the actual final switch-machine trace. -/
 noncomputable section

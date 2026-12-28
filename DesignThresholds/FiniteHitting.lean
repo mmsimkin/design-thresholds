@@ -1,6 +1,10 @@
-import DesignThresholds.MarkedHistory
-import DesignThresholds.PaidHistory
-import DesignThresholds.FiberSum
+module
+
+public import DesignThresholds.MarkedHistory
+public import DesignThresholds.PaidHistory
+public import DesignThresholds.FiberSum
+
+@[expose] public section
 
 /-! Sum the residual completion estimates over the disclosed low-star histories,
 then average over the auxiliary priority to recover the original uniform order. -/

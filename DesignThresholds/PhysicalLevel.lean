@@ -1,5 +1,9 @@
-import DesignThresholds.RecordPlacement
-import DesignThresholds.ParentLoads
+module
+
+public import DesignThresholds.RecordPlacement
+public import DesignThresholds.ParentLoads
+
+@[expose] public section
 
 /-! Simultaneous ordinary records at one physical rank with signed occurrence loads. -/
 noncomputable section
@@ -41,14 +45,14 @@ theorem signedOldDegree_eq (U F C : Finset V) (k : ℕ) (v : Weights V) :
     signedOldDegree U F k v C = if Disjoint C F then signedDegree U k v C else 0 := by
   classical
   by_cases d : Disjoint C F
-  · rw [if_pos d]
+  · rw [ite_eq_left d]
     unfold signedOldDegree signedDegree star
     apply Finset.sum_congr _ (by intros; rfl)
     apply Finset.filter_congr
     intro B _
     exact ⟨fun h => h.trans Finset.sdiff_subset, fun h x hx => Finset.mem_sdiff.mpr
       ⟨h hx,fun xf => Finset.disjoint_left.mp d hx xf⟩⟩
-  · rw [if_neg d]
+  · rw [ite_eq_right d]
     apply Finset.sum_eq_zero
     intro B hB
     obtain ⟨x,xc,xf⟩ := Finset.not_disjoint_iff.mp d
@@ -152,8 +156,8 @@ theorem variable_invariant_step {k g L : ℕ} {U S O F : Finset V}
   intro C sz
   rw [variable_insert out]
   by_cases d : Disjoint C F
-  · simpa only [if_pos d,zero_add] using previous C sz
-  rw [if_neg d,Nat.cast_add]
+  · simpa only [ite_eq_left d,zero_add] using previous C sz
+  rw [ite_eq_right d,Nat.cast_add]
   by_cases empty : signedDegree U k z C=0
   · simpa [empty] using previous C sz
   obtain ⟨B,hB,nz⟩ := Finset.exists_ne_zero_of_sum_ne_zero
@@ -428,11 +432,11 @@ theorem uniform_refill_level (k M : ℕ) (K : ℝ) (hK : 0≤K) :
     (fun S hs => fill S (side hs)) (fun S hs => short S (side hs)) (fun S hs => labelsOk S (side hs)) (le_refl _)
     hK cal ((le_max_left ..).trans hn) hδ missing lower before priorFresh kept keptUnits budget
   let z := fun S => if S∈fixed∪sites then v S else 0
-  have active (S) (hs : S∈fixed∪sites) : z S=v S := if_pos hs
+  have active (S) (hs : S∈fixed∪sites) : z S=v S := ite_eq_left hs
   have keep (S) (hs : S∈fixed) : z S=unitRow S := (active S (Finset.mem_union_left _ hs)).trans (unchanged S hs)
-  have omitRow (S) (hs : S∉fixed∪sites) : z S=0 := if_neg hs
+  have omitRow (S) (hs : S∉fixed∪sites) : z S=0 := ite_eq_right hs
   let newFresh := fun S => if S∈sites then W S else ∅
-  have fr (S) (hs:S∈sites) : newFresh S=W S := if_pos hs
+  have fr (S) (hs:S∈sites) : newFresh S=W S := ite_eq_left hs
   refine ⟨z,newFresh,⟨fun S hs => ?_,keep,omitRow,?_,?_,?_,?_⟩,?_,?_,?_⟩
   · rw [active S (Finset.mem_union_right _ hs),fr S hs]
     exact records S hs
@@ -455,7 +459,7 @@ theorem uniform_refill_level (k M : ℕ) (K : ℝ) (hK : 0≤K) :
   · intro S T nz
     by_cases valid : S∈fixed∪sites
     · rcases Finset.mem_union.mp valid with h|h
-      · have eq : T=S := by_contra fun ne => nz (by rw [keep S h]; exact if_neg ne)
+      · have eq : T=S := by_contra fun ne => nz (by rw [keep S h]; exact ite_eq_right ne)
         subst T
         exact ⟨mem_ordinary.mp (rFixed h),fixedGood S h⟩
       · rw [active S valid] at nz
@@ -473,7 +477,7 @@ theorem uniform_refill_level (k M : ℕ) (K : ℝ) (hK : 0≤K) :
     rw [active S (Finset.mem_union_right _ (subset hs)),fr S (subset hs)]
     exact stable S hs
   · intro S hs
-    exact if_neg (fun ht => Finset.disjoint_left.mp separate hs ht)
+    exact ite_eq_right (fun ht => Finset.disjoint_left.mp separate hs ht)
   · intro C small
     have eq : variableDegree U (k+1) sites z newFresh C=variableDegree U (k+1) sites v W C :=
       Finset.sum_congr rfl fun S hs => by rw [active S (Finset.mem_union_right _ hs),fr S hs]

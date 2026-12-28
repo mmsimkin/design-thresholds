@@ -1,6 +1,10 @@
-import DesignThresholds.Shared.GreedyDrift
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import DesignThresholds.Shared.GreedyDrift
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Conditional drift and deterministic error propagation for the greedy tracking argument. -/
 namespace DesignThresholds.Shared.Greedy
@@ -125,7 +129,7 @@ theorem tracking_prefix (e : ℕ → ℝ) {N t : ℕ} {B C : ℝ}
   have he : 1+a ≤ Real.exp a := by linarith [Real.add_one_le_exp a]
   have hexp : (1+a)^t ≤ Real.exp C := by
     apply (pow_le_pow_left₀ (by positivity) he t).trans
-    rw [← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul, Real.exp_le_exp]
     calc
       (t:ℝ)*a ≤ (N:ℝ)*a := mul_le_mul_of_nonneg_right (Nat.cast_le.mpr ht) ha
       _ = C := by dsimp [a]; field_simp

@@ -1,6 +1,10 @@
-import DesignThresholds.ReserveThinning
-import DesignThresholds.PatternConcentration
-import DesignThresholds.LowerTail
+module
+
+public import DesignThresholds.ReserveThinning
+public import DesignThresholds.PatternConcentration
+public import DesignThresholds.LowerTail
+
+@[expose] public section
 
 /-! Physical coordinate loads for the central extension count under the final
 independent thinning in §7. -/

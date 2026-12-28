@@ -1,5 +1,9 @@
-import DesignThresholds.AbsorberPlacement
-import DesignThresholds.PlacedStates
+module
+
+public import DesignThresholds.AbsorberPlacement
+public import DesignThresholds.PlacedStates
+
+@[expose] public section
 
 namespace DesignThresholds.Template.TopPlacement
 open Signed RefinedAbsorption Finset

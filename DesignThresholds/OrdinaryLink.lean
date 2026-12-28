@@ -1,5 +1,9 @@
-import DesignThresholds.Demand
-import Mathlib.Data.Finset.Preimage
+module
+
+public import DesignThresholds.Demand
+public import Mathlib.Data.Finset.Preimage
+
+@[expose] public section
 
 /-! Ordinary links at pivots in the rank induction of §3. -/
 noncomputable section
@@ -92,7 +96,7 @@ theorem divisible_link {q r : ℕ} (S : Finset (Fin n)) (sr : S.card ≤ r)
   have hr : r = S.card+(r-S.card) := by omega
   rw [show star (ordinary n r) (lift S I) = (star (ordinary (n-S.card) (r-S.card)) I).map
     (liftEmbedding S) by rw [star_map,←hr],Finset.sum_map] at test
-  simpa only [Nat.sub_sub] using test
+  simpa only [Nat.sub_sub] using! test
 
 /-- Lifting distinct link blocks through the pivot preserves each link face degree. -/
 theorem degree_lift (S : Finset (Fin n)) (A : Finset (Finset (Fin (n-S.card))))

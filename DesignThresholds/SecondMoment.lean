@@ -1,6 +1,10 @@
-import DesignThresholds.Expectation
-import DesignThresholds.Isolation
-import Mathlib.Tactic.FieldSimp
+module
+
+public import DesignThresholds.Expectation
+public import DesignThresholds.Isolation
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! The isolation obstruction, in finite form before any limit in the order. -/
 noncomputable section
@@ -41,9 +45,9 @@ theorem no_isolated_prob_le_secondMoment {Q A : Finset (Finset V)} {D C : ℕ}
       have heq : (fun H => X e H * X e H) = X e := by
         funext H
         by_cases hzero : degree H e = 0 <;> simp [X, hzero]
-      rw [heq, hsingle e he, if_pos rfl]
+      rw [heq, hsingle e he, ite_eq_left rfl]
       exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg _) (inv_nonneg.mpr (pow_nonneg hp1.le _)))
-    rw [if_neg h, zero_add]
+    rw [ite_eq_right h, zero_add]
     have heq : (fun H => X e H * X f H) =
         (fun H => if degree H e = 0 ∧ degree H f = 0 then (1 : ℝ) else 0) := by
       funext H
@@ -82,13 +86,13 @@ theorem no_isolated_prob_le_secondMoment {Q A : Finset (Finset V)} {D C : ℕ}
     linarith only [hm2]
   have hvanish (H) (h : (fun H => ∀e∈A,0<degree H e) H) : count H = 0 := by
     refine Finset.sum_eq_zero (fun e he => ?_)
-    exact if_neg (h e he).ne'
+    exact ite_eq_right (h e he).ne'
   have hbound : prob Q p ((fun H => ∀e∈A,0<degree H e)) * μ^2 ≤ expect Q p (fun H => (count H-μ)^2) := by
     rw [← expect_indicator, ← expect_mul_const]
     apply expect_mono Q hp hp'.le
     intro H _
     by_cases h : ∀e∈A,0<degree H e
-    · rw [if_pos h,hvanish H h];simp
+    · rw [ite_eq_left h,hvanish H h];simp
     · simp [h, sq_nonneg]
   change prob Q p ((fun H => ∀e∈A,0<degree H e)) ≤ 1 / μ + b - 1
   refine ((le_div_iff₀ (sq_pos_of_pos hμ)).mpr (hbound.trans hcenter)).trans_eq ?_

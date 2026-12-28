@@ -1,4 +1,8 @@
-import DesignThresholds.Shared.GreedyConfidence
+module
+
+public import DesignThresholds.Shared.GreedyConfidence
+
+@[expose] public section
 
 /-! Centered greedy losses on surviving vertices along an active history prefix. -/
 noncomputable section

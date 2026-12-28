@@ -1,5 +1,9 @@
-import DesignThresholds.PatternRate
-import DesignThresholds.PatternEstimates
+module
+
+public import DesignThresholds.PatternRate
+public import DesignThresholds.PatternEstimates
+
+@[expose] public section
 
 /-! Unrooted reserve discrepancy with arbitrary tests on two sets of fewer
 than r positions, as in Lemma 9. -/

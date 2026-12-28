@@ -1,4 +1,8 @@
-import DesignThresholds.PartitePivotDomains
+module
+
+public import DesignThresholds.PartitePivotDomains
+
+@[expose] public section
 
 /-! A lower-rank pivot on its actual unexposed partite domain, conditional
 only on the strictly lower robust theorem and deterministic prefix invariants. -/

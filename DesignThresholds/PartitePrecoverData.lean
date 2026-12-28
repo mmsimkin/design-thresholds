@@ -1,5 +1,9 @@
-import DesignThresholds.PartitePivotStage
-import DesignThresholds.PartitePivotBudget
+module
+
+public import DesignThresholds.PartitePivotStage
+public import DesignThresholds.PartitePivotBudget
+
+@[expose] public section
 
 /-! Exact partite precover input and the consequences of minimality. -/
 noncomputable section

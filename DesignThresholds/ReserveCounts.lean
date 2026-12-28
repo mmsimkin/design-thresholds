@@ -1,4 +1,8 @@
-import DesignThresholds.ReserveDiscrepancy
+module
+
+public import DesignThresholds.ReserveDiscrepancy
+
+@[expose] public section
 
 /-! Simultaneous rooted and two-test reserve counts on a single physical sample (§7, Lemma 9). -/
 noncomputable section

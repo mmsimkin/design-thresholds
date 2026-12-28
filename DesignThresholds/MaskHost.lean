@@ -1,6 +1,10 @@
-import DesignThresholds.MaskRates
-import DesignThresholds.SwitchGround
-import DesignThresholds.Shared.GreedyDrift
+module
+
+public import DesignThresholds.MaskRates
+public import DesignThresholds.SwitchGround
+public import DesignThresholds.Shared.GreedyDrift
+
+@[expose] public section
 
 /-! The physical rainbow host. Its vertices are the coloured full-demand
 faces, and its edges are the allowed physical blocks with distinct colours. -/

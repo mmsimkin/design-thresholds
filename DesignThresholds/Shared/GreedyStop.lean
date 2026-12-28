@@ -1,6 +1,10 @@
-import DesignThresholds.Shared.GreedyGeometry
-import DesignThresholds.Shared.GreedyTrajectory
-import DesignThresholds.Shared.GreedyLossTail
+module
+
+public import DesignThresholds.Shared.GreedyGeometry
+public import DesignThresholds.Shared.GreedyTrajectory
+public import DesignThresholds.Shared.GreedyLossTail
+
+@[expose] public section
 
 /-! Stopping and conditional drift for the actual chronological greedy history in §5. -/
 noncomputable section
@@ -17,7 +21,7 @@ theorem le_degreeError {host : Finset E} {vertices : Finset V} {N k : ℕ} {D : 
     {v : V} (hv : v ∈ liveVertices bd vertices l) :
     |((through bd (remaining bd host l) v).card:ℝ)-predicted N k D l.length| ≤
       degreeError bd host vertices N k D l := by
-  simp only [degreeError, dif_pos (show (liveVertices bd vertices l).Nonempty from ⟨_,hv⟩)]
+  simp only [degreeError, dite_eq_left (show (liveVertices bd vertices l).Nonempty from ⟨_,hv⟩)]
   exact Finset.le_sup' (α := ℝ) (fun w => |((through bd (remaining bd host l) w).card:ℝ)-predicted N k D l.length|) hv
 
 theorem degreeError_nonneg (host : Finset E) (vertices : Finset V) (N k : ℕ) (D : ℝ) (l : List E) :

@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteCopySite
+module
+
+public import DesignThresholds.PartiteCopySite
+
+@[expose] public section
 
 /-! A complete transversal abstract block induces a balanced physical piece.
 Its choices of signed rows need agree only on their actual lower marginals. -/
@@ -20,8 +24,10 @@ private theorem project_row (z : SignedRows (Fin q) (Fin n)) (A : Finset (Fin q)
     exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_partite.mpr ⟨typed_card shape,congrArg card shape.1⟩,shape.1⟩,within⟩
   change (∑ e∈pool,z e)=_
   rw [←sum_subset inc (fun e he off=>Finsupp.notMem_support_iff.mp (fun nz=>off (mem_filter.mpr ⟨nz,(mem_filter.mp he).2⟩)))]
-  simp only [live,sum_filter,marginal,Finsupp.mapDomain,Finsupp.sum,Finsupp.finset_sum_apply,Finsupp.single_apply]
-  exact sum_congr rfl fun e he=>by simp only [restricted_eq sub (typed e he) (physical_typed rank)]
+  simp only [live,sum_filter,marginal,Finsupp.mapDomain,Finsupp.sum,_root_.sum_apply,Finsupp.single_apply]
+  exact sum_congr rfl fun e he=>by
+    simp only [eq_comm (a := u) (b := restrict (u.image Prod.fst) e),
+      restricted_eq sub (typed e he) (physical_typed rank)]
 
 private theorem project_other (z : SignedRows (Fin q) (Fin n)) {A B : Finset (Fin q)} (ne : A≠B) (u : Physical q n)
     (typed : ∀e∈z.support,Typed A e) : projectZ B u z=0 := by

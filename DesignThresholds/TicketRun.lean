@@ -1,5 +1,9 @@
-import DesignThresholds.TicketControl
-import DesignThresholds.OrdinaryInstallation
+module
+
+public import DesignThresholds.TicketControl
+public import DesignThresholds.OrdinaryInstallation
+
+@[expose] public section
 
 /-! Termination and the stochastic prefix estimates for the actual ordinary
 saved-ticket installation machine. The arm source is unchanged by a
@@ -74,7 +78,7 @@ theorem run_counts (L j : ℕ) (st : State) (u : Site n → ℕ) (H : Finset (Ar
       | none =>
         have out : ¬ (D).enabled M st u := fun e => by simpa [choice] using (P.enabled_iff large pos small scale consistent).mp e
         have nextEq : next = (st,u) := by
-          dsimp only [next,A,ArmLists.Installation.exposure]; rw [if_neg out]
+          dsimp only [next,A,ArmLists.Installation.exposure]; rw [ite_eq_right out]
         rw [nextEq]
         have nf : ¬A.fails (st,u) F := fun h => out h.1
         simp [nf,consistent]
@@ -83,7 +87,7 @@ theorem run_counts (L j : ℕ) (st : State) (u : Site n → ℕ) (H : Finset (Ar
         let w := ArmLists.winner u ((D).options st) ((D).code st) L F
         have reg := P.update_log large pos small scale choice F w
         have newState : next=(P.update large pos small scale st F w,(D).spend st u) := by
-          dsimp only [next,A,ArmLists.Installation.exposure]; rw [if_pos live]; rfl
+          dsimp only [next,A,ArmLists.Installation.exposure]; rw [ite_eq_left live]; rfl
         rw [newState]
         simp only [reg]
         constructor

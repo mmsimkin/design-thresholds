@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteBatch
+module
+
+public import DesignThresholds.PartiteBatch
+
+@[expose] public section
 
 /-! The number of abstract candidates touched by a physical lower-row
 deletion, a physical full-face retirement, or a batch of both. -/

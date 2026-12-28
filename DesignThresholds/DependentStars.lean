@@ -1,6 +1,12 @@
-import DesignThresholds.DependentLink
-import DesignThresholds.PartiteLink
-import DesignThresholds.Isolation
+module
+
+public import Mathlib.Data.Nat.Choose.Bounds
+
+public import DesignThresholds.DependentLink
+public import DesignThresholds.PartiteLink
+public import DesignThresholds.Isolation
+
+@[expose] public section
 
 /-! Small overlap with a parent star transverse to the link pivot. Stars
 through the pivot are transferred by the conditional link bound. -/

@@ -1,5 +1,9 @@
-import DesignThresholds.NamedUnits
-import DesignThresholds.BoundedStates
+module
+
+public import DesignThresholds.NamedUnits
+public import DesignThresholds.BoundedStates
+
+@[expose] public section
 
 /-! The bounded rooted absorber in the ordinary case of §4. -/
 noncomputable section

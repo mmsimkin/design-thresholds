@@ -1,4 +1,8 @@
-import DesignThresholds.ArrivalEvents
+module
+
+public import DesignThresholds.ArrivalEvents
+
+@[expose] public section
 
 /-! Both fixed arrival levels of Appendix B, uniformly for per-block
 joint outcomes whose marginal probabilities equal the specified rates. -/

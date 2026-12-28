@@ -1,5 +1,9 @@
-import DesignThresholds.CoreReady
-import DesignThresholds.FiniteHitting
+module
+
+public import DesignThresholds.CoreReady
+public import DesignThresholds.FiniteHitting
+
+@[expose] public section
 
 /-! Appendix B's hitting statement, with exactly the dependent
 decomposition theorem as input in each physical setting. -/

@@ -1,7 +1,11 @@
-import DesignThresholds.DependentSchedule
-import DesignThresholds.DependentPivot
-import DesignThresholds.PrecoverTrial
-import DesignThresholds.PartitePrecoverTrial
+module
+
+public import DesignThresholds.DependentSchedule
+public import DesignThresholds.DependentPivot
+public import DesignThresholds.PrecoverTrial
+public import DesignThresholds.PartitePrecoverTrial
+
+@[expose] public section
 
 /-! For the ordinary and partite pivot tapes, identify the exact observed
 blocks with the union of the stars of the processed pivots. The loss test

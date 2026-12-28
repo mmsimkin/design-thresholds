@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteAntiClique
+module
+
+public import DesignThresholds.PartiteAntiClique
+
+@[expose] public section
 
 /-! Transport the part labels through the full multi-absorber conversion.
 The construction of the underlying two decompositions is due to the

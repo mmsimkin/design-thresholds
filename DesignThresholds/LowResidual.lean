@@ -1,4 +1,8 @@
-import DesignThresholds.LowRepair
+module
+
+public import DesignThresholds.LowRepair
+
+@[expose] public section
 
 /-! The residual robust input after greedy coverage on the exposed
 stars. Every used block still represents one physical choice. -/
@@ -93,6 +97,6 @@ theorem finish (R : LowRepair Q F L lam) (lp : 1≤lam) (available prefixBlocks 
   intro e he
   have sum : degree (R.blocks∪Y) e=degree R.blocks e+degree Y e := by
     simp only [degree,filter_union];exact card_union_of_disjoint (split.mono (filter_subset ..) (filter_subset ..))
-  rw [sum,exactDeg e he,residual,Nat.add_sub_of_le (R.fits lp e he),fullDemand,if_pos he]
+  rw [sum,exactDeg e he,residual,Nat.add_sub_of_le (R.fits lp e he),fullDemand,ite_eq_left he]
 
 end DesignThresholds.Process.LowRepair

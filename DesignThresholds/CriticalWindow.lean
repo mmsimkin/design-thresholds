@@ -1,4 +1,8 @@
-import DesignThresholds.WindowProbability
+module
+
+public import DesignThresholds.WindowProbability
+
+@[expose] public section
 
 /-! Unconditional limiting probabilities for the minimum physical degree
 at every additive point of the ordinary and partite critical windows. -/

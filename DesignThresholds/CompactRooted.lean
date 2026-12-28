@@ -1,5 +1,9 @@
-import DesignThresholds.OrdinaryRooted
-import RefinedAbsorption.Absorber17.Maps
+module
+
+public import DesignThresholds.OrdinaryRooted
+public import RefinedAbsorption.Absorber17.Maps
+
+@[expose] public section
 
 /-! Compress the finite support of a two-state rooted absorber, keeping the
 original old labels and naming uniformly many fresh variables. -/

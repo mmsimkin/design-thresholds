@@ -1,5 +1,9 @@
-import DesignThresholds.BulkCounts
-import DesignThresholds.VariableBernoulli
+module
+
+public import DesignThresholds.BulkCounts
+public import DesignThresholds.VariableBernoulli
+
+@[expose] public section
 
 /-! The §2 auxiliary sample distinguishes absence, a present unused physical
 block, and a present block supplying exactly one labelled action. -/
@@ -132,7 +136,7 @@ theorem physical_events (event : Finset E → Finset E → Prop) :
       simp [ne,a]
   simp_rw [eq]
   by_cases b : event M P
-  · simp only [if_pos b]
+  · simp only [ite_eq_left b]
     apply Eq.trans _ (W.physical_law M P)
     unfold Product.prob
     apply Finset.sum_congr rfl

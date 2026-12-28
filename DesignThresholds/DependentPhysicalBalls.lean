@@ -1,5 +1,9 @@
-import DesignThresholds.DependentReadiness
-import DesignThresholds.BulkBallRate
+module
+
+public import DesignThresholds.DependentReadiness
+public import DesignThresholds.BulkBallRate
+
+@[expose] public section
 
 /-! The actual exceptional family of labelled ordinary and reserve actions
 has bounded radius-two intersections in the physical union. -/

@@ -1,5 +1,9 @@
-import DesignThresholds.ClosingOverload
-import DesignThresholds.ClosingConstants
+module
+
+public import DesignThresholds.ClosingOverload
+public import DesignThresholds.ClosingConstants
+
+@[expose] public section
 
 /-! Exclusion of an empty deletion on the actual role history and surviving
 reserve, including an archive which has not yet been published as a repair. -/

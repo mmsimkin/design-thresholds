@@ -1,4 +1,8 @@
-import DesignThresholds.OrdinarySources
+module
+
+public import DesignThresholds.OrdinarySources
+
+@[expose] public section
 
 /-! Reduction of the ordinary installation probability to its conditional
 arm estimate on each individual decoded role draw. -/

@@ -1,7 +1,11 @@
-import DesignThresholds.Bernoulli
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
+module
+
+public import DesignThresholds.Bernoulli
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Finite expectations and squared-deviation bounds for Bernoulli sampling. -/
 noncomputable section

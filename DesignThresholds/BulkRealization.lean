@@ -1,5 +1,9 @@
-import DesignThresholds.BulkActions
-import DesignThresholds.BulkPacking
+module
+
+public import DesignThresholds.BulkActions
+public import DesignThresholds.BulkPacking
+
+@[expose] public section
 
 /-! The deterministic geometry of one actual §2 draw, including present
 unused auxiliary blocks, distinct categorical alternatives and labelled copies. -/

@@ -1,6 +1,10 @@
-import Mathlib.Data.Finset.Max
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! From cut inequalities to the counting-norm Poincaré inequality used
 in Appendix A. Oriented edges may be indexed with multiplicity. -/
@@ -46,11 +50,11 @@ theorem cut_comparison (edges : E→V×V) (other : F→V×V) {C : ℝ}
     variation edges f≤C*variation other f := by
   have all (values : Finset ℝ) : ∀ g : V→ℝ,(∀ v,g v∈values) → variation edges g≤C*variation other g := by
     induction values using Finset.induction_on_min with
-    | h0 =>
+    | empty =>
       intro g mem
       have zero (v : V) : g v=0 := (notMem_empty _ (mem v)).elim
       simp [variation,zero]
-    | step a s smaller ih =>
+    | insert a s smaller ih =>
       intro g mem
       by_cases empty : s=∅
       · have eq (v : V) : g v=a := by simpa [empty] using mem v

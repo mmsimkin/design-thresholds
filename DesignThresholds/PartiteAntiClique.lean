@@ -1,5 +1,9 @@
-import RefinedAbsorption.Absorber17.Construction
-import Mathlib.Data.ZMod.Basic
+module
+
+public import RefinedAbsorption.Absorber17.Construction
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! The anti-clique gadget carries a canonical map to its q parts.
 The field construction and both decomposition proofs are imported from
@@ -32,7 +36,7 @@ variable {F : Type} [Field F] [Fintype F] [DecidableEq F]
 
 def fieldPart : ZV q F → Fin q := Sum.elim Prod.fst (fun p => p.2.1)
 
-private theorem field_faces (a : Fin q→F) (e : Finset (ZV q F)) (he : e∈RestZ q r a) :
+theorem field_faces (a : Fin q→F) (e : Finset (ZV q F)) (he : e∈RestZ q r a) :
     Rainbow fieldPart e := by
   have hZ := (mem_sdiff.mp he).1
   rcases mem_union.mp hZ with h | h

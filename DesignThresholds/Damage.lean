@@ -1,6 +1,10 @@
-import DesignThresholds.Cascade
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import DesignThresholds.Cascade
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-! Finite history counting behind the damage inequality in §7, Lemma 10. -/
 

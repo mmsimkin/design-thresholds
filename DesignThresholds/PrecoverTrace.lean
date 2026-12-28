@@ -1,5 +1,9 @@
-import DesignThresholds.PrecoverInput
-import DesignThresholds.PivotUniform
+module
+
+public import DesignThresholds.PrecoverInput
+public import DesignThresholds.PivotUniform
+
+@[expose] public section
 
 /-! Chronological ordinary precover batches and the physical packing through
 each successful prefix. -/

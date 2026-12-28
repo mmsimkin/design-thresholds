@@ -1,5 +1,9 @@
-import DesignThresholds.Damage
-import DesignThresholds.ReserveDiscrepancy
+module
+
+public import DesignThresholds.Damage
+public import DesignThresholds.ReserveDiscrepancy
+
+@[expose] public section
 
 /-! The same reserve sample controls every historical pair of positional tests in Lemma 10. -/
 noncomputable section
@@ -149,11 +153,11 @@ theorem history_tests_on_reserve {V : Type*} [Fintype V] [DecidableEq V] {q : �
   apply Bernoulli.expect_mono Q hp hp'
   intro H _
   by_cases hf : failure H
-  · rw [if_pos hf]
+  · rw [ite_eq_left hf]
     split_ifs <;> norm_num
   · have allTests (S T : Finset ↥(domain root r)) (hs : S.card < r) (ht : T.card < r)
         (L holes : Finset (Finset V)) := ridge_hole_upper A (testsShape root r) H hf S T hs ht L holes
     simp only [testsShape_card root r hr] at allTests
-    rw [if_neg hf, if_neg (not_not_intro allTests)]
+    rw [ite_eq_right hf, ite_eq_right (not_not_intro allTests)]
 
 end DesignThresholds.ReservePattern

@@ -1,5 +1,9 @@
-import DesignThresholds.PhysicalCopyStage
-import DesignThresholds.OrdinaryRooted
+module
+
+public import DesignThresholds.PhysicalCopyStage
+public import DesignThresholds.OrdinaryRooted
+
+@[expose] public section
 
 /-! Use the two placed states of an ordinary rooted piece on the actual
 abstract candidate list. Physical blocks and issued occurrences are distinct. -/
@@ -20,7 +24,7 @@ theorem decomp_matching {q r : ℕ} {X Q : Finset (Finset V)} (h : IsDecompositi
       exact h.cliqueEdges_subset hb fb
     · intro hf
       have eq := h.mult_eq f (h.rgraph f hf)
-      rw [if_pos hf] at eq
+      rw [ite_eq_left hf] at eq
       have pos : 0<(Q.filter (f⊆·)).card := by change 0<cliqueMult Q f; omega
       obtain ⟨b,hb⟩ := card_pos.mp pos
       exact ⟨b,(mem_filter.mp hb).1,mem_powersetCard.mpr ⟨(mem_filter.mp hb).2,h.rgraph f hf⟩⟩
@@ -84,7 +88,7 @@ theorem placed_states_on {V : Type*} [DecidableEq V] {q r : ℕ} (Y live : Finse
   classical
   let cp := copyOn (live∪Y) J
   have eq (i) (hi : i∈used) : (i.powersetCard r).biUnion cp = (i.powersetCard r).biUnion J :=
-    biUnion_congr rfl (fun f hf => if_pos (valid i hi hf))
+    biUnion_congr rfl (fun f hf => ite_eq_left (valid i hi hf))
   refine ⟨⟨cp,extra,on,off,?_,apart,?_,fun i hi => (decomp_matching (decomposes i hi).2).1,
     fun i hi => (decomp_matching (decomposes i hi).1).1,?_,fun i hi => (decomp_matching (decomposes i hi).1).2⟩,
     rfl,rfl,rfl,rfl⟩
@@ -159,7 +163,7 @@ theorem physical_of_placed {V : Type*} [DecidableEq V] {q r B : ℕ} {accept : F
     · exact mem_union_left _ (data.2 (mem_inter.mpr ⟨hf,x⟩))
     · exact mem_union_right _ y
   obtain ⟨z,cp,adds,act,ina⟩ := placed_states_on Y live used J extra on off valid distinct apart free dec
-  have cpEq (f) (hf : f∈live∪Y) : z.copy f = J f := by rw [cp,copyOn,if_pos hf]
+  have cpEq (f) (hf : f∈live∪Y) : z.copy f = J f := by rw [cp,copyOn,ite_eq_left hf]
   have extras : Y.biUnion z.copy = Y.biUnion J := biUnion_congr rfl (fun f hf => cpEq f (mem_union_right _ hf))
   have choice := transport_after_batch blocks (powersetCard r) X live Y
     accept (powersetCard r)

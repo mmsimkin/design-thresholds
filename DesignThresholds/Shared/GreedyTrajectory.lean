@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.GreedyTracking
-import DesignThresholds.Shared.GreedyCount
+module
+
+public import DesignThresholds.Shared.GreedyTracking
+public import DesignThresholds.Shared.GreedyCount
+
+@[expose] public section
 
 /-! Deterministic degree tracking through the first possible stopping time in §5. -/
 noncomputable section

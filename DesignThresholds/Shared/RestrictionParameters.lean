@@ -1,7 +1,11 @@
-import DesignThresholds.Shared.RestrictionProcess
-import DesignThresholds.Shared.GreedyDrift
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import DesignThresholds.Shared.RestrictionProcess
+public import DesignThresholds.Shared.GreedyDrift
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Choose.Bounds
+
+@[expose] public section
 
 /-! Choosing the restriction parameters from the physical sampling rate in §5. -/
 namespace DesignThresholds.Shared.Restriction.Input

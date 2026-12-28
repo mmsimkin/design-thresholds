@@ -1,6 +1,10 @@
-import DesignThresholds.CommonMask
-import DesignThresholds.PivotSample
-import DesignThresholds.ReserveCounts
+module
+
+public import DesignThresholds.CommonMask
+public import DesignThresholds.PivotSample
+public import DesignThresholds.ReserveCounts
+
+@[expose] public section
 
 /-! Marginal probabilities, rainbow degree tests, and coloured placement
 counts on one common physical mask. -/
@@ -37,8 +41,8 @@ theorem rainbow_probability (edges : Finset E) (palette : Finset C) (sized : edg
       funext x
       apply propext
       simp only [forall_mem_empty_iff,and_true]
-      exact ⟨fun h i hi => by simpa only [f,dif_pos hi] using h ⟨i,hi⟩,
-        fun h i => by simpa only [f,dif_pos i.property] using h i i.property⟩
+      exact ⟨fun h i hi => by simpa only [f,dite_eq_left hi] using h ⟨i,hi⟩,
+        fun h i => by simpa only [f,dite_eq_left i.property] using h i i.property⟩
     rw [eq]
     simpa only [card_empty,pow_zero,mul_one] using prescribed μn ρn room inh edges ∅ f (disjoint_empty_right _)
   have unique (x) (a b : ↥edges ≃ ↥palette) (pa : ok a x) (pb : ok b x) : a=b := by
@@ -48,12 +52,12 @@ theorem rainbow_probability (edges : Finset E) (palette : Finset C) (sized : edg
       ∑ f : ↥edges ≃ ↥palette, if ok f x then 1 else 0 := by
     by_cases h : rainbow edges palette x
     · obtain ⟨e,yes⟩ := h
-      rw [sum_eq_single e,if_pos ⟨e,yes⟩,if_pos yes]
+      rw [sum_eq_single e,ite_eq_left ⟨e,yes⟩,ite_eq_left yes]
       · intro b _ ne
-        exact if_neg (fun hb => ne (unique x b e hb yes))
+        exact ite_eq_right (fun hb => ne (unique x b e hb yes))
       · simp
-    · rw [if_neg h]
-      exact (sum_eq_zero (fun e _ => if_neg (fun he => h ⟨e,he⟩))).symm
+    · rw [ite_eq_right h]
+      exact (sum_eq_zero (fun e _ => ite_eq_right (fun he => h ⟨e,he⟩))).symm
   rw [prob_indicator]
   simp_rw [total]
   unfold expectation
@@ -91,9 +95,9 @@ private theorem tested_change (objs : Finset A) (pass : A→(E→Outcome C)→Pr
   calc
     _ ≤ ∑ a∈objs, if i∈need a then (1:ℝ) else 0 := sum_le_sum (fun a ha => by
       by_cases use : i∈need a
-      · by_cases h : pass a y <;> by_cases k : pass a x <;> simp only [show Function.update x i v=y from rfl,val,if_pos use,h,k] <;> norm_num
+      · by_cases h : pass a y <;> by_cases k : pass a x <;> simp only [show Function.update x i v=y from rfl,val,ite_eq_left use,h,k] <;> norm_num
       · have eq := sees a ha y x (fun j hj => Function.update_of_ne (show j≠i from fun he => use (he ▸ hj)) v x)
-        simp only [show Function.update x i v=y from rfl,val,eq,sub_self,abs_zero,if_neg use,le_refl])
+        simp only [show Function.update x i v=y from rfl,val,eq,sub_self,abs_zero,ite_eq_right use,le_refl])
     _ = _ := by simp
 
 omit [DecidableEq C] in

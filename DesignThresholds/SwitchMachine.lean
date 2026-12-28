@@ -1,8 +1,12 @@
-import DesignThresholds.PhysicalArms
-import DesignThresholds.PhysicalSwitchAbsorber
-import DesignThresholds.SwitchOverload
-import DesignThresholds.MaskAvailability
-import DesignThresholds.TicketRun
+module
+
+public import DesignThresholds.PhysicalArms
+public import DesignThresholds.PhysicalSwitchAbsorber
+public import DesignThresholds.SwitchOverload
+public import DesignThresholds.MaskAvailability
+public import DesignThresholds.TicketRun
+
+@[expose] public section
 
 /-! The actual ordered-switch choices, coded physical arms and role service
 updates for the ordinary ticket-control machine. -/
@@ -62,7 +66,7 @@ def postHistory (s : e.History) (out : Option (Visit q A n)) : e.History :=
 theorem post_some (s : e.History) (v : Visit q A n) (ok : v.f∈options e s v.g) :
     let t := postHistory e s (some v)
     t.visits=s.visits++[v] ∧ (∀ i,t.current i⊆s.current i) ∧ s.used⊆t.used ∧ s.lost⊆t.lost := by
-  simpa only [postHistory,dif_pos ok] using (s.install v _ ok).choose_spec
+  simpa only [postHistory,dite_eq_left ok] using (s.install v _ ok).choose_spec
 
 /-- The closure can inspect the outcome and the post-installation role records. -/
 abbrev Closure (e : Data q h n A) (p : DynamicPlan q h b) (original Y blocks : Finset (Site n))

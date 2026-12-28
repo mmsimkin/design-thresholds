@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteCopyRefill
+module
+
+public import DesignThresholds.PartiteCopyRefill
+
+@[expose] public section
 
 /-! A physical two-state absorber at one candidate, with its saved
 dependencies and the old-subset charge used during repeated repairs. -/

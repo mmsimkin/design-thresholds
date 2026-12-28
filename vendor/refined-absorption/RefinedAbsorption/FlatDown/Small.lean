@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: rewrite membership in the filter before reducing the interval.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.FlatDown.Basic
 public import RefinedAbsorption.RefinerOne.Chain
@@ -291,8 +292,10 @@ theorem filter_sel_Ico_true (L : Finset (E ⊕ MLab V)) (e : Finset V) {k : ℕ}
     (hk : k = (M - (L.filter fun c => mEnds ends c = e).card % M) % M) :
     ((resIdx ends X M e).filter fun i => selBit ends X M L e i = true) =
       Ico (cls ends X e).card ((cls ends X e).card + k) := by
-  ext i
-  simp only [resIdx, clen, mem_filter, mem_Ico, selBit]
+  apply Finset.ext
+  intro i
+  rw [Finset.mem_filter]
+  simp only [resIdx, clen, mem_Ico, selBit]
   constructor
   · rintro ⟨⟨h1, h2⟩, h3⟩
     simp only [show ¬ i < (cls ends X e).card by omega, if_false, decide_eq_true_eq] at h3
@@ -310,8 +313,10 @@ theorem filter_sel_Ico_false (L : Finset (E ⊕ MLab V)) (e : Finset V) {k : ℕ
     (hk : k = (M - (L.filter fun c => mEnds ends c = e).card % M) % M) :
     ((resIdx ends X M e).filter fun i => selBit ends X M L e i = false) =
       Ico ((cls ends X e).card + k) ((cls ends X e).card + M) := by
-  ext i
-  simp only [resIdx, clen, mem_filter, mem_Ico, selBit]
+  apply Finset.ext
+  intro i
+  rw [Finset.mem_filter]
+  simp only [resIdx, clen, mem_Ico, selBit]
   constructor
   · rintro ⟨⟨h1, h2⟩, h3⟩
     simp only [show ¬ i < (cls ends X e).card by omega, if_false, decide_eq_false_iff_not,

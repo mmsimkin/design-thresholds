@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteRootedAbsorber
-import DesignThresholds.PlacementBounds
+module
+
+public import DesignThresholds.PartiteRootedAbsorber
+public import DesignThresholds.PlacementBounds
+
+@[expose] public section
 
 /-! Place bounded rooted partite patterns in a sparse replacement history.
 The same assignment supplies the admissible extra faces and both block states. -/

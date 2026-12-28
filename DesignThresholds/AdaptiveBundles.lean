@@ -1,5 +1,9 @@
-import DesignThresholds.FreshSteps
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import DesignThresholds.FreshSteps
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-! Exposing history-dependent sets of previously unread Bernoulli coordinates.
 The law on the full set of coordinates is sampled once, including unused bits. -/

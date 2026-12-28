@@ -1,5 +1,9 @@
-import DesignThresholds.RolePreparation
-import DesignThresholds.BulkScale
+module
+
+public import DesignThresholds.RolePreparation
+public import DesignThresholds.BulkScale
+
+@[expose] public section
 
 /-! Role preparation at the polynomial degree and codegree scales of the common mask. -/
 noncomputable section

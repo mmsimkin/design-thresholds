@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteMarginals
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import DesignThresholds.PartiteMarginals
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 /-! A geometric correction on the allowed portion of a finite product. -/
 noncomputable section

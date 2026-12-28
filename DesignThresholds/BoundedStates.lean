@@ -1,4 +1,8 @@
-import DesignThresholds.PhysicalGroups
+module
+
+public import DesignThresholds.PhysicalGroups
+
+@[expose] public section
 
 namespace DesignThresholds.Template.Copies
 open Signed RefinedAbsorption RefinedAbsorption.Absorber17 Finset

@@ -1,5 +1,9 @@
-import DesignThresholds.PivotSample
-import DesignThresholds.Isolation
+module
+
+public import DesignThresholds.PivotSample
+public import DesignThresholds.Isolation
+
+@[expose] public section
 
 /-! A uniform one-half success bound for a minimum-degree test in the
 unconditioned product of the free coordinates. -/
@@ -19,7 +23,7 @@ private theorem card_moments (Q : Finset E) (p : ℝ) :
       rw [card_insert_of_notMem (fun h=>hx (hH h)),Nat.cast_add_one]
     have one := Bernoulli.expect_congr (Q:=Q) p c
     have two := Bernoulli.expect_congr (Q:=Q) p (X:=fun H=>((insert x H).card:ℝ)^2)
-      (Y:=fun H=>((H.card:ℝ)^2+2*H.card)+1) (fun H hH=>by dsimp only;rw [c H hH];ring)
+      (Y:=fun H=>((H.card:ℝ)^2+2*H.card)+1) (fun H hH=>by rw [c H hH];ring)
     rw [expect_add,Bernoulli.expect_const,ih.1] at one
     rw [expect_add,expect_add,Bernoulli.expect_const,expect_const_mul,ih.1,ih.2] at two
     constructor <;> rw [expect_insert hx,card_insert_of_notMem hx,Nat.cast_add_one]

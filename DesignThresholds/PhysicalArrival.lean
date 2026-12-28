@@ -1,4 +1,8 @@
-import DesignThresholds.ArrivalLevels
+module
+
+public import DesignThresholds.ArrivalLevels
+
+@[expose] public section
 
 /-! Appendix B's bounds use the ordinary order and the part size
 respectively. The size of a block star is the number of physical blocks. -/

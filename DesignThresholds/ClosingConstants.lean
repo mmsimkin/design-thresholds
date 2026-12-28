@@ -1,5 +1,9 @@
-import DesignThresholds.EmptyBudget
-import DesignThresholds.InstallAccounting
+module
+
+public import DesignThresholds.EmptyBudget
+public import DesignThresholds.InstallAccounting
+
+@[expose] public section
 
 /-! The order of constants in the §8 cascade. The tolerances for template
 density and role requests must precede the reserve and retirement densities. -/
@@ -12,7 +16,7 @@ before the permitted retirement contribution, then select the bundle limit. -/
 theorem installation_constants {low G T U d : ℝ} (lp : 0<low) (g : 0≤G) (tc : 0≤T)
     (uc : 0≤U) (dc : 0≤d) :
     ∃ small > (0:ℝ), ∀ top > (0:ℝ), ∃ M₀ : ℕ, ∀ M≥M₀, ∃ φ > (0:ℝ),
-    ∀ ε ν ζ ξ : ℝ, ε≤small → ν≤small → ζ+ξ≤low/2 →
+    ∀ ε ν ζ ξ : ℝ, ε ≤ small → ν ≤ small → ζ+ξ≤low/2 →
     ∀ attempts failed retired : ℝ, failed≤φ → attempts≤T*ε+U*failed →
       retired≤failed+attempts*d/M → ζ+G*(ν+attempts)+ξ≤low ∧ retired≤top := by
   let small := low/(8*(G+1)*(T+1))

@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: omit two simplifications now performed by congrArg.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.HyperPlan.LinkLift
 
@@ -119,7 +120,6 @@ theorem linkF_prunR_liftSeg (hL : LiftHyp u tw l' (linkF P u)) :
         · refine ⟨e.erase u, hf, p', hp', ?_⟩
           have : insert u p'.1 = insert u g := hpe
           have h1 := congrArg (·.erase u) this
-          simp only at h1
           rw [erase_insert (hok.uro p' hp'), erase_insert hug] at h1
           exact h1
         · exfalso
@@ -271,7 +271,6 @@ lemma card_linkF (Q : Finset (Finset (Fin n))) : (linkF Q u).card = (Q.filter (u
   rw [← linkF_image_insert, card_image_of_injOn]
   intro f hf g hg hfg
   have h1 := congrArg (·.erase u) hfg
-  simp only at h1
   rwa [erase_insert (mem_linkF.1 hf).1, erase_insert (mem_linkF.1 hg).1] at h1
 
 omit [NeZero K] in

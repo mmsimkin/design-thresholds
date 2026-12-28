@@ -1,6 +1,12 @@
-import DesignThresholds.DependentHostWindow
-import DesignThresholds.PartiteFreshBulk
-import DesignThresholds.PartiteBulk
+module
+
+public import DesignThresholds.DependentHostWindow
+public import DesignThresholds.PartiteFreshBulk
+public import DesignThresholds.PartiteBulk
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! The transversal final packing in Proposition 16, on the physical untouched
 main domain and one independent auxiliary sample. -/
@@ -68,7 +74,7 @@ theorem dependent_bulk_rate {q r lam : ℕ} (hr : 0<r) (rq : r<q) (lp : 0<lam)
   have logn := Real.log_nonneg (by exact_mod_cast n1 : 1≤(n:ℝ))
   have dom : p≤p₀ := by
     have f : 1≤(s.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos s
-    have coef : K≤s.factorial*((r:ℝ)+a+(K+1)) := by
+    have coef : K ≤ s.factorial*((r:ℝ)+a+(K+1)) := by
       have paid := mul_le_mul_of_nonneg_right f (by positivity : 0≤(r:ℝ)+a+(K+1))
       linarith only [paid,ap,Nat.cast_nonneg r (α:=ℝ)]
     exact div_le_div_of_nonneg_right (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_right coef logn) (by positivity)

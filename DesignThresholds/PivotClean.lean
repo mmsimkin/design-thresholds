@@ -1,5 +1,9 @@
-import DesignThresholds.PivotBudget
-import DesignThresholds.DeletedExtensions
+module
+
+public import DesignThresholds.PivotBudget
+public import DesignThresholds.DeletedExtensions
+
+@[expose] public section
 
 /-! Clean extensions and residual demand defects at an ordinary pivot. -/
 noncomputable section

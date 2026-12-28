@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteSparse
+module
+
+public import DesignThresholds.PartiteSparse
+
+@[expose] public section
 
 /-! One-site adaptive replacement of an actual rooted partite absorber.
 Occurrences retain physical faces, old parts and all parent dependencies. -/
@@ -45,7 +49,8 @@ def kept (site : S) (W extra : Finset (Row S q n h b)) (drops : Finset (Source S
 
 @[simp] theorem mem_kept {site : S} {W extra : Finset (Row S q n h b)} {drops : Finset (Source S q n)} {e} :
     e∈kept site W extra drops ↔ e∈W ∧ e.site≠site ∧ e∉extra ∧ Disjoint (sources e.site e.parents) drops := by
-  simp [kept,retained,discarded,incidence]
+  rw [kept,retained,discarded,mem_filter,mem_sdiff,mem_union,mem_filter]
+  simp only [incidence]
   tauto
 
 /-- A successful sparse replacement keeps the exact surviving occurrences,

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! A finite priority grid for the sharp fixed-cover entropy estimate of §5. -/
 noncomputable section

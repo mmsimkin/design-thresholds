@@ -1,6 +1,10 @@
-import DesignThresholds.SharedLinkLists
-import DesignThresholds.PartiteCompression
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import DesignThresholds.SharedLinkLists
+public import DesignThresholds.PartiteCompression
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-! Uniform scalar choices for the sparse filling induction. The pool and
 logarithmic exponent are fixed before the tolerances. -/

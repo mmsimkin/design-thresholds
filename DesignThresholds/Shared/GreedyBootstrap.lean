@@ -1,4 +1,8 @@
-import DesignThresholds.Shared.GreedyTrajectory
+module
+
+public import DesignThresholds.Shared.GreedyTrajectory
+
+@[expose] public section
 
 /-! Closing the prospective stopping-time induction at fixed accuracy. -/
 noncomputable section
@@ -14,7 +18,7 @@ theorem tracking_until (err target : ℕ → ℝ) {N u : ℕ} {B C : ℝ}
   have reaches (j : ℕ) (hj : j ≤ u) :
       err j ≤ B + C/N * ∑ i ∈ Finset.range j, err i := by
     induction j using Nat.strong_induction_on with
-    | h j ih =>
+    | ind j ih =>
       apply rec j hj
       intro i h
       exact (tracking_prefix err hN ((h.le.trans hj).trans hu) hB hC

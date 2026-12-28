@@ -1,7 +1,11 @@
-import DesignThresholds.SecondMoment
-import DesignThresholds.LowerTailEstimates
-import DesignThresholds.PartiteStars
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import DesignThresholds.SecondMoment
+public import DesignThresholds.LowerTailEstimates
+public import DesignThresholds.PartiteStars
+public import Mathlib.Data.Nat.Choose.Bounds
+
+@[expose] public section
 
 /-! The subcritical half of Theorem 1 in both settings, for arbitrary positive multiplicity. -/
 namespace DesignThresholds

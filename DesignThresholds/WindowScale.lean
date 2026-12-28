@@ -1,5 +1,9 @@
-import DesignThresholds.ArrivalGeometry
-import Mathlib.Analysis.SpecialFunctions.Choose
+module
+
+public import DesignThresholds.ArrivalGeometry
+public import Mathlib.Analysis.SpecialFunctions.Choose
+
+@[expose] public section
 
 /-! Additive accuracy of the physical degree mean at the critical window. -/
 noncomputable section

@@ -1,6 +1,10 @@
-import DesignThresholds.PartitePieceSystem
-import DesignThresholds.PartiteAbsorberRefill
-import DesignThresholds.TemplateTransport
+module
+
+public import DesignThresholds.PartitePieceSystem
+public import DesignThresholds.PartiteAbsorberRefill
+public import DesignThresholds.TemplateTransport
+
+@[expose] public section
 
 /-! A single plan for all partite template repairs. Copy ceilings are chosen
 before absorber ceilings, and the added burden of live absorber faces

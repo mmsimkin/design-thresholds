@@ -1,5 +1,9 @@
-import DesignThresholds.ClosingArchive
-import DesignThresholds.PartiteClosingDamage
+module
+
+public import DesignThresholds.ClosingArchive
+public import DesignThresholds.PartiteClosingDamage
+
+@[expose] public section
 
 /-! The persistent closure record on a physical partite history, including
 mixed-type damage tests and simultaneous retirements. -/

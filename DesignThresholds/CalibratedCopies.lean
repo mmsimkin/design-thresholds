@@ -1,4 +1,8 @@
-import DesignThresholds.InstalledCopies
+module
+
+public import DesignThresholds.InstalledCopies
+
+@[expose] public section
 
 /-! Install every signed copy once. Both source and output estimates are
 on the same physical labels, with constants chosen before the filling. -/

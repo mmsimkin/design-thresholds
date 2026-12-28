@@ -1,7 +1,11 @@
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Nat.Choose.Basic
+
+@[expose] public section
 
 /-! Design semantics. The ground type is finite. Faces and blocks are both finsets
 of vertices, and a family of physical blocks has no repetitions. -/

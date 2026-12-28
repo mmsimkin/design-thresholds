@@ -1,5 +1,9 @@
-import DesignThresholds.SwitchStates
-import DesignThresholds.InstallBundles
+module
+
+public import DesignThresholds.SwitchStates
+public import DesignThresholds.InstallBundles
+
+@[expose] public section
 
 /-! The actual d root-face indices, independent arm slots and legal incidence pool. -/
 noncomputable section
@@ -16,7 +20,7 @@ def fallbackVisit (space : q*Fintype.card A≤n) : Visit q A n := by
   refine ⟨g,f,?_⟩
   have eq : place g f=e := by
     funext ⟨i,a⟩
-    by_cases az : a=0 <;> simp [place,az,f,g]
+    by_cases az : a=0 <;> simp [place,az,f,g] <;> rfl
   exact eq ▸ e.injective
 
 variable {V : Type*} [DecidableEq V]
@@ -39,7 +43,7 @@ def armSlots (sw : Pattern q r A) (g : Fin q ↪ V) (F : Finset V) :=
 
 theorem slots_armFace (sw : Pattern q r A) (g : Fin q ↪ V) (I : Arm q r) :
     armSlots sw g (armFace g I)=slots (sw.arm I) := by
-  rw [armSlots,dif_pos (armFace_mem g I)]
+  rw [armSlots,dite_eq_left (armFace_mem g I)]
   exact congrArg (fun a => slots (sw.arm a)) (Subtype.ext (map_injective g (root_parts g (armFace_mem g I)).choose_spec))
 
 omit [DecidableEq V] in

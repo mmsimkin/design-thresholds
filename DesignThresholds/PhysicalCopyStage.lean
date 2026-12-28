@@ -1,5 +1,9 @@
-import DesignThresholds.OrdinaryCopies
-import DesignThresholds.OrdinaryTemplate
+module
+
+public import DesignThresholds.OrdinaryCopies
+public import DesignThresholds.OrdinaryTemplate
+
+@[expose] public section
 
 /-! Ordinary complete-host template and its sparse physical copy stage. -/
 noncomputable section
@@ -34,7 +38,7 @@ theorem CopySystem.candidate {n q h w : ℕ} {X Y forbidden : Finset (Site n)} {
   rw [ic] at dvd
   exact_mod_cast (show (((q-i).choose (h+1-i):ℕ):ℤ) ∣
     ((∑ R∈star (ordinary n (h+1)) I, (if R∈piece then 1 else 0 : ℕ)):ℤ) by
-      simpa only [project,Copies.indicator,Nat.cast_sum,Nat.cast_ite,Nat.cast_one,Nat.cast_zero] using dvd)
+      simpa only [project,Copies.indicator,Nat.cast_sum,Nat.cast_ite,Nat.cast_one,Nat.cast_zero] using! dvd)
 
 /-- With τ=ε, one abstract template, one lower-rank hierarchy and one
 simple physical copy system coexist for every allowed input X. The additional

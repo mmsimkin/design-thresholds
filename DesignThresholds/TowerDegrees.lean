@@ -1,4 +1,10 @@
-import DesignThresholds.TowerExpansion
+module
+
+public import DesignThresholds.TowerExpansion
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Uniform local degree and level sizes in the four-to-one tower. -/
 noncomputable section
@@ -80,7 +86,7 @@ def Frame.extend (g : Frame U L m) (p : A→U) (regular : ∀ u,(univ.filter (fu
   room := by
     rintro (v|a)
     · have no : Sum.inl v∉Set.range (Function.Embedding.inr : A ↪ g.Node⊕A) := by simp
-      rw [if_neg no,add_zero,preceding_degree,lifted_fiber g.top p regular]
+      rw [ite_eq_right no,add_zero,preceding_degree,lifted_fiber g.top p regular]
       have cost := g.room v
       by_cases hit : v∈Set.range g.top <;> simpa only [hit,if_true,if_false] using cost
     · simp [move_edges,show Sum.inr a∈Set.range (Function.Embedding.inr : A ↪ g.Node⊕A) from ⟨a,rfl⟩]

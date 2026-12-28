@@ -1,8 +1,12 @@
-import DesignThresholds.Shared.Restriction
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Real.Basic
+module
+
+public import DesignThresholds.Shared.Restriction
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 /-! Common residual extraction in §5 after fixing the nonoptional positions. -/
 

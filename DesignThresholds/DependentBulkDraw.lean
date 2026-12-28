@@ -1,5 +1,9 @@
-import DesignThresholds.DependentAvailability
-import DesignThresholds.BulkJoint
+module
+
+public import DesignThresholds.DependentAvailability
+public import DesignThresholds.BulkJoint
+
+@[expose] public section
 
 /-! On a fixed main fibre the physical main bits are prescribed. Marking them
 does not change an auxiliary label, action, or exceptional-degree test. -/

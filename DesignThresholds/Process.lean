@@ -1,6 +1,10 @@
-import DesignThresholds.Basic
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Real.Basic
+module
+
+public import DesignThresholds.Basic
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 /-!
 Separate specification for Appendix B. Each bijection gives every physical block a

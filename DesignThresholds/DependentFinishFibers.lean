@@ -1,5 +1,9 @@
-import DesignThresholds.DependentTrial
-import DesignThresholds.FreshBulk
+module
+
+public import DesignThresholds.DependentTrial
+public import DesignThresholds.FreshBulk
+
+@[expose] public section
 
 /-! Sum the last physical completion estimate on each complete precover
 history, using the original subprobability weights even on empty fibres. -/

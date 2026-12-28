@@ -1,4 +1,8 @@
-import DesignThresholds.CopyPairing
+module
+
+public import DesignThresholds.CopyPairing
+
+@[expose] public section
 
 namespace DesignThresholds.Template.Copies
 open Finset

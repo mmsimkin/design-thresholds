@@ -1,5 +1,9 @@
-import DesignThresholds.PatternEstimates
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import DesignThresholds.PatternEstimates
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-! Exponential tails and simultaneous polynomially many choices of root in Lemma 9. -/
 noncomputable section

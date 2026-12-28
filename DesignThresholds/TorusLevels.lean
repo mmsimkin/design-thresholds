@@ -1,7 +1,11 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! The four-to-one projection between consecutive dyadic torus levels.
 The calculation applies before choosing a graph on those levels. -/

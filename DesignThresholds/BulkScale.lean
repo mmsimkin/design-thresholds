@@ -1,4 +1,8 @@
-import DesignThresholds.BulkBallRate
+module
+
+public import DesignThresholds.BulkBallRate
+
+@[expose] public section
 
 /-! Cutoffs at the paper's exact ceilings, chosen before the physical input. -/
 noncomputable section

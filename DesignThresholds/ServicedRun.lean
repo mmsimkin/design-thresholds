@@ -1,8 +1,12 @@
-import DesignThresholds.TerminalInstallation
-import DesignThresholds.OrdinarySources
-import DesignThresholds.MachineClosure
-import DesignThresholds.SwitchTrace
-import DesignThresholds.SwitchRootSafety
+module
+
+public import DesignThresholds.TerminalInstallation
+public import DesignThresholds.OrdinarySources
+public import DesignThresholds.MachineClosure
+public import DesignThresholds.SwitchTrace
+public import DesignThresholds.SwitchRootSafety
+
+@[expose] public section
 
 /-! Terminal preparation on the actual ordinary switch/closure machine and
 the two pre-generated physical arrays. -/

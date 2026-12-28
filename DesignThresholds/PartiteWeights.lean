@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteBaseline
+module
+
+public import DesignThresholds.PartiteBaseline
+
+@[expose] public section
 
 /-! Physical, nonnegative approximate fractional weights for §2 on q labelled
 parts. The block-weight ceiling is independent of the reserve discrepancy. -/
@@ -18,7 +22,7 @@ private def word (B : Face q n) : Fin q→Fin n :=
   if legal : B∈partite q n q then (word_exists legal).choose else fun _=>0
 
 private theorem graph_word {B : Face q n} (legal : B∈partite q n q) : graph univ (word B)=B := by
-  simpa only [word,dif_pos legal] using (word_exists legal).choose_spec
+  simpa only [word,dite_eq_left legal] using (word_exists legal).choose_spec
 
 private theorem word_graph (x : Fin q→Fin n) : word (graph univ x)=x := by
   have legal : graph univ x∈partite q n q := by simpa only [card_univ,Fintype.card_fin] using graph_legal univ x
@@ -36,7 +40,7 @@ private theorem normalized_row (g : (Fin q→Fin n)→ℝ) (I : Finset (Fin q)) 
   rw [Finset.sum_div]
   apply sum_congr rfl
   intro B hb
-  exact if_pos (mem_filter.mp hb).1
+  exact ite_eq_left (mem_filter.mp hb).1
 
 omit [NeZero n] in
 /-- All host and reserve inputs follow the partite fractional weighting
@@ -118,20 +122,20 @@ theorem partite_weights (q r lam : ℕ) :
   refine ⟨normalized r g,?_,?_,?_⟩
   · intro t
     by_cases legal : t∈partite q n q
-    · rw [normalized,if_pos legal]
+    · rw [normalized,ite_eq_left legal]
       exact ⟨div_nonneg (cap _).1 (by positivity),div_le_div_of_nonneg_right (cap _).2 (by positivity)⟩
-    · rw [normalized,if_neg legal];exact ⟨le_rfl,by positivity⟩
+    · rw [normalized,ite_eq_right legal];exact ⟨le_rfl,by positivity⟩
   · intro t nonzero
     by_cases legal : t∈partite q n q
     · have positive : H (word t) := by
         by_contra no
-        exact nonzero (by rw [normalized,if_pos legal,support _ no,zero_div])
+        exact nonzero (by rw [normalized,ite_eq_left legal,support _ no,zero_div])
       change 0<(initialWeight r lam h Z (graph univ (word t)):ℝ) at positive
       rw [graph_word legal] at positive
       have pre := Nat.cast_pos.mp positive
       have allow : t∉Z := by intro bad;simp [initialWeight,bad] at pre
       exact ⟨mem_sdiff.mpr ⟨legal,allow⟩,fun e he => pre.trans_le (initial_face _ Z he)⟩
-    · exact (nonzero (if_neg legal)).elim
+    · exact (nonzero (ite_eq_right legal)).elim
   · intro e he
     obtain ⟨I,rk,x,rfl⟩ := transversal_iff_graph.mp (mem_partite.mp he)
     rw [normalized_row g I rk x]

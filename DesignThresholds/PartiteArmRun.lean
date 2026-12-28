@@ -1,7 +1,11 @@
-import DesignThresholds.PartiteSwitchHistory
-import DesignThresholds.ClosedArmTail
-import DesignThresholds.ArmBudget
-import DesignThresholds.MachineSafety
+module
+
+public import DesignThresholds.PartiteSwitchHistory
+public import DesignThresholds.ClosedArmTail
+public import DesignThresholds.ArmBudget
+public import DesignThresholds.MachineSafety
+
+@[expose] public section
 
 /-! Actual fresh-list trials at every partite rank. The selected root fixes
 the physical switch, its current history and its arm-incidence pool. -/
@@ -94,7 +98,7 @@ theorem Policy.supply {S : Type*} (hr : 0<r) {α : ℝ} (ap : 0<α) (P : Policy 
       have ranks := RoleHistory.ranks_on (P.history st) (fun Q hQ=>(mem_partite.mp (mem_filter.mp hQ).1).1)
       have low := trial n (P.root st c).g e.full e.Z (P.history st).used e.x (fun i=>Pruning.support ((P.history st).current i))
         large np (base _ (P.root st c).allowed) ranks.1 (P.root st c).safe
-      simpa only [Installation.localPool,Policy.machine,eq,Option.elim_some,listPool,Root.options,Root.code] using low
+      simpa only [Installation.localPool,Policy.machine,eq,Option.elim_some,listPool,Root.options,Root.code] using! low
 
 /-- The stopped failure-count estimate holds simultaneously at every prefix
 of any typed scheduling and repair policy on the fixed physical arm source. -/

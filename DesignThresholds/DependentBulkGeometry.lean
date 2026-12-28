@@ -1,6 +1,10 @@
-import DesignThresholds.DependentPhysicalSource
-import DesignThresholds.BulkOrdinaryHost
-import DesignThresholds.PartiteBulkHost
+module
+
+public import DesignThresholds.DependentPhysicalSource
+public import DesignThresholds.BulkOrdinaryHost
+public import DesignThresholds.PartiteBulkHost
+
+@[expose] public section
 
 /-! Counts of blocked rows in the actual ordinary and transversal stars.
 For ordinary designs the factorial is retained when comparing usable and

@@ -1,5 +1,11 @@
-import DesignThresholds.BulkBadFaces
-import DesignThresholds.BulkCountRates
+module
+
+public import DesignThresholds.BulkBadFaces
+public import DesignThresholds.BulkCountRates
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! A single categorical realization satisfies all numerical and geometric
 bulk conditions outside an explicit sum of four finite product tails. -/
@@ -67,7 +73,7 @@ theorem readiness_cases (bd : E → Finset F) (U : Finset C) (face : C → F) (Y
   let V (x) := ∃ c∈Y.image v,D ≤ ((Product.sampled (rs c) x).card:ℝ)
   have cover (x) (fail : ¬RealizedReady bd U face Y W v pick eligible u d b k lam D ξ x) : ((L x ∨ A x) ∨ P x) ∨ V x := by
     by_contra h
-    push_neg at h
+    push Not at h
     obtain ⟨⟨⟨hl,ha⟩,hp⟩,hv⟩ := h
     apply fail
     apply ready_of_tests bd U face Y v pick vBase pickBase disj eligible pos x (badFaces W v u x) width mult _ _ _ repair codeg

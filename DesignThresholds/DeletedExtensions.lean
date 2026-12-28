@@ -1,4 +1,8 @@
-import DesignThresholds.Cascade
+module
+
+public import DesignThresholds.Cascade
+
+@[expose] public section
 
 /-! Extension losses from persistent lower-set deletions in §§7–8. -/
 namespace DesignThresholds.Cascade

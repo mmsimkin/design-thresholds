@@ -1,4 +1,8 @@
-import DesignThresholds.SwitchMachine
+module
+
+public import DesignThresholds.SwitchMachine
+
+@[expose] public section
 
 /-! Conditional geometric supply for the actual arm machine on every enabled ticket. -/
 noncomputable section

@@ -1,6 +1,10 @@
-import DesignThresholds.ColorConcentration
-import DesignThresholds.PatternEstimates
-import Mathlib.Data.Fintype.Perm
+module
+
+public import DesignThresholds.ColorConcentration
+public import DesignThresholds.PatternEstimates
+public import Mathlib.Data.Fintype.Perm
+
+@[expose] public section
 
 /-! The joint colour/mask/reserve experiment of §6. Each physical face has
 one outcome. Prescribed colour requirements and reserve requirements can be
@@ -103,7 +107,7 @@ theorem reserve_atom (R : Finset E) :
     change ρ+_ = 1 at sum
     linarith
   have miss := prod_congr (s₁:=univ \ R) (s₂:=univ \ R) rfl (fun i hi =>
-    show (∑ o∈allow i,L.p i o)=1-ρ by simpa only [allow,if_neg (mem_sdiff.mp hi).2] using tot i)
+    show (∑ o∈allow i,L.p i o)=1-ρ by simpa only [allow,ite_eq_right (mem_sdiff.mp hi).2] using tot i)
   have yes := prod_congr (s₁:=R) (s₂:=R) rfl (fun i hi => show (∑ o∈allow i,L.p i o)=ρ by simp [allow,hi,L,law,weight])
   change _*_=_
   rw [miss,yes,prod_const,prod_const]
@@ -127,12 +131,12 @@ theorem reserve_events (μn : 0≤μ) (ρn : 0≤ρ) (room : μ+ρ≤1) (inh : 0
   intro H _
   rw [sum_filter]
   by_cases eh : event H
-  · simp only [if_pos eh]
+  · simp only [ite_eq_left eh]
     rw [←reserve_atom μn ρn room inh H]
     apply sum_congr rfl
     intro x _
     by_cases h : reserve x=H <;> simp [term,h,eh,L]
-  · rw [if_neg eh]
+  · rw [ite_eq_right eh]
     apply sum_eq_zero
     intro x _
     by_cases h : reserve x=H <;> simp [h,term,eh]

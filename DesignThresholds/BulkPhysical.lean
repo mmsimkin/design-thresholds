@@ -1,5 +1,9 @@
-import DesignThresholds.BulkOrdinaryHost
-import DesignThresholds.OrdinaryNibble
+module
+
+public import DesignThresholds.BulkOrdinaryHost
+public import DesignThresholds.OrdinaryNibble
+
+@[expose] public section
 
 /-! Erasing categorical labels converts a successful draw into the two
 independent physical samples required by the ordinary logarithmic bulk lemma. -/

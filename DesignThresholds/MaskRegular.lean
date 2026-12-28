@@ -1,6 +1,10 @@
-import DesignThresholds.MaskHost
-import DesignThresholds.MaskSwitch
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import DesignThresholds.MaskHost
+public import DesignThresholds.MaskSwitch
+public import Mathlib.Data.Nat.Choose.Bounds
+
+@[expose] public section
 
 /-! Simultaneous near-regularity on all physical vertices of the common mask. -/
 noncomputable section

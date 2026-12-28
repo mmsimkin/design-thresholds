@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteExtensions
-import DesignThresholds.PartiteGround
-import DesignThresholds.SwitchPlacement
+module
+
+public import DesignThresholds.PartiteExtensions
+public import DesignThresholds.PartiteGround
+public import DesignThresholds.SwitchPlacement
+
+@[expose] public section
 
 /-! The uncoloured physical switch with every named variable in its designated part. -/
 noncomputable section
@@ -21,7 +25,8 @@ omit [Fintype A] in
 theorem place_part (g : Fin q→Fin n) (f : Fresh q A→Vertex q n) (type : ∀i,f i∈alphabet n i)
     (x : Fin q×A) : (place (order g) f x).1=x.1 := by
   by_cases hz : x.2=0
-  · simp [place,hz,order]
+  · rw [place, dite_eq_left hz]
+    rfl
   · simp [place,hz,mem_part.mp (type ⟨x,hz⟩)]
 
 omit [Fintype A] in

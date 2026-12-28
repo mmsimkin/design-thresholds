@@ -1,4 +1,8 @@
-import DesignThresholds.PlacedStates
+module
+
+public import DesignThresholds.PlacedStates
+
+@[expose] public section
 
 /-! Direct and inherited discards in an ordinary template. Discards below the
 top rank are indexed by the actual nonzero physical rows of the current signed

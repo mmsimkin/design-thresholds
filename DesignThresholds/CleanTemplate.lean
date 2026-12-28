@@ -1,6 +1,10 @@
-import DesignThresholds.DynamicStart
-import DesignThresholds.PartiteStaticTemplate
-import DesignThresholds.SwitchActivation
+module
+
+public import DesignThresholds.DynamicStart
+public import DesignThresholds.PartiteStaticTemplate
+public import DesignThresholds.SwitchActivation
+
+@[expose] public section
 
 /-! Proposition 5 for an arbitrary allowed complex and a forbidden face
 family. The output lists each candidate physical block just once. -/

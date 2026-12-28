@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteRecordLevel
+module
+
+public import DesignThresholds.PartiteRecordLevel
+
+@[expose] public section
 
 /-! Build the new signed record at a particular abstract site from its actual
 lower-rank record family. All old dependencies come from proper subfaces. -/
@@ -81,8 +85,8 @@ theorem make_record {E : Type*} [DecidableEq E] (P : RecordMap q n) (G : Set (Ph
   refine ⟨v,F,⟨?_,proj,by exact_mod_cast cost,td,(fun t ht=>(points t ht).2.1),?_⟩,apart,?_⟩
   · intro I sub
     by_cases eq : I=S.image Prod.fst
-    · rw [if_pos eq,eq]; exact marginal_self td
-    · rw [if_neg eq]; exact marg I sub eq
+    · rw [ite_eq_left eq,eq]; exact marginal_self td
+    · rw [ite_eq_right eq]; exact marg I sub eq
   · intro t ht
     obtain ⟨i,hi,_,u,hu,owns⟩ := (points t ht).2.2.1
     let K := A.erase i

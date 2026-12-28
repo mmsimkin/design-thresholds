@@ -1,6 +1,10 @@
-import DesignThresholds.Bernoulli
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import DesignThresholds.Bernoulli
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-! Conditional upper inclusion moments for a possibly dependent physical
 sample. Finite masses keep conditioning meaningful even on a zero-mass fibre. -/
@@ -62,6 +66,7 @@ theorem moment_bound {w : Ω→ℝ} {U : Finset Ω} {P : Ω→Finset E} {D L : F
   rw [sum_congr rfl (fun x _=>term x),←sum_mul,←sum_filter]
   have bound := mul_le_mul_of_nonneg_right (upper W ((mem_powerset.mp hw).trans inc)) (pow_nonneg tn W.card)
   convert bound using 1
+  · rfl
   rw [mul_pow];ring
 
 /-- Exponential upper tail from the one-sided joint moments, with no
@@ -74,7 +79,7 @@ theorem list_tail {w : Ω→ℝ} {U : Finset Ω} {P : Ω→Finset E} {D L : Fins
   have base : 1+t=Real.exp s := by dsimp [t];ring
   have bound := moment_bound upper inc tn
   have eq (x : Ω) : (1+t)^(P x∩L).card=Real.exp (s*(P x∩L).card) := by
-    rw [base,mul_comm,Real.exp_nat_mul]
+    rw [base,mul_comm,Real.exp_natCast_mul]
   have markov : mass w (U.filter (fun x=>u≤((P x∩L).card:ℝ)))*Real.exp (s*u)≤∑x∈U,w x*(1+t)^(P x∩L).card := by
     rw [mass,sum_mul,sum_filter]
     apply sum_le_sum
@@ -84,7 +89,7 @@ theorem list_tail {w : Ω→ℝ} {U : Finset Ω} {P : Ω→Finset E} {D L : Fins
     · next yes=>exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left yes sp)) (nn x hx)
     · exact mul_nonneg (nn x hx) (Real.exp_pos _).le
   have expBound : (1+t*p)^L.card≤Real.exp (t*p*L.card) := by
-    rw [mul_comm _ (L.card:ℝ),Real.exp_nat_mul]
+    rw [mul_comm _ (L.card:ℝ),Real.exp_natCast_mul]
     apply pow_le_pow_left₀ (by positivity)
     linarith only [Real.add_one_le_exp (t*p)]
   have h := (markov.trans bound).trans (mul_le_mul_of_nonneg_left expBound (mass_nonneg nn))

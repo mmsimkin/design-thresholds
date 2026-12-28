@@ -1,7 +1,11 @@
-import DesignThresholds.RankOneCore
-import DesignThresholds.RankOneMatching
-import DesignThresholds.Robust
-import RefinedAbsorption.Basic
+module
+
+public import DesignThresholds.RankOneCore
+public import DesignThresholds.RankOneMatching
+public import DesignThresholds.Robust
+public import RefinedAbsorption.Basic
+
+@[expose] public section
 
 /-! Appendix A at rank one on arbitrary prescribed singleton reservoirs.
 All allowed blocks have their entire boundary in the fixed and original
@@ -188,7 +192,8 @@ theorem rank_one_projection (J : Finset (Finset (Fin q×Fin n))) (i : Fin q) :
       exact mem_map.mpr ⟨x,mem_univ _,rfl⟩
     · intro hf
       obtain ⟨x,_,rfl⟩ := mem_map.mp hf
-      simp [B,singletonLabel]
+      change {(i,x)} ∈ B
+      simp [B]
   change (∑ e∈star B ∅,if e∈J then 1 else 0)=_
   rw [show star B ∅=B by simp [star],setEq,sum_map]
   simp [labels]
@@ -213,11 +218,12 @@ theorem rank_one_template {q n : ℕ} (hq : 0<q) (X : Finset (Finset (Fin q×Fin
     exact ⟨i,x,rfl,hx⟩
   have acap := card_biUnion_le_card_mul (univ : Finset (Fin q)) (fun i => (fixed i).map (singletonLabel i))
     (2*m) (fun i _ => by rw [card_map,(shape i).1])
-  refine ⟨A,P,?_,?_,by simpa only [card_univ,Fintype.card_fin] using acap,cardP,fun _ h => (support _ h).1,?_,?_,?_⟩
+  refine ⟨A,P,?_,?_,by simpa only [A,asFaces,m,card_univ,Fintype.card_fin] using acap,cardP,fun _ h => (support _ h).1,?_,?_,?_⟩
   · apply union_subset _ rank
     intro f hf
     obtain ⟨i,x,rfl,_⟩ := singleton hf
-    simp [singletonLabel]
+    change {(i,x)} ∈ partite q n 1
+    simp
   · apply disjoint_left.mpr
     intro f hA hX
     obtain ⟨i,x,rfl,inA⟩ := singleton hA
@@ -243,7 +249,9 @@ theorem rank_one_template {q n : ℕ} (hq : 0<q) (X : Finset (Finset (Fin q×Fin
     intro f hf
     obtain ⟨⟨i,x⟩,rfl⟩ := card_eq_one.mp (mem_partite.mp hf).1
     have fmem : {(i,x)}∈A ↔ x∈fixed i := singleton_mem i x fixed
-    have lmem : x∈labels L i ↔ {(i,x)}∈L := by simp [labels,singletonLabel]
+    have lmem : x∈labels L i ↔ {(i,x)}∈L := by
+      change x∈labels L i ↔ singletonLabel i x∈L
+      simp [labels]
     simpa only [mem_union,fmem,lmem] using complete i x
 
 end

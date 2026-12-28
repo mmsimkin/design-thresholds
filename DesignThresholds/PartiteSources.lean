@@ -1,7 +1,11 @@
-import DesignThresholds.PartitePreparationEvents
-import DesignThresholds.PartiteArmTrial
-import DesignThresholds.PartiteRoleHost
-import DesignThresholds.RoleScale
+module
+
+public import DesignThresholds.PartitePreparationEvents
+public import DesignThresholds.PartiteArmTrial
+public import DesignThresholds.PartiteRoleHost
+public import DesignThresholds.RoleScale
+
+@[expose] public section
 
 /-! Fixed coordinates for the partite preparation. The role enumeration
 and incidence pool precede both random draws, although the machine's state
@@ -105,8 +109,9 @@ theorem physical_role_preparation (sw : Switch.Pattern q r A) (hr : 0<r) (rq : r
   change Bernoulli.prob (physical sw host _).roles _ (fun H=>
     ¬Nonempty (Prepared (univ : Finset (Role sw)) (powersetCard r) host (decoded sw H) U.card D ν
       (Pruning.serviceConstant (q.choose r))))≤_
-  rw [role_law sw (event:=fun H=>¬Nonempty (Prepared (univ : Finset (Role sw)) (powersetCard r) host H U.card D ν
-    (Pruning.serviceConstant (q.choose r))))]
+  refine (role_law sw (host:=host) (filter_subset ..) (C/(n:ℝ)^(q-r))
+    (fun H=>¬Nonempty (Prepared (univ : Finset (Role sw)) (powersetCard r) host H U.card D ν
+      (Pruning.serviceConstant (q.choose r))))).le.trans ?_
   exact run full Z x col lower upper cap slots degrees
 
 /-- The entire tagged sample projects into the physical q-block host. -/

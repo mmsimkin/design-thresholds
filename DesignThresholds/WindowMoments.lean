@@ -1,5 +1,9 @@
-import DesignThresholds.LowerTail
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import DesignThresholds.LowerTail
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+
+@[expose] public section
 
 /-! Finite Bonferroni bounds and the zero-count conclusion of the
 factorial-moment method. The sample space may vary with the order. -/
@@ -71,7 +75,7 @@ private theorem poisson_squeeze (P : ℕ→ℝ) (M : ℕ→ℕ→ℝ) (μ w : �
     rw [Real.exp_eq_exp_ℝ,NormedSpace.exp_eq_tsum_div]
     simpa only [terms,mul_sum] using ((Real.summable_pow_div_factorial (-μ)).hasSum.tendsto_sum_nat.const_mul w)
   have approx (k : ℕ) : Tendsto (fun n=>∑j∈range k,(-1:ℝ)^j*M n j) atTop (𝓝 (∑j∈range k,terms j)) := by
-    apply tendsto_finset_sum
+    apply tendsto_finsetSum
     intro j _
     convert (mom j).const_mul ((-1:ℝ)^j) using 2
     dsimp [terms];rw [neg_pow];ring

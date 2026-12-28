@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteRunResponse
-import DesignThresholds.PartiteRunStart
+module
+
+public import DesignThresholds.PartiteRunResponse
+public import DesignThresholds.PartiteRunStart
+
+@[expose] public section
 
 /-! The partite installation machine queries the selected pending
 generation, records its real outcome, then repairs its closure. The

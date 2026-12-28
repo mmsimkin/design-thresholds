@@ -1,6 +1,10 @@
-import DesignThresholds.ListCollapse
-import DesignThresholds.FillingChoices
-import DesignThresholds.PartitePlacementPlan
+module
+
+public import DesignThresholds.ListCollapse
+public import DesignThresholds.FillingChoices
+public import DesignThresholds.PartitePlacementPlan
+
+@[expose] public section
 
 /-! Physical source counts in the signed-list construction. Repeated blocks
 are counted by their distinct occurrence indices at every rank. -/

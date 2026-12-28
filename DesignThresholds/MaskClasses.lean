@@ -1,5 +1,9 @@
-import DesignThresholds.MaskSizes
-import DesignThresholds.MaskSwitch
+module
+
+public import DesignThresholds.MaskSizes
+public import DesignThresholds.MaskSwitch
+
+@[expose] public section
 
 /-! Positive density of each slot class on the physical host. -/
 noncomputable section

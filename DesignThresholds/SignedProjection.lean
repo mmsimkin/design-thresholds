@@ -1,7 +1,11 @@
-import DesignThresholds.Isolation
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
+module
+
+public import DesignThresholds.Isolation
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Inclusive projections of signed ordinary face arrays in §4. Arrays are
 evaluated on physical finite sets. Their rank and ambient vertices are explicit. -/
@@ -55,7 +59,7 @@ theorem project_comp (U : Finset V) (a b : ℕ) (x : Weights V) (I : Finset V) (
   have rank := (Finset.mem_powersetCard.mp ht).2
   rw [← Finset.sum_filter (· ⊆ T) (fun _ => x T),intermediate U T I b sub,Finset.sum_const,nsmul_eq_mul]
   by_cases inc : I ⊆ T
-  · rw [if_pos inc,card_star_powersetCard T I inc hi,rank]
+  · rw [ite_eq_left inc,card_star_powersetCard T I inc hi,rank]
   · have em : star (T.powersetCard b) I = ∅ := Finset.eq_empty_iff_forall_notMem.mpr fun S h =>
       inc ((Finset.mem_filter.mp h).2.trans (Finset.mem_powersetCard.mp (Finset.mem_filter.mp h).1).1)
     simp [em,inc]

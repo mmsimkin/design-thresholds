@@ -1,4 +1,8 @@
-import DesignThresholds.CornerCounts
+module
+
+public import DesignThresholds.CornerCounts
+
+@[expose] public section
 
 /-! Choose all nondistinguished corners before the target is known.
 At each capacity unit the sum of earlier loads over all masks has bounded
@@ -36,7 +40,7 @@ theorem total_load (placed : Finset K) (cell alt : K→ι→V) (S : Finset ι) (
   apply sum_le_sum
   intro t _
   by_cases same : agrees Sᶜ (cell t) v
-  · simp only [matches_corner,same,and_true,if_pos,one_mul]
+  · simp only [matches_corner,same,and_true,ite_eq_left,one_mul]
     simpa only [card_filter] using hit_count S v (alt t)
   · simp [matches_corner,same]
 
@@ -61,7 +65,7 @@ theorem choose_alternative (placed : Finset K) (cell alt : K→ι→V) (v : ι�
       B*m^S.card*(m-1)^(d-S.card) ≤ B*(2^S.card*(m-1)^S.card)*(m-1)^(d-S.card) := by gcongr
       _ = ((m-1)^S.card*(m-1)^(d-S.card))*(2^S.card*B) := by ring
       _ = (m-1)^d*(2^S.card*B) := by rw [←pow_add,exp]
-      _ ≤ (avoid v).card*(2^d*B) := by rw [avoid_size];gcongr;decide
+      _ ≤ (avoid v).card*(2^d*B) := by rw [avoid_size];gcongr
   have masks_card : masks.card≤2^d := by
     calc masks.card ≤ Fintype.card (Finset ι) := masks.card_le_univ
          _ = _ := Fintype.card_finset

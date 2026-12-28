@@ -1,5 +1,9 @@
-import DesignThresholds.InstallBundles
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import DesignThresholds.InstallBundles
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-! Numerical form of the §8 failed-installation budget. -/
 noncomputable section

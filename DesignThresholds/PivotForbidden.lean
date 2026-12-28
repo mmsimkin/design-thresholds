@@ -1,5 +1,9 @@
-import DesignThresholds.PivotObstacles
-import DesignThresholds.InitialHoles
+module
+
+public import DesignThresholds.PivotObstacles
+public import DesignThresholds.InitialHoles
+
+@[expose] public section
 
 /-! Actual exclusions on physical blocks through a pivot. The positivity test
 gives zero forbidden degree at each zero-demand link face. -/

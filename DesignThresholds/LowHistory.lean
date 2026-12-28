@@ -1,5 +1,9 @@
-import DesignThresholds.LowFibre
-import DesignThresholds.RepairBands
+module
+
+public import DesignThresholds.LowFibre
+public import DesignThresholds.RepairBands
+
+@[expose] public section
 
 /-! Deterministic tests on the disclosed coordinates of a successful
 history. No mark outside a low star is consulted in these tests. -/

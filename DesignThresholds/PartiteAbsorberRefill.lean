@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteAbsorberSite
+module
+
+public import DesignThresholds.PartiteAbsorberSite
+
+@[expose] public section
 
 /-! Simultaneous sparse placement and reissue of the two physical
 decomposition states attached to every abstract candidate. -/
@@ -23,7 +27,7 @@ theorem absorber_constants (q h p : ℕ) (rq : h+1<q) (K a : ℝ) (kp : 0≤K) (
   obtain ⟨L,δ₀,dp,ε₀,ep,n₀,cal⟩ := choose_placement_constants (h+1) (b*2^(h+1)) (s+N) b (K*b) a (mul_nonneg kp (Nat.cast_nonneg _)) ap
   refine ⟨b,s+N,L,δ₀,dp,ε₀,ep,max n₀ (s+1),⟨{cal with large := fun n big=>cal.large n ((le_max_left ..).trans big)},?_⟩⟩
   intro n large J short rank balance
-  have size : (ground J).card≤s := (card_biUnion_le_card_mul J id (h+1) (fun e he=>(mem_partite.mp (rank he)).1.le)).trans (Nat.mul_le_mul_right _ short)
+  have size : (ground J).card ≤ s := (card_biUnion_le_card_mul J id (h+1) (fun e he=>(mem_partite.mp (rank he)).1.le)).trans (Nat.mul_le_mul_right _ short)
   have room : s<n := (le_max_right ..).trans large
   have pool : J⊆(ground J).powersetCard (h+1) := fun e he=>mem_powersetCard.mpr ⟨subset_biUnion_of_mem id he,(mem_partite.mp (rank he)).1⟩
   obtain ⟨w,ws,temp⟩ := patterns n (ground J) J size (size.trans_lt room) pool rank balance

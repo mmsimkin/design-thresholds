@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteNamedCopies
+module
+
+public import DesignThresholds.PartiteNamedCopies
+
+@[expose] public section
 
 /-! Realize a complete bounded signed array by disjoint simple physical
 partite copies, under sparse ridge and saturation constraints. -/

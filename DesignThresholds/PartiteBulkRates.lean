@@ -1,4 +1,8 @@
-import DesignThresholds.BulkRates
+module
+
+public import DesignThresholds.BulkRates
+
+@[expose] public section
 
 /-! Rate comparisons for the partite bulk draw. A full transversal block has
 one choice in each missing part. The vanishing fractional row discrepancy

@@ -1,4 +1,8 @@
-import DesignThresholds.LowRepair
+module
+
+public import DesignThresholds.LowRepair
+
+@[expose] public section
 
 /-! A single installation on an exposed history, valid at every eligible
 prefix for every completion of the unrevealed arrival marks. -/

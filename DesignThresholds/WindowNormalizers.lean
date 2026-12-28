@@ -1,4 +1,8 @@
-import DesignThresholds.WindowScale
+module
+
+public import DesignThresholds.WindowScale
+
+@[expose] public section
 
 /-! Normalizers for the number of face tuples, the deletion of common
 extensions and the probability of no sampled shared block. -/

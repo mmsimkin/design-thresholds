@@ -1,4 +1,8 @@
-import DesignThresholds.TypeResidual
+module
+
+public import DesignThresholds.TypeResidual
+
+@[expose] public section
 
 /-! Ridge degrees and the one-coordinate line sums on a face type agree.
 The correspondence includes the empty ridge at rank one. -/

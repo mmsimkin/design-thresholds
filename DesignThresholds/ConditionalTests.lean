@@ -1,5 +1,9 @@
-import DesignThresholds.IncreasingTests
-import DesignThresholds.HistoryFibers
+module
+
+public import DesignThresholds.IncreasingTests
+public import DesignThresholds.HistoryFibers
+
+@[expose] public section
 
 /-! Conditioning a product of independent bits on a collection of increasing
 minimum-degree tests costs at most two per test touched by the requested bits. -/

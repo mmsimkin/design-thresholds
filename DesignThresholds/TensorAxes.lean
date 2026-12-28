@@ -1,5 +1,9 @@
-import DesignThresholds.TensorModes
-import DesignThresholds.GraphPoincare
+module
+
+public import DesignThresholds.TensorModes
+public import DesignThresholds.GraphPoincare
+
+@[expose] public section
 
 /-! Poincaré and the contraction property of coordinate averaging compared with
 the actual endpoint-difference and vertex-unit columns. -/
@@ -30,7 +34,7 @@ private theorem one_axis [Nonempty V] (ends : E → V × V) {a : ℝ} (ap : 0 < 
       simp [boxAxis,entry,active,mul_sub,Int.cast_ite,mul_ite,sum_sub_distrib]
     have zero (w : V) : ∑ v, g v * boxAxis ends S i v (.inr w) = 0 := by simp [boxAxis,active]
     simp_rw [row,zero,abs_zero,sum_const_zero,add_zero]
-    simp only [mode,if_pos active,mul_sub,sum_sub_distrib,unit,← div_eq_mul_inv,← sum_div]
+    simp only [mode,ite_eq_left active,mul_sub,sum_sub_distrib,unit,← div_eq_mul_inv,← sum_div]
     have eq : variation ends g = ∑ e, |g (ends e).2-g (ends e).1| := by
       unfold variation
       exact sum_congr rfl fun e _ => abs_sub_comm .. 
@@ -41,7 +45,7 @@ private theorem one_axis [Nonempty V] (ends : E → V × V) {a : ℝ} (ap : 0 < 
       simp [boxAxis,entry,active,Int.cast_ite,mul_ite]
     have zero (e : E) : ∑ v, g v * boxAxis ends S i v (.inl e) = 0 := by simp [boxAxis,active]
     simp_rw [row,zero,abs_zero,sum_const_zero,zero_add]
-    simp only [mode,if_neg active,← sum_mul,sum_const,card_univ,nsmul_eq_mul,abs_mul,
+    simp only [mode,ite_eq_right active,← sum_mul,sum_const,card_univ,nsmul_eq_mul,abs_mul,
       abs_inv,abs_of_nonneg (Nat.cast_nonneg (Fintype.card V) (α := ℝ))]
     have mp : (Fintype.card V : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
     calc (Fintype.card V : ℝ) * |∑ v, g v| * (Fintype.card V : ℝ)⁻¹ = |∑ v,g v| := by field_simp

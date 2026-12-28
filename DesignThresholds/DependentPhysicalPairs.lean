@@ -1,4 +1,8 @@
-import DesignThresholds.DependentReadiness
+module
+
+public import DesignThresholds.DependentReadiness
+
+@[expose] public section
 
 /-! Physical pair-codegree tests in the dependent main plus auxiliary sample.
 The order cutoff is uniform in both laws and the host. -/

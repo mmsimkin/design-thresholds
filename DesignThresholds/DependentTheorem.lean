@@ -1,7 +1,11 @@
-import DesignThresholds.DependentOrdinaryFinish
-import DesignThresholds.DependentPartiteFinish
-import DesignThresholds.DependentPayment
-import DesignThresholds.MainTheorem
+module
+
+public import DesignThresholds.DependentOrdinaryFinish
+public import DesignThresholds.DependentPartiteFinish
+public import DesignThresholds.DependentPayment
+public import DesignThresholds.MainTheorem
+
+@[expose] public section
 
 /-! Proposition 16, with all constants chosen before the physical host and the
 dependent main law. Lower ranks have the same gap q-r. -/
@@ -62,7 +66,7 @@ private theorem rank_induction (G : ℕ→ℕ→Prop)
     (step : ∀q r,1≤r → r<q → (∀j,1≤j → j<r → G (q-j) (r-j)) → G q r)
     {q r : ℕ} (hr : 1≤r) (rq : r<q) : G q r := by
   induction r using Nat.strong_induction_on generalizing q with
-  | h r ih =>
+  | ind r ih =>
     apply step q r hr rq
     intro j positive smaller
     exact ih (r-j) (by omega) (by omega) (by omega)

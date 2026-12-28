@@ -1,5 +1,9 @@
-import DesignThresholds.MaskSizes
-import DesignThresholds.PartiteGround
+module
+
+public import DesignThresholds.MaskSizes
+public import DesignThresholds.PartiteGround
+
+@[expose] public section
 
 /-! Per-ridge physical degree of the common mask or its disjoint reserve. -/
 noncomputable section

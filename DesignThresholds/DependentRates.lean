@@ -1,5 +1,9 @@
-import DesignThresholds.DependentInput
-import DesignThresholds.UpperSampleBudget
+module
+
+public import DesignThresholds.DependentInput
+public import DesignThresholds.UpperSampleBudget
+
+@[expose] public section
 
 /-! Compare the dependent parameters across ordinary link orders and pay for
 the precover, bulk, role and arm source arrays from a common auxiliary rate. -/

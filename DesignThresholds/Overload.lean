@@ -1,8 +1,12 @@
-import DesignThresholds.PatternLoads
-import DesignThresholds.Isolation
-import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+module
+
+public import DesignThresholds.PatternLoads
+public import DesignThresholds.Isolation
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! Placement loss and overloaded lower sets for the availability test in §6. -/
 noncomputable section
@@ -124,7 +128,10 @@ theorem heavy_incidence (candidates H : Finset (Finset V)) (h k : ℕ) (threshol
   let bad := heavy candidates H threshold
   have bound := Finset.card_nsmul_le_card_nsmul (s := bad) (t := H)
     (m := threshold) (n := (k.choose h:ℝ)) (fun I F => I ⊆ F)
-    (fun I hI => (Finset.mem_filter.mp hI).2.le) (fun F hF => by
+    (fun I hI => by
+      change threshold ≤ (degree H I : ℝ)
+      have hh : threshold < (degree H I : ℝ) := (Finset.mem_filter.mp hI).2
+      exact hh.le) (fun F hF => by
       apply Nat.cast_le.mpr
       have sub : bad.bipartiteBelow (fun I F => I ⊆ F) F ⊆ F.powersetCard h := by
         intro I hI

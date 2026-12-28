@@ -1,5 +1,9 @@
-import DesignThresholds.InstallAccounting
-import DesignThresholds.VisitIndex
+module
+
+public import DesignThresholds.InstallAccounting
+public import DesignThresholds.VisitIndex
+
+@[expose] public section
 
 /-! The ordinary saved-ticket installation machine and its one closure call.
 A refusal carries its certificate; it is distinct from successful completion
@@ -35,7 +39,7 @@ theorem install_exhausted (rq : h+1≤q) (paid : a.Exhausted) (ready : a.log.Rea
   by_cases root : f ∈ i.roots (h+1)
   · rw [upper]
     exact mem_union_right _ (mem_union_left _ (mem_filter.mpr ⟨root,spent⟩))
-  · rw [a.log.uses_record (a.log.pending_fresh ready pending),if_neg root] at spent
+  · rw [a.log.uses_record (a.log.pending_fresh ready pending),ite_eq_right root] at spent
     exact mem_union_left _ (paid f spent)
 
 end Account

@@ -1,5 +1,9 @@
-import DesignThresholds.GabberGalil.Cut
-import DesignThresholds.DyadicTower
+module
+
+public import DesignThresholds.GabberGalil.Cut
+public import DesignThresholds.DyadicTower
+
+@[expose] public section
 
 /-! The graph family for the partite box lemma, with explicit uniform
 degree, expansion, order gaps and integral generators of the cycle space. -/

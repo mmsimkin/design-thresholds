@@ -1,4 +1,8 @@
-import DesignThresholds.SwitchActivation
+module
+
+public import DesignThresholds.SwitchActivation
+
+@[expose] public section
 
 /-! The ordinary §8 physical absorber on the current template and ticket visits. -/
 noncomputable section

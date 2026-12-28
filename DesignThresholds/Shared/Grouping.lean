@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.RestrictionStep
-import DesignThresholds.Shared.LargeGroups
+module
+
+public import DesignThresholds.Shared.RestrictionStep
+public import DesignThresholds.Shared.LargeGroups
+
+@[expose] public section
 
 /-! Actual word groups and the weighted output of a restriction step in §5. -/
 noncomputable section
@@ -17,7 +21,7 @@ private theorem key_eq_self {slot : E → I} {i : I} {T : Finset E} (off : OffSl
 private theorem key_insert {slot : E → I} {i : I} {T : Finset E} {e : E}
     (off : OffSlot slot i T) (atSlot : slot e = i) : key slot i (insert e T) = T := by
   unfold key
-  rw [Finset.filter_insert, if_neg (not_not_intro atSlot)]
+  rw [Finset.filter_insert, ite_eq_right (not_not_intro atSlot)]
   exact key_eq_self off
 
 omit [DecidableEq I] in

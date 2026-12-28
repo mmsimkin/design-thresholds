@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteListLink
-import DesignThresholds.PartiteListPush
+module
+
+public import DesignThresholds.PartiteListLink
+public import DesignThresholds.PartiteListPush
+
+@[expose] public section
 
 /-! One sparse parent move. A link filling gives one block at its current
 root and one block of opposite sign at the parent. They cancel on every type

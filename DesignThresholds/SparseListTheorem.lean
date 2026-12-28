@@ -1,4 +1,8 @@
-import DesignThresholds.SparseLinksInduction
+module
+
+public import DesignThresholds.SparseLinksInduction
+
+@[expose] public section
 
 /-! Appendix A, Lemma 14. Quantitative signed filling lists on a common
 linearly sized enlarged alphabet in every part. -/

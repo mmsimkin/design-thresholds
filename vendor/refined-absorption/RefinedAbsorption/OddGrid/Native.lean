@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: use the current arguments to Nat.pow_pred_clog_lt_self.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.OddGrid.Base
 public import RefinedAbsorption.OddGrid.PlanStrong
@@ -43,7 +44,7 @@ lemma clog_le_log {n : ℕ} (hn : 3 ≤ n) : (Nat.clog 2 n : ℝ) ≤ 3 * Real.l
     rw [Real.le_log_iff_exp_le (by linarith)]
     have := Real.exp_one_lt_d9
     linarith
-  have hlt := Nat.pow_pred_clog_lt_self (b := 2) (by norm_num) (show 1 < n by omega)
+  have hlt := Nat.pow_pred_clog_lt_self 2 (show 1 < n by omega)
   have hlt' : ((2 : ℝ) ^ (Nat.clog 2 n).pred) < n := by exact_mod_cast hlt
   have hl := Real.log_lt_log (by positivity) hlt'
   rw [Real.log_pow] at hl

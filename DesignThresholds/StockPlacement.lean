@@ -1,6 +1,12 @@
-import DesignThresholds.TypeShapes
-import DesignThresholds.TypeProjection
-import DesignThresholds.BoxExtension
+module
+
+public import DesignThresholds.TypeShapes
+public import DesignThresholds.TypeProjection
+public import DesignThresholds.BoxExtension
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Place all complementary coordinates of a type's stock once. The signed
 projection on the current type is unchanged and earlier types see zero. -/

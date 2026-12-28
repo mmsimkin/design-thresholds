@@ -1,4 +1,8 @@
-import DesignThresholds.Switch
+module
+
+public import DesignThresholds.Switch
+
+@[expose] public section
 
 /-! The physical old labels and variable positions of an ordinary §6 switch. -/
 noncomputable section

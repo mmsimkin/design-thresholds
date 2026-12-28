@@ -1,5 +1,9 @@
-import DesignThresholds.BulkBaseline
-import DesignThresholds.BulkCorrection
+module
+
+public import DesignThresholds.BulkBaseline
+public import DesignThresholds.BulkCorrection
+
+@[expose] public section
 
 /-! Exact nonnegative fractional weights for the ordinary logarithmic bulk
 packing. The initial multiplicative weights are corrected on clean gadgets,
@@ -80,7 +84,7 @@ theorem ordinary_weights {q r lam : ℕ} (rq : r < q) (lp : 0 < lam) :
            field_simp
          _ ≤ _ := div_le_div_of_nonneg_right eps ns.le
   let w (Q : Finset (Fin n)) := if Q∈H then v Q+a Q else 0
-  refine ⟨w,?_,fun t ht => if_neg ht,?_⟩
+  refine ⟨w,?_,fun t ht => ite_eq_right ht,?_⟩
   · intro t
     by_cases ht : t∈H
     · have b := baseline_bounds lp np data.bounded ht
@@ -90,11 +94,11 @@ theorem ordinary_weights {q r lam : ℕ} (rq : r < q) (lp : 0 < lam) :
         exact b.1
       have vu : v t ≤ high/(n:ℝ)^s := b.2
       obtain ⟨al,au⟩ := abs_le.mp (adj t ht)
-      dsimp only [w]; rw [if_pos ht]
+      dsimp only [w]; rw [ite_eq_left ht]
       constructor
       · linarith only [vl,al]
       · rw [add_div]; exact add_le_add vu au
-    · rw [show w t=0 from if_neg ht]
+    · rw [show w t=0 from ite_eq_right ht]
       exact ⟨le_rfl,div_nonneg (add_pos hiPos loPos).le ns.le⟩
   · intro f fr
     have hsub : star H f ⊆ star (ordinary n q) f := filter_subset_filter _ permitted
@@ -102,12 +106,12 @@ theorem ordinary_weights {q r lam : ℕ} (rq : r < q) (lp : 0 < lam) :
       symm
       apply sum_subset hsub
       intro Q hQ notHit
-      exact if_neg (fun h => notHit (mem_filter.mpr ⟨h,(mem_filter.mp hQ).2⟩))
+      exact ite_eq_right (fun h => notHit (mem_filter.mpr ⟨h,(mem_filter.mp hQ).2⟩))
     rw [restrict]
     by_cases live : f∈E
     · have row := adjustment_row rq.le E H G err ranks permitted legal live (Finset.card_pos.mp (Nat.cast_pos.mp (gpos f live)))
       have eq : (∑ Q ∈ star H f,w Q) = ∑ Q ∈ star H f,(v Q+a Q) :=
-        sum_congr rfl fun Q hQ => if_pos (mem_filter.mp hQ).1
+        sum_congr rfl fun Q hQ => ite_eq_left (mem_filter.mp hQ).1
       rw [eq,sum_add_distrib]
       change _ + (∑ Q ∈ star H f,adjustment q r E G err Q) = _
       rw [row]; dsimp only [err]; ring

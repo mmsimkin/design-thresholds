@@ -1,5 +1,9 @@
-import DesignThresholds.IntegralBox
-import Mathlib.Algebra.BigOperators.Finprod
+module
+
+public import DesignThresholds.IntegralBox
+public import Mathlib.Algebra.BigOperators.Finprod
+
+@[expose] public section
 
 /-! The signed columns in Appendix A.2. The coordinate type indexes the parts of
 the current face type. The members of `earlier` are its intersections with the

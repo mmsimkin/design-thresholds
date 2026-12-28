@@ -1,5 +1,11 @@
-import DesignThresholds.TowerCycles
-import DesignThresholds.GraphPoincare
+module
+
+public import DesignThresholds.TowerCycles
+public import DesignThresholds.GraphPoincare
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Cut expansion in the union of all graph levels. There are four children
 of every vertex in the preceding top level. The expansion of the last
@@ -32,7 +38,7 @@ theorem attach_charges (old : E→V×V) (new : F→U×U) (top : A→V) (parent :
   let missing := children\R
   have count : 4*wanted.card=children.card := by
     have fiber := sum_card_fiberwise_eq_card_filter univ wanted parent
-    simpa only [four,sum_const,nsmul_eq_mul,mul_comm] using fiber
+    simpa only [four,sum_const,nsmul_eq_mul,mul_comm] using! fiber
   have csize : children.card≤R.card+missing.card := by
     have sub : children⊆R∪missing := by
       intro u hu

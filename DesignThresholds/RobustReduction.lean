@@ -1,6 +1,10 @@
-import DesignThresholds.LowerTail
-import DesignThresholds.Monotone
-import DesignThresholds.Robust
+module
+
+public import DesignThresholds.LowerTail
+public import DesignThresholds.Monotone
+public import DesignThresholds.Robust
+
+@[expose] public section
 
 /-! Theorem 2 implies Theorem 1 by specializing the robust data to the complete complex. -/
 

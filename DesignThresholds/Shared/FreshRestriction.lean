@@ -1,4 +1,8 @@
-import DesignThresholds.Shared.SingleStep
+module
+
+public import DesignThresholds.Shared.SingleStep
+
+@[expose] public section
 
 /-! A fresh one-slot sample gives a legal restriction step, including the fallback.
 The fallback symbol is fixed before the sample. The grouped result is selected only
@@ -123,7 +127,7 @@ theorem Run.fresh_restriction {slot : E → I} {R Q : Finset E} {original W : Fi
         have neg := mul_neg_of_pos_of_neg hh0 (sub_neg.mpr (h.trans_le (le_max_left _ (familyMass m Λ (grp H)))))
         linarith
       rw [← expect_indicator]
-      simp_rw [if_neg (impossible _)]
+      simp_rw [ite_eq_right (impossible _)]
       rw [expect_const]
       exact (by positivity : (0:ℝ) ≤ 16/h^4).trans (le_max_right _ _)
 

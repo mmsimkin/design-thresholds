@@ -1,5 +1,9 @@
-import DesignThresholds.InstallRegister
-import Mathlib.Data.List.GetD
+module
+
+public import DesignThresholds.InstallRegister
+public import Mathlib.Data.List.GetD
+
+@[expose] public section
 
 /-! Persistently bind an installation ID to the chronological position in the
 role-request history; cancellation only filters the currently live IDs. -/

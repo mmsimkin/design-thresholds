@@ -1,5 +1,9 @@
-import DesignThresholds.PairDegrees
-import DesignThresholds.SharedLinkLists
+module
+
+public import DesignThresholds.PairDegrees
+public import DesignThresholds.SharedLinkLists
+
+@[expose] public section
 
 /-! Original-face accounting for one physical move. A type containing a
 processed coordinate is unavailable there. An unprocessed type acquires any
@@ -19,14 +23,14 @@ theorem original_embedded (S : Finset ι) (i : ι) (T : Finset (Other i))
     if Disjoint S (offType i T) then project T (L a) (fun j => .inl (v j.val.val)) else 0 := by
   unfold embeddedLoad
   by_cases clean : Disjoint S (offType i T)
-  · rw [if_pos clean]
+  · rw [ite_eq_left clean]
     have eq : (fun j : T => (Sum.inl (v j.val.val):StageAlphabet V F)) =
         mapTuple (fun j : Other i => (stageEmbedding S j.val : V⊕F → _)) T (fun j => .inl (v j.val.val)) := by
       funext j
       have outside : j.val.val ∉ S := fun h => disjoint_left.mp clean h (mem_map.mpr ⟨j.val,j.property,rfl⟩)
       simp [stageEmbedding,stageLabel,mapTuple,outside]
     rw [eq,embed_degree]
-  · rw [if_neg clean]
+  · rw [ite_eq_right clean]
     apply embed_miss (fun j : Other i => stageEmbedding S j.val)
     rintro ⟨u,eq⟩
     obtain ⟨k,ks,kt⟩ := not_disjoint_iff.mp clean
@@ -61,9 +65,9 @@ theorem physical_original (s : ℕ) (S : Finset ι) (i : ι) (out : i ∉ S) (p 
     rw [original_embedded]
     have disj : Disjoint S (upType i U) ↔ Disjoint S (offType i U) := by simp [upType,offType,Finset.disjoint_insert_right,out]
     by_cases good : Disjoint S (offType i U)
-    · rw [if_pos good]
+    · rw [ite_eq_left good]
       by_cases rank : U.card=s
-      · rw [if_pos ⟨(up_card i U).trans (congrArg (·+1) rank),hit,disj.mpr good⟩,←push_untouched (maskFold S p) C (upType i U) (fun j hj => by
+      · rw [ite_eq_left ⟨(up_card i U).trans (congrArg (·+1) rank),hit,disj.mpr good⟩,←push_untouched (maskFold S p) C (upType i U) (fun j hj => by
           have outside : j ∉ S := fun h => disjoint_left.mp (disj.mpr good) h hj
           simp [maskFold,outside]) (fun j => v j.val)]
         have original := (valid (v i)).old_bound U rank (fun j => v j.val.val)
@@ -75,7 +79,7 @@ theorem physical_original (s : ℕ) (S : Finset ι) (i : ι) (out : i ∉ S) (p 
       · have greater : s<U.card := by rw [up_card] at large;omega
         rw [(valid (v i)).old_zero U greater]
         exact Nat.zero_le _
-    · simp only [if_neg good];exact Nat.zero_le _
+    · simp only [ite_eq_right good];exact Nat.zero_le _
   · obtain ⟨U,rfl⟩ : ∃ U,T=offType i U := ⟨downType i T,(off_down hit).symm⟩
     simp only [physicalPair,off_pair]
     have gt : s<U.card := by simpa [offType] using large

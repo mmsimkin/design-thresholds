@@ -1,4 +1,5 @@
 module
+-- MODIFIED for DesignThresholds via TriangleHT (Lean 4.37.1): remove a redundant tactic after simplification.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.Absorber17.AntiClique
 public import RefinedAbsorption.Absorber17.Transfer
@@ -69,7 +70,7 @@ theorem gmap_biUnion {U W ι : Type*} [DecidableEq U] [DecidableEq W] [Decidable
 
 theorem gmap_singleton {U W : Type*} [DecidableEq U] [DecidableEq W] (f : U ↪ W) (e : Finset U) :
     gmap f {e} = {e.map f} := by
-  simp [gmap]; rfl
+  simp [gmap]
 
 theorem exists_Iset_map {q r : ℕ} {V : Type} [DecidableEq V] {f : Fin q ↪ V} {e : Finset V}
     (he : e ⊆ univ.map f) (hc : e.card = r) : ∃ I ∈ Iset q r, I.map f = e := by

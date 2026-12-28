@@ -1,5 +1,11 @@
-import DesignThresholds.ChoicePieces
-import DesignThresholds.RoutePartition
+module
+
+public import DesignThresholds.ChoicePieces
+public import DesignThresholds.RoutePartition
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Count the active block and pair pieces separately at each physical copy.
 At an auxiliary copy the pairing supplies both states for every choice. -/
@@ -69,10 +75,12 @@ theorem activate_at (P M : Finset T) (Y : Finset F) (U : ∀ f,Finset (PairAt G 
     rcases a with ⟨f,n|p⟩
     · apply (routed_count G U f (.inl n)).trans
       convert neg f n using 1
-      congr 1;ext e;simp [inPair]
+      · congr 1;ext e;simp [inPair]
+      · rfl
     · apply (routed_count G U f (.inr p)).trans
       convert pos f p using 1
-      congr 1;ext e;simp [inPair]
+      · congr 1;ext e;simp [inPair]
+      · rfl
   rw [eq,card_disjSum,choice,bound]
   rcases a with ⟨f,(n|p)⟩
   · rcases n with (u|v)

@@ -1,5 +1,11 @@
-import DesignThresholds.DependentBulkLaw
-import DesignThresholds.BulkBadFaces
+module
+
+public import DesignThresholds.DependentBulkLaw
+public import DesignThresholds.BulkBadFaces
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Radius-two exceptional neighbourhoods after fixing the full main draw.
 The remaining categorical auxiliary outcomes are independent on this fibre. -/

@@ -1,4 +1,8 @@
-import DesignThresholds.ArrivalHighProbability
+module
+
+public import DesignThresholds.ArrivalHighProbability
+
+@[expose] public section
 
 /-! The preparation of the low faces works with high probability in the
 two physical models for the same core and late samples. -/

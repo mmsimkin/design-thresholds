@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.GreedyConcentration
-import DesignThresholds.Shared.GreedyTracking
+module
+
+public import DesignThresholds.Shared.GreedyConcentration
+public import DesignThresholds.Shared.GreedyTracking
+
+@[expose] public section
 
 /-! Concentration of actual vertex losses, with stopping and removal. All prefix
 events below are evaluated on the same stopped greedy sample. -/
@@ -30,7 +34,7 @@ theorem meanLoss_le_live {H : Finset E} (slots : Finset V) (v : V) {d c lo hi : 
     meanLoss bd H v ≤ 3 * (d-1 : ℕ) * hi / slots.card := by
   have capacity : slots.card*lo ≤ H.card := by
     rw [card_eq_slot_sum bd H slots oneSlot]
-    simpa only [Finset.sum_const, nsmul_eq_mul] using Finset.sum_le_sum slotDegrees
+    simpa only [Finset.sum_const, nsmul_eq_mul, Nat.cast_id] using Finset.sum_le_sum slotDegrees
   have sum_bound := (drift_bounds bd v uniform codeg localDegrees).2
   have size_bound := Nat.mul_le_mul_right ((d-1)*hi) (here.trans hhi)
   have total : (∑ e ∈ H, loss bd H v e) * slots.card ≤ H.card * (3*(d-1)*hi) := by
@@ -91,7 +95,7 @@ theorem loss_moments (next : S → Finset E → E → S) (running : S → Finset
     · simp [lossIncrement, on]
   · intro st H h
     by_cases on : (st.2 && running st.1 H) = true
-    · simp only [lossIncrement, on, if_true]
+    · simp only [lossIncrement, on, ite_true]
       apply (centered_square bd H v).trans
       have raw : ∑ e ∈ H, (loss bd H v e : ℝ)^2 ≤ (d*c : ℕ)*∑ e ∈ H, (loss bd H v e : ℝ) := by
         exact_mod_cast second_moment bd v (fun e he => uniform e (h.2 he)) (restricted h.2)
@@ -164,12 +168,12 @@ private theorem historyProb_exists {K : Type*} (H : Finset E) (u : ℕ) (F : Fin
   apply Finset.sum_le_sum
   intro l _
   by_cases any : ∃ k ∈ F, A k l
-  · rw [if_pos any]
+  · rw [ite_eq_left any]
     obtain ⟨k, hk, hyp⟩ := any
     have h := Finset.single_le_sum (s := F) (f := fun i => if A i l then historyWeight bd H l else 0)
-      (fun i _ => by dsimp only; split_ifs <;> simp [historyWeight_nonneg]) hk
+      (fun i _ => by split_ifs <;> simp [historyWeight_nonneg]) hk
     simpa [hyp] using h
-  · rw [if_neg any]
+  · rw [ite_eq_right any]
     exact Finset.sum_nonneg fun i _ => by split_ifs <;> simp [historyWeight_nonneg]
 
 /-- The centered deviation for one vertex from the start of the run. -/

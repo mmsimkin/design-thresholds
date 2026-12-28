@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteFlatTransport
+module
+
+public import DesignThresholds.PartiteFlatTransport
+
+@[expose] public section
 
 /-! Retained partite tickets preserve their installation epoch. Replacements
 of the same physical block at a rebuilt site receive the new epoch. -/
@@ -35,7 +39,7 @@ theorem issuance (prev : kept⊆sites) (after : kept⊆next) (unchanged : ∀S�
 
 theorem ticket_card (sites : Finset (Physical q n)) (d : Physical q n→AbsData q n)
     (cost : ∀S∈sites,(d S).on.card≤b ∧ (d S).off.card≤b) :
-    (tickets sites d).card≤sites.card*(2*b) := by
+    (tickets sites d).card ≤ sites.card*(2*b) := by
   apply card_biUnion_le_card_mul
   intro S hs
   have small (bit : Bool) : ((if bit then (d S).on else (d S).off).image (fun Q=>(S,bit,Q))).card≤b :=

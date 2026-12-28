@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteBulkHost
-import DesignThresholds.OrdinaryNibble
+module
+
+public import DesignThresholds.PartiteBulkHost
+public import DesignThresholds.OrdinaryNibble
+
+@[expose] public section
 
 /-! Erasing categorical labels converts a successful draw into the two
 independent physical samples required by the partite logarithmic bulk lemma. -/

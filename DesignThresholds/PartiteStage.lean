@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteMoveLoads
+module
+
+public import DesignThresholds.PartiteMoveLoads
+
+@[expose] public section
 
 /-! One parent move in a common enlarged alphabet, with encodings depending on
 the part. Only encoded current roots acquire link lists. -/
@@ -42,7 +46,7 @@ theorem link_push [AddCommMonoid R] (f : ι → V → W) (i : ι) (C : Rows ι V
          by_cases hit : f i v=a
          · simp [t,eq,hit]
            exact sum_congr (by ext; simp) fun w _ => by
-             by_cases hw : mapTuple (fun j : Other i => f j) S w = u <;> simp only [hw,if_true,if_false]
+             by_cases hw : mapTuple (fun j : Other i => f j) S w = u <;> simp only [hw,ite_true,ite_false]
          · simp [t,hit]
 
 theorem fills_zero (r : ℕ) : Fills (ι := ι) (V := V) r 0 0 := by

@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteRoleHost
-import DesignThresholds.PhysicalArms
+module
+
+public import DesignThresholds.PartiteRoleHost
+public import DesignThresholds.PhysicalArms
+
+@[expose] public section
 
 /-! Fresh incidence lists for an actual part-ordered switch root. -/
 noncomputable section
@@ -76,6 +80,6 @@ theorem fresh_trial (sw : Pattern q r A) (hr : 0<r) {α : ℝ} (ap : 0<α) :
     (fun i=>(part_card (n:=n) i.val.1).le) (fun _ hf=>Fintype.mem_piFinset.mpr (bits hf))
     (filter_subset ..) (arm_disjoint sw (order g)) (fun _ hF=>slots_width sw (order g) hF)
     (fun f hf F hF=>(arm_block_size sw (order g) f (good hf).1 hF).le) count
-  simpa only [roots,card_powersetCard,card_map,card_univ,Fintype.card_fin] using trial.2
+  simpa only [roots,armCode,card_powersetCard,card_map,card_univ,Fintype.card_fin] using trial.2
 
 end DesignThresholds.Switch.Partite

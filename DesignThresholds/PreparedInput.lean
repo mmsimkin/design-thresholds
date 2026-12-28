@@ -1,4 +1,8 @@
-import DesignThresholds.PreparedFinish
+module
+
+public import DesignThresholds.PreparedFinish
+
+@[expose] public section
 
 /-! The physical preparation assumptions before subtracting the installed
 absorber. Its response to the empty leftover certifies ordinary divisibility
@@ -53,7 +57,7 @@ theorem subtract_divisible (orig : Robust.OrdinaryDivisible q r n m) :
     intro S _;simp [RefinedAbsorption.deg]
   obtain ⟨W,sub,dec⟩ := I.activate ∅ (empty_subset _) empty
   have eq (e) (h : e∈ordinary n r) : degree W e=if e∈I.A then 1 else 0 := by
-    simpa only [union_empty] using dec.mult_eq e (mem_ordinary.mp h)
+    simpa only [union_empty] using! dec.mult_eq e (mem_ordinary.mp h)
   have adjusted := Robust.ordinaryDivisible_sub_degree orig (fun Q hQ => mem_ordinary.mpr (dec.card_eq Q hQ)) (fun e he => by
     rw [eq e he]
     split_ifs with inA
@@ -126,7 +130,6 @@ theorem special_eq (original : Robust.Instance (ordinary n) {univ} q r lam n ζ 
     (I.data original div tol).special=I.Y := by
   ext e
   simp [OrdinaryData.special,data]
-  tauto
 
 theorem preparation (original : Robust.Instance (ordinary n) {univ} q r lam n ζ O m Z)
     (div : Robust.OrdinaryDivisible q r n m) (tol : ζ≤γ) :

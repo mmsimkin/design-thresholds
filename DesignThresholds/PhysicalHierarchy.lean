@@ -1,4 +1,8 @@
-import DesignThresholds.PhysicalLevel
+module
+
+public import DesignThresholds.PhysicalLevel
+
+@[expose] public section
 
 /-! Physical signed projection records at every ordinary rank below the top rank. -/
 noncomputable section
@@ -34,7 +38,7 @@ theorem empty_hierarchy (n : ℕ) (good : Finset (Fin n)→Prop) (base : good �
     omega
   · intro S sz B nz
     have eq := Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero sz)
-    have bs : B=S := by_contra (fun ne => nz (if_neg ne))
+    have bs : B=S := by_contra (fun ne => nz (ite_eq_right ne))
     subst S
     subst B
     simpa using base
@@ -81,52 +85,52 @@ theorem extend_hierarchy {n k M L : ℕ} {K : ℝ} {good : Finset (Fin n)→Prop
   constructor
   · intro S small gs
     by_cases eq : S.card=k+1
-    · simpa only [setLevel,if_pos eq] using rank.identity S (Finset.mem_filter.mpr ⟨mem_ordinary.mpr eq,gs⟩)
-    · simpa only [setLevel,if_neg eq] using previous.identity S (by omega) gs
+    · simpa only [setLevel,ite_eq_left eq] using rank.identity S (Finset.mem_filter.mpr ⟨mem_ordinary.mpr eq,gs⟩)
+    · simpa only [setLevel,ite_eq_right eq] using previous.identity S (by omega) gs
   · intro S small
     by_cases eq : S.card=k+1
-    · simpa only [setLevel,if_pos eq,eq] using (rank.mass_le S).trans (le_max_right M _)
-    · simpa only [setLevel,if_neg eq] using (previous.mass_le S (by omega)).trans (le_max_left _ L)
+    · simpa only [setLevel,ite_true,eq] using (rank.mass_le S).trans (le_max_right M _)
+    · simpa only [setLevel,ite_eq_right eq] using (previous.mass_le S (by omega)).trans (le_max_left _ L)
   · intro S small I lt
     rw [subface_prior v P S (by omega)]
     by_cases eq : S.card=k+1
-    · simpa only [setLevel,if_pos eq,eq] using rank.projections S (by rw [span]; exact mem_ordinary.mpr eq) I (by omega)
-    · simpa only [setLevel,if_neg eq] using previous.projection S (by omega) I lt
+    · simpa only [setLevel,ite_true,eq] using rank.projections S (by rw [span]; exact mem_ordinary.mpr eq) I (by omega)
+    · simpa only [setLevel,ite_eq_right eq] using previous.projection S (by omega) I lt
   · intro S small R nz
     by_cases eq : S.card=k+1
-    · rw [setLevel,if_pos eq] at nz
+    · rw [setLevel,ite_eq_left eq] at nz
       simpa only [eq] using rank.good_support S R nz
-    · rw [setLevel,if_neg eq] at nz
+    · rw [setLevel,ite_eq_right eq] at nz
       exact previous.valid S (by omega) R nz
   · intro S small neg
     rw [ground_prior v P S (by omega)]
     by_cases eq : S.card=k+1
     · have current :=  rank.generated S (Finset.mem_filter.mpr ⟨mem_ordinary.mpr eq,neg⟩)
-      simpa only [setLevel,if_pos eq,eq,Nat.add_sub_cancel] using current.disjoint
-    · simpa only [setLevel,if_neg eq] using previous.fresh S (by omega) neg
+      simpa only [setLevel,ite_true,eq,Nat.add_sub_cancel] using current.disjoint
+    · simpa only [setLevel,ite_eq_right eq] using previous.fresh S (by omega) neg
   · intro S small neg R nz
     by_cases eq : S.card=k+1
-    · rw [setLevel,if_pos eq] at nz ⊢
+    · rw [setLevel,ite_eq_left eq] at nz ⊢
       rw [eq,Nat.add_sub_cancel]
       have current :=  rank.generated S (Finset.mem_filter.mpr ⟨mem_ordinary.mpr eq,neg⟩)
       obtain ⟨_,fr,⟨T,ht,I,hi,nonzero,olds⟩,_⟩ := current.support R nz
       have st := (Finset.mem_powersetCard.mp ht).2
-      exact ⟨fr,T,ht,I,hi,by simpa only [setLevel,if_neg (by omega : T.card≠k+1)] using nonzero,olds⟩
-    · rw [setLevel,if_neg eq] at nz ⊢
+      exact ⟨fr,T,ht,I,hi,by simpa only [setLevel,ite_eq_right (by omega : T.card≠k+1)] using nonzero,olds⟩
+    · rw [setLevel,ite_eq_right eq] at nz ⊢
       obtain ⟨meets,T,ht,I,hi,nonzero,inc⟩ := previous.parent S (by omega) neg R nz
       have st := (Finset.mem_powersetCard.mp ht).2
-      exact ⟨meets,T,ht,I,hi,by simpa only [setLevel,if_neg (by omega : T.card≠k+1)] using nonzero,inc⟩
+      exact ⟨meets,T,ht,I,hi,by simpa only [setLevel,ite_eq_right (by omega : T.card≠k+1)] using nonzero,inc⟩
   · intro j hj C small
     by_cases eq : j=k+1
     · subst j
-      have same (S) (hs : S∈ordinary n (k+1)) : setLevel (k+1) v P S=v S := if_pos (mem_ordinary.mp hs)
+      have same (S) (hs : S∈ordinary n (k+1)) : setLevel (k+1) v P S=v S := ite_eq_left (mem_ordinary.mp hs)
       have sumEq := Finset.sum_congr (s₁ := ordinary n (k+1)) rfl (fun S hs => congrArg
         (fun row : Weights (Fin n) => (signedDegree Finset.univ (k+1) row C:ℝ)) (same S hs))
       rw [sumEq]
       exact (rank.degrees C small).trans (mul_le_mul_of_nonneg_right
         ((bound C small).trans (le_max_right ..)) (pow_nonneg (Nat.cast_nonneg _) _))
     · have same (S) (hs : S∈ordinary n j) : setLevel (k+1) v P S=P S :=
-        if_neg ((mem_ordinary.mp hs).trans_ne eq)
+        ite_eq_right ((mem_ordinary.mp hs).trans_ne eq)
       have sumEq := Finset.sum_congr (s₁ := ordinary n j) rfl (fun S hs => congrArg
         (fun row : Weights (Fin n) => (signedDegree Finset.univ j row C:ℝ)) (same S hs))
       rw [sumEq]

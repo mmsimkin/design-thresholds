@@ -1,4 +1,8 @@
-import DesignThresholds.WindowStars
+module
+
+public import DesignThresholds.WindowStars
+
+@[expose] public section
 
 /-! Shared extensions are omitted only while testing the private stars.
 Requiring all shared blocks to be absent gives the matching lower bound. -/
@@ -59,7 +63,7 @@ theorem joint_star_bounds (Q : Finset E) (G : Finset I) (S : I→Finset E) (l D 
     · apply mul_le_mul (pow_le_pow_of_le_one (sub_nonneg.mpr p1) (by linarith only [pn]) thin)
         _ (pow_nonneg pos _) (pow_nonneg (sub_nonneg.mpr p1) _)
       rw [←prod_const]
-      exact prod_le_prod (fun i _=>pos) (fun i hi=>binomialSmall_mono
+      exact prod_le_prod₀ (fun i _=>pos) (fun i hi=>binomialSmall_mono
         ((card_le_card (aS i)).trans_eq (size i hi)) l pn p1)
     · intro H _ hit i hi
       apply lt_of_le_of_lt (card_le_card (t:=H∩A i) ?_) ((res H).mp hit.2 i hi)
@@ -80,6 +84,6 @@ theorem joint_star_bounds (Q : Finset E) (G : Finset I) (S : I→Finset E) (l D 
     rw [prob_inter _ _ pieces,pr] at bnd
     apply bnd.trans
     rw [←prod_const]
-    exact prod_le_prod (fun i _=>binomialSmall_nonneg _ _ pn p1) (fun i hi=>binomialSmall_mono (priv i hi) l pn p1)
+    exact prod_le_prod₀ (fun i _=>binomialSmall_nonneg _ _ pn p1) (fun i hi=>binomialSmall_mono (priv i hi) l pn p1)
 
 end DesignThresholds.Process

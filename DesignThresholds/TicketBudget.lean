@@ -1,4 +1,8 @@
-import DesignThresholds.TicketRun
+module
+
+public import DesignThresholds.TicketRun
+
+@[expose] public section
 
 /-! The probabilistic failure budget on actual ordinary ticket generations.
 A final proposed deletion batch may be refused without losing its charge. -/

@@ -1,5 +1,9 @@
-import DesignThresholds.UnitGroups
-import DesignThresholds.RootedGroups
+module
+
+public import DesignThresholds.UnitGroups
+public import DesignThresholds.RootedGroups
+
+@[expose] public section
 
 namespace DesignThresholds.Template.Copies
 open Signed RefinedAbsorption Finset

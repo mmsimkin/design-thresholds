@@ -1,5 +1,9 @@
-import DesignThresholds.DynamicPlan
-import DesignThresholds.PhysicalIssuance
+module
+
+public import DesignThresholds.DynamicPlan
+public import DesignThresholds.PhysicalIssuance
+
+@[expose] public section
 
 /-! Counting the physical occurrences issued by an adaptive ordinary template. -/
 noncomputable section

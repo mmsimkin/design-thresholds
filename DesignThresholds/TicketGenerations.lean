@@ -1,4 +1,8 @@
-import DesignThresholds.DynamicHistory
+module
+
+public import DesignThresholds.DynamicHistory
+
+@[expose] public section
 
 /-! Generation identifiers for the actual saved tickets in the ordinary repair
 service. A ticket reissued at the same site, bit and block has a new identifier. -/

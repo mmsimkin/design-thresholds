@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteMarginals
+module
+
+public import DesignThresholds.PartiteMarginals
+
+@[expose] public section
 
 /-! Adjacent types suffice for compatibility of all lower marginals. -/
 namespace DesignThresholds.Bulk.Partite
@@ -14,7 +18,7 @@ theorem lower_comparison {r : ℕ} (row : Finset K→Tuple K V→ℝ) {δ : ℝ}
     |project U (row I) x-project U (row J) x|≤((J \ I).card:ℝ)*δ := by
   generalize sizeEq : (J \ I).card=k
   induction k using Nat.strong_induction_on generalizing J with
-  | h k ih =>
+  | ind k ih =>
     by_cases equal : J=I
     · subst J;rw [sub_self,abs_zero];positivity
     · have hasJ : ¬J⊆I := fun sub => equal (eq_of_subset_of_card_le sub (by omega))

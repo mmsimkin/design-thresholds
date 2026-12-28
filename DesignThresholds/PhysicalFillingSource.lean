@@ -1,4 +1,8 @@
-import DesignThresholds.PhysicalListBounds
+module
+
+public import DesignThresholds.PhysicalListBounds
+
+@[expose] public section
 
 /-! Physical templates can use the folded occurrence list and the actual face
 set together. The single output tolerance controls both source populations

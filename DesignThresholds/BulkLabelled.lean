@@ -1,5 +1,9 @@
-import DesignThresholds.BulkRepair
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import DesignThresholds.BulkRepair
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 /-! Lifting the physical repair to labelled copies and bounding the effect on
 the categorical auxiliary edges, in §2. -/

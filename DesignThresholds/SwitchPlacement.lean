@@ -1,7 +1,11 @@
-import DesignThresholds.SwitchGround
-import DesignThresholds.SwitchPositions
-import DesignThresholds.BulkGadgets
-import DesignThresholds.Overload
+module
+
+public import DesignThresholds.SwitchGround
+public import DesignThresholds.SwitchPositions
+public import DesignThresholds.BulkGadgets
+public import DesignThresholds.Overload
+
+@[expose] public section
 
 /-! The uncoloured §6 placement supply on each ordered ordinary root. -/
 noncomputable section

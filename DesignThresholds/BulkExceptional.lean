@@ -1,6 +1,10 @@
-import DesignThresholds.BulkProduct
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Tactic.FieldSimp
+module
+
+public import DesignThresholds.BulkProduct
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! Simultaneous degree deviations at prescribed labelled endpoints of sample
 paths, including the cylinder of all prescribed physical block outcomes. -/

@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.RestrictionProcess
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import DesignThresholds.Shared.RestrictionProcess
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-! Finite logarithmic loss and exponential confidence for the §5 restriction. -/
 noncomputable section
@@ -71,14 +75,14 @@ theorem mass_confidence (F : Input E I) (b : Rates) (hh : 4 ≤ b.h)
       simp [Rates.floorFactor, hD, div_mul_eq_div_div, b.hΛ.ne', inv_le_one_of_one_le₀ hOne]
     have efloor : Real.exp (-(8*Real.log b.h)) = b.floorFactor := by
       rw [floor, Real.exp_neg]
-      exact congrArg Inv.inv (by simpa [Real.exp_log hh0] using Real.exp_nat_mul (Real.log b.h) 8)
+      exact congrArg Inv.inv (by simpa [Real.exp_log hh0] using Real.exp_natCast_mul 8 (Real.log b.h))
     have cuts := mul_le_mul_of_nonneg_left kt (show 0 ≤ 8*Real.log b.h by positivity)
     calc
       _ ≤ Real.exp (m * (-4/b.h) + (k:ℝ)*(-(8*Real.log b.h))) := by
         apply Real.exp_le_exp.mpr
         dsimp [loss]; linarith only [cuts, show m*(-4/b.h) = -(4*m/b.h) by ring]
       _ = Real.exp (-4/b.h)^F.slots.card * b.floorFactor^k := by
-        rw [Real.exp_add, show m = (F.slots.card:ℝ) by rfl, Real.exp_nat_mul, Real.exp_nat_mul, efloor]
+        rw [Real.exp_add, show m = (F.slots.card:ℝ) by rfl, Real.exp_natCast_mul, Real.exp_natCast_mul, efloor]
       _ ≤ _ := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Real.exp_pos _).le (good_log hh) _)
         (by rw [floor]; positivity)
   have maxProb := F.mass_tail b degree order nd covers k
@@ -95,11 +99,11 @@ theorem mass_confidence (F : Input E I) (b : Rates) (hh : 4 ≤ b.h)
     calc
       _ ≤ Real.exp b.error^F.slots.card := pow_le_pow_left₀ (by linarith)
         (by linarith only [Real.add_one_le_exp b.error]) _
-      _ = Real.exp (m*b.error) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp (m*b.error) := (Real.exp_natCast_mul _ _).symm
       _ ≤ Real.exp ((k:ℝ)*Real.log 2 - z) := by
         have h := (div_le_iff₀ logtwo).mp tk
         exact Real.exp_le_exp.mpr (by linarith only [h, mul_le_mul_of_nonneg_left b.error_le hm])
-      _ = _ := by rw [sub_eq_add_neg, Real.exp_add, Real.exp_nat_mul, Real.exp_log (by norm_num : (0:ℝ)<2)]
+      _ = _ := by rw [sub_eq_add_neg, Real.exp_add, Real.exp_natCast_mul, Real.exp_log (by norm_num : (0:ℝ)<2)]
   change prob _ _ bad ≤ _
   apply le_of_mul_le_mul_left (a := (2:ℝ)^k) _ (by positivity)
   apply le_trans _ (maxProb.trans err)

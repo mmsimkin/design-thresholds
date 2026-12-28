@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: use the nonnegative product comparison lemma under its new name.
 public import Mathlib
 
 /-!
@@ -80,7 +81,7 @@ theorem card_sum_ge_le (X : ι → Ω → ℝ) {b : ℝ} (hb : 0 < b) (hX0 : ∀
   have hbound : ∏ i, ∑ ω, Real.exp (X i ω / b) ≤
       ∏ i, ((Fintype.card Ω : ℝ) *
         Real.exp ((Real.exp 1 - 1) * ((∑ ω, X i ω) / Fintype.card Ω) / b)) :=
-    prod_le_prod (fun i _ => sum_nonneg fun ω _ => (Real.exp_pos _).le)
+    prod_le_prod₀ (fun i _ => sum_nonneg fun ω _ => (Real.exp_pos _).le)
       fun i _ => sum_exp_le (X i) hb (hX0 i) (hXb i)
   have hprod2 : ∏ i, ((Fintype.card Ω : ℝ) *
         Real.exp ((Real.exp 1 - 1) * ((∑ ω, X i ω) / Fintype.card Ω) / b)) =

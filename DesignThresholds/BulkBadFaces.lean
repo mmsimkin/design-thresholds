@@ -1,5 +1,9 @@
-import DesignThresholds.BulkObservables
-import DesignThresholds.BulkBallRate
+module
+
+public import DesignThresholds.BulkObservables
+public import DesignThresholds.BulkBallRate
+
+@[expose] public section
 
 /-! A common random family of exceptional faces obtained from the actual
 ordinary and reserve copy degrees on one physical categorical realization. -/
@@ -76,7 +80,7 @@ theorem width_flags {bd : E → Finset F} {U : Finset C} {face : C → F} {Y : F
     (v : F → C) (i : E) (o : Outcome (Action (bd i) (fiber U face) face Y)) (a : Fin 3) :
     (flagEdge v a i o).card ≤ (bd i).card := by
   have word (w : words (bd i) (fiber U face)) : (ordinaryEdge w).card ≤ (bd i).card := by
-    simpa using (card_image_le (s := univ) (f := w.val))
+    simpa using! (card_image_le (s := univ) (f := w.val))
   have pivot (p : pivots (bd i) (fiber U face) face Y) : (reserveEdge v p).card ≤ (bd i).card := by
     obtain ⟨f,hf,mm⟩ := mem_biUnion.mp (mem_filter.mp p.property).1
     have fp : face p.val∈bd i := (mem_filter.mp mm).2 ▸ hf

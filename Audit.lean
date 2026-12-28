@@ -1,4 +1,6 @@
-import DesignThresholds
+module
+
+import Solution
 import Lean.Util.CollectAxioms
 
 /-!
@@ -8,33 +10,40 @@ This is a check on imported declarations, not an assessment of what a theorem st
 
 open Lean
 
+-- Use the exported axiom summaries provided by Lean 4.37.1. The same
+-- traversal also checks private declarations when run with private imports.
+set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
-  let nsRoot := `DesignThresholds
-  -- Fail if a proof file was left out of the default import tree.
-  for file in ← System.FilePath.walkDir "DesignThresholds" do
-    if file.extension == some "lean" then
-      let modName := (String.intercalate "." (file.withExtension "").components).toName
-      if (env.getModuleIdx? modName).isNone then
-        throwError "File not reachable from DesignThresholds.lean: {file}"
-  -- Visit shared dependencies only once, using the same traversal as #print axioms.
-  let mut names := #[]
-  let mut modules := 0
-  for mod in env.header.modules, data in env.header.moduleData do
-    if nsRoot.isPrefixOf mod.module then
-      names := names ++ data.constNames
-      modules := modules + 1
-  if names.isEmpty then
-    throwError "No declarations were found in project modules"
-  let collectAll : Lean.CollectAxioms.M Unit := do
-    for decl in names do
-      Lean.CollectAxioms.collect decl
-  let (_, result) := (collectAll.run env).run {}
+  if (env.getModuleIdx? `Challenge).isSome then
+    throwError "Challenge was imported into the proof graph"
+  for root in [`DesignThresholds, `Solution] do
+    if (env.getModuleIdx? root).isNone then
+      throwError "Missing root module {root}"
+  let mut expected : Nat := 2
+  for dir in ["DesignThresholds", "vendor/refined-absorption/RefinedAbsorption"] do
+    for file in ← System.FilePath.walkDir dir do
+      if file.extension == some "lean" then
+        let parts := (file.withExtension "").components
+        let path := if dir.startsWith "vendor/" then parts.drop 2 else parts
+        let name := (String.intercalate "." path).toName
+        if (env.getModuleIdx? name).isNone then
+          throwError "File missing from the proof graph: {file}"
+        expected := expected + 1
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for ax in result.axioms do
-    if !allowed.contains ax then
-      throwError "Unexpected axiom in the project dependency closure: {ax}"
-  logInfo m!"Checked {modules} modules. Axioms used: {result.axioms}."
+  let mut modules : Nat := 0
+  let mut count : Nat := 0
+  for mod in env.header.modules, data in env.header.moduleData do
+    if [`DesignThresholds, `RefinedAbsorption, `Solution].any (·.isPrefixOf mod.module) then
+      modules := modules + 1
+      for name in data.constNames do
+        for ax in ← collectAxioms name do
+          unless allowed.contains ax do
+            throwError "Unexpected axiom {ax} at {name} in {mod.module}"
+        count := count + 1
+  unless modules == expected && count != 0 do
+    throwError "Expected {expected} modules, found {modules} with {count} declarations"
+  logInfo m!"Checked {modules} local proof modules and {count} declarations. No Challenge import."
 
 #print axioms DesignThresholds.deficient_obstruction
 #print axioms DesignThresholds.Bernoulli.prob_avoid
@@ -283,28 +292,6 @@ run_cmd do
 #print axioms DesignThresholds.Template.abstract_ordinary_of_dense
 #print axioms DesignThresholds.Template.Signed.ordinary_records
 
--- Check every declaration in the vendored sources, including supporting lemmas
--- outside the dependency paths of the local application theorems.
-run_cmd do
-  let env ← getEnv
-  let source : System.FilePath := "vendor/refined-absorption"
-  let mut count := 0
-  let mut names := #[]
-  for file in ← (source / "RefinedAbsorption").walkDir do
-    if file.extension == some "lean" then
-      let parts := (file.withExtension "").components.drop source.components.length
-      let name := (String.intercalate "." parts).toName
-      let some idx := env.getModuleIdx? name | throwError "External file missing from import tree: {file}"
-      names := names ++ env.header.moduleData[idx.toNat]!.constNames
-      count := count + 1
-  if count == 0 then throwError "No vendored Lean sources found"
-  let collect : Lean.CollectAxioms.M Unit := do
-    for decl in names do Lean.CollectAxioms.collect decl
-  let (_, result) := (collect.run env).run {}
-  for ax in result.axioms do
-    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
-      throwError "Unexpected axiom in vendored dependency closure: {ax}"
-  logInfo m!"Checked {count} vendored proof modules. Axioms used: {result.axioms}."
 #print axioms DesignThresholds.Template.two_states_of_dense
 #print axioms DesignThresholds.Bulk.Product.exceptional_balls
 #print axioms DesignThresholds.Bulk.exceptional_ball_rate
@@ -631,3 +618,13 @@ run_cmd do
 #print axioms DesignThresholds.Process.partite_sharp_window
 #print axioms DesignThresholds.PartitePadding.padded_decompositions
 #print axioms DesignThresholds.PartiteBox.Tower.Subdivision.simple_graphs
+
+-- Public comparison surface.
+#print axioms DesignThresholds.Registered.hitting_theorem
+#print axioms DesignThresholds.Registered.main_theorem
+#print axioms DesignThresholds.Registered.partite_threshold_level
+#print axioms DesignThresholds.Registered.ordinary_threshold_level
+#print axioms DesignThresholds.Registered.partite_sharp_window
+#print axioms DesignThresholds.Registered.ordinary_sharp_window
+#print axioms DesignThresholds.Registered.partite_deficient_count
+#print axioms DesignThresholds.Registered.ordinary_deficient_count

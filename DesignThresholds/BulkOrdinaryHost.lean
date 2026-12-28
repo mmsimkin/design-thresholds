@@ -1,7 +1,11 @@
-import DesignThresholds.BulkUniformReady
-import DesignThresholds.BulkFractional
-import DesignThresholds.LowerTail
-import DesignThresholds.ReserveThinning
+module
+
+public import DesignThresholds.BulkUniformReady
+public import DesignThresholds.BulkFractional
+public import DesignThresholds.LowerTail
+public import DesignThresholds.ReserveThinning
+
+@[expose] public section
 
 /-! Ordinary physical hosts and their categorical coordinates. Every
 coordinate is a permitted q-block; a zero residual face has no ordinary copy. -/

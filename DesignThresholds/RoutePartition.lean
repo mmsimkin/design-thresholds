@@ -1,4 +1,8 @@
-import DesignThresholds.TemplateRouter
+module
+
+public import DesignThresholds.TemplateRouter
+
+@[expose] public section
 
 /-! Select actual edge pairs from the fixed router. Their incident edges
 have degree one on the surviving terminals and auxiliary arc copies, and
@@ -69,7 +73,7 @@ theorem Router.partition (G : Router N P) (s : Finset N) (t : Finset P) (same : 
     have cover : U=univ.image inverse := by
       ext e;constructor
       · intro h;obtain ⟨i,_,rfl⟩ := mem_map.mp h
-        exact mem_image.mpr ⟨m i,mem_univ _,by simp [inverse,emb]⟩
+        exact mem_image.mpr ⟨m i,mem_univ _,by simp [inverse,emb]; rfl⟩
       · intro h;obtain ⟨i,_,rfl⟩ := mem_image.mp h
         exact mem_map.mpr ⟨m.symm i,mem_univ _,rfl⟩
     have eq := fiber ⟨includeTerminal t,include_injective t⟩ (fun e : E => e.val.2) inverse cover

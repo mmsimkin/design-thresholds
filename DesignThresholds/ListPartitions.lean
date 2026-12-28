@@ -1,6 +1,10 @@
-import DesignThresholds.ActiveCopies
-import DesignThresholds.PartnerLoads
-import DesignThresholds.FillingChoices
+module
+
+public import DesignThresholds.ActiveCopies
+public import DesignThresholds.PartnerLoads
+public import DesignThresholds.FillingChoices
+
+@[expose] public section
 
 /-! All choices of leftovers use the same linear-cost set of copied
 atoms and the same bounded list of possible pieces. -/

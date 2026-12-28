@@ -1,5 +1,9 @@
-import DesignThresholds.TensorRelations
-import DesignThresholds.TensorPaths
+module
+
+public import DesignThresholds.TensorRelations
+public import DesignThresholds.TensorPaths
+
+@[expose] public section
 
 /-! Local action of the relation annihilator on a single path expansion. -/
 noncomputable section

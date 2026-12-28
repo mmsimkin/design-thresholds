@@ -1,5 +1,9 @@
-import DesignThresholds.EmptyBudget
-import DesignThresholds.PartiteClosingArchive
+module
+
+public import DesignThresholds.EmptyBudget
+public import DesignThresholds.PartiteClosingArchive
+
+@[expose] public section
 
 /-! Finite normalized bounds preventing an empty-set deletion at every
 prefix, including the prefix at which such a deletion would first be tried. -/
@@ -92,14 +96,14 @@ theorem empty_excluded {init R T : Finset (Finset (Fin q × Fin n))} {over : Fin
     exact mul_le_mul_of_nonneg_left (count j (by simpa using hj)) (by positivity)
   have topBound : ((h+1).factorial:ℝ)/(κ^h*χ)*(Q (h+1)).card/(n:ℝ)^(h+1)≤(h+1).factorial/(κ^h*χ)*top := by
     rw [div_le_iff₀ (pow_pos npos _),mul_assoc]
-    simpa only [Q,levels,if_pos rfl] using mul_le_mul_of_nonneg_left ret
+    simpa only [Q,levels,eq_self,ite_true] using mul_le_mul_of_nonneg_left ret
       (show 0≤((h+1).factorial:ℝ)/(κ^h*χ) by positivity)
   have all := cascade_two_thresholds a.cascade npos kp cp
   have sum := sum_le_sum each
   rw [←sum_mul] at sum
   have small := (all.trans (add_le_add sum topBound)).trans_lt budget
   intro hit
-  have at0 : ∅∈Q 0 := by simpa only [Q,levels,show ¬0=h+1 by omega,if_false,mem_filter,card_empty,and_true] using hit
+  have at0 : ∅∈Q 0 := by simpa only [Q,levels,show ¬0=h+1 by omega,ite_false,mem_filter,card_empty,and_true] using hit
   have positive : (1:ℝ)≤(Q 0).card := by exact_mod_cast (card_pos.mpr ⟨_,at0⟩)
   exact (not_lt_of_ge positive) small
 

@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteArmTrial
-import DesignThresholds.SwitchActivation
+module
+
+public import DesignThresholds.PartiteArmTrial
+public import DesignThresholds.SwitchActivation
+
+@[expose] public section
 
 /-! Successful partite switch visits pin every role on the persistent service
 draw and record their arms in the fresh physical incidence list. -/

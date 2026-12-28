@@ -1,4 +1,8 @@
-import DesignThresholds.InitialHoles
+module
+
+public import DesignThresholds.InitialHoles
+
+@[expose] public section
 
 /-! The four closing rules of §8, including their priorities. Each
 transition records exactly one explicit lower-set deletion. -/

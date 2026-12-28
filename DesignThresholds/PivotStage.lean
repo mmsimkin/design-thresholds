@@ -1,5 +1,9 @@
-import DesignThresholds.PivotDomains
-import DesignThresholds.PivotInduction
+module
+
+public import DesignThresholds.PivotDomains
+public import DesignThresholds.PivotInduction
+
+@[expose] public section
 
 /-! Local consequences of the precover data and the accumulated ordinary
 packing, with constants uniform in the pivot and the execution history. -/

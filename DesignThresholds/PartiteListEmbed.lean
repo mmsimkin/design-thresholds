@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteListPush
+module
+
+public import DesignThresholds.PartiteListPush
+
+@[expose] public section
 
 /-! Padding with unused labels and independently embedding the private alphabets
 of a link preserve a filling list and its degree bounds. -/

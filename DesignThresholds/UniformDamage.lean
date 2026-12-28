@@ -1,4 +1,8 @@
-import DesignThresholds.MixedDamage
+module
+
+public import DesignThresholds.MixedDamage
+
+@[expose] public section
 
 /-! Uniform historical damage bounds on the ordinary and partite reserve samples. -/
 noncomputable section
@@ -170,10 +174,10 @@ theorem ordinary_root_orders {q r n : ℕ} (R : Finset (Fin q)) (hR : R.card = r
   constructor
   · intro hv
     obtain ⟨j,_,rfl⟩ := Finset.mem_map.mp hv
-    simpa only [a,dif_pos he,Function.Embedding.trans_apply] using (order e he j).prop
+    simpa only [a,dite_eq_left he,Function.Embedding.trans_apply] using! (order e he j).prop
   · intro hv
     refine Finset.mem_map.mpr ⟨(order e he).symm ⟨v,hv⟩,Finset.mem_univ _,?_⟩
-    simp only [a,dif_pos he,Function.Embedding.trans_apply,Equiv.coe_toEmbedding,Equiv.apply_symm_apply]
+    simp only [a,dite_eq_left he,Function.Embedding.trans_apply,Equiv.coe_toEmbedding,Equiv.apply_symm_apply]
     rfl
 
 /-- Deterministic damage control from the same reserve counts as the common mask.
@@ -207,7 +211,7 @@ theorem ordinary_damage_of_counts {q k : ℕ} (hrq : k+1<q) {η : ℝ} (hη : 0<
   have good : ¬ patternCountFailure q r n n
       (fun S i => alpha S (newPos i)) (fun S b => ∀ j, b j ∈ alpha S (oldPos j))
       (fun S => fullPool (alpha S)) p (D/6) H := by
-    simpa only [alpha,Finset.mem_univ,implies_true,full_ordinary] using noFailure
+    simpa only [alpha,Finset.mem_univ,implies_true,full_ordinary] using! noFailure
   have inequality := fixed_type_damage R k sz alpha a H hist.defects hist.ridges hist.badAt
     hist.records hist.retired n n hp.le hκ.le hχ hζ (ambient := 1) (by simp) good
     hist.persist hist.lower hist.rank hist.live

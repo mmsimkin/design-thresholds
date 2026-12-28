@@ -1,4 +1,10 @@
-import DesignThresholds.SignedCorners
+module
+
+public import DesignThresholds.SignedCorners
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Reduce peaks using signed full boxes chosen before the target is seen.
 The residual norm is bounded by the total load of the nondistinguished

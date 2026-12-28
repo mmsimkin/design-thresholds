@@ -1,4 +1,5 @@
 module
+-- MODIFIED for DesignThresholds via TriangleHT (Lean 4.37.1): explicit filter membership and congruence.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.ExistenceProof
 
@@ -60,7 +61,8 @@ theorem card_dig_eq_mul_le (n s i c : ℕ) (hs : 1 ≤ s) :
   have hinj : Set.InjOn (fun v : Fin n => (v.val / s ^ (i + 1), v.val % s ^ i))
       (univ.filter (fun v : Fin n => dig s i v = c) : Set (Fin n)) := by
     intro v hv w hw h
-    simp only [coe_filter, mem_univ, true_and, Set.mem_setOf_eq, dig] at hv hw
+    have hv : v.val / s ^ i % s = c := (mem_filter.mp hv).2
+    have hw : w.val / s ^ i % s = c := (mem_filter.mp hw).2
     simp only [Prod.mk.injEq] at h
     have key : ∀ x : ℕ,
         x = x / s ^ (i + 1) * s ^ (i + 1) + x / s ^ i % s * s ^ i + x % s ^ i := by
@@ -327,8 +329,8 @@ theorem card_goodSets_ge (n q r t s : ℕ) (hr : 1 ≤ r) (hs : 1 ≤ s) (hst : 
 
 theorem reserveCliques_eq_goodSets {n : ℕ} (q r : ℕ) (X : Finset (Finset (Fin n)))
     (e : Finset (Fin n)) : reserveCliques q r X e = goodSets r q X e := by
-  ext Q
-  simp only [reserveCliques, goodSets, cliqueEdges, mem_filter]
+  unfold reserveCliques goodSets
+  exact filter_congr (fun _ _ => Iff.rfl)
 
 /-! ### The weak reserves lemma -/
 

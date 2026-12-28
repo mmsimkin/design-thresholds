@@ -1,6 +1,10 @@
-import DesignThresholds.PrivateCopies
-import DesignThresholds.BoundedFilling
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import DesignThresholds.PrivateCopies
+public import DesignThresholds.BoundedFilling
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 /-! Opposite copies and facewise pairing for the two rooted absorber states. -/
 namespace DesignThresholds.Template.Copies

@@ -1,4 +1,8 @@
-import DesignThresholds.BatchDiscard
+module
+
+public import DesignThresholds.BatchDiscard
+
+@[expose] public section
 
 /-! Issuance accounting counts every reissue under a new generation. -/
 noncomputable section

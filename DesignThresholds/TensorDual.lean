@@ -1,4 +1,8 @@
-import DesignThresholds.TensorAxes
+module
+
+public import DesignThresholds.TensorAxes
+
+@[expose] public section
 
 /-! Real bounded solutions for the concatenated signed boxes of Appendix A.2. -/
 

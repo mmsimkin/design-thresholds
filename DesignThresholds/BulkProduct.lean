@@ -1,7 +1,11 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Finite independent categorical outcomes at physical blocks in §2. -/
 noncomputable section
@@ -36,9 +40,9 @@ theorem prob_cylinder (J : Finset E) (allowed : ∀ i, Finset (Ω i)) :
   have product (x : ∀ i, Ω i) : (if cylinder J allowed x then ∏ i, L.p i (x i) else 0) =
       ∏ i, a i (x i) := by
     by_cases h : cylinder J allowed x
-    · rw [if_pos h]; apply Finset.prod_congr rfl; intro i _
-      exact (if_neg (fun bad : i ∈ J ∧ x i ∉ allowed i => bad.2 (h i bad.1))).symm
-    · rw [if_neg h]; unfold cylinder at h; push_neg at h
+    · rw [ite_eq_left h]; apply Finset.prod_congr rfl; intro i _
+      exact (ite_eq_right (fun bad : i ∈ J ∧ x i ∉ allowed i => bad.2 (h i bad.1))).symm
+    · rw [ite_eq_right h]; unfold cylinder at h; push Not at h
       obtain ⟨i,hi,bad⟩ := h
       exact (Finset.prod_eq_zero (Finset.mem_univ i) (by simp [a,hi,bad])).symm
   unfold prob
@@ -92,7 +96,7 @@ theorem cylinder_tail (J : Finset E) (allowed : ∀ i, Finset (Ω i))
       (@ite ℝ (cylinder J allowed x ∧ bad x) (Classical.propDecidable _) (∏ i, L.p i (x i)) 0)*Real.exp (gap+t*μ) ≤
       ∏ i, a i (x i) := by
     by_cases h : cylinder J allowed x ∧ bad x
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have gap' := deviates x h.1 h.2
       rw [Finset.sum_sub_distrib] at gap'
       have e : gap+t*μ ≤ ∑ i ∈ Finset.univ \ J, t*X i (x i) := by
@@ -111,7 +115,7 @@ theorem cylinder_tail (J : Finset E) (allowed : ∀ i, Finset (Ω i))
         rw [← Finset.prod_mul_distrib]
         exact Finset.prod_congr rfl fun i hi => by simp [a,(Finset.mem_sdiff.mp hi).2]
       rw [ej,er]; ring
-    · rw [if_neg h,zero_mul]
+    · rw [ite_eq_right h,zero_mul]
       exact Finset.prod_nonneg (fun i _ => non i _)
   have mark := Finset.sum_le_sum (fun x (_ : x ∈ Finset.univ) => dominates x)
   rw [← Finset.sum_mul,← Fintype.prod_sum] at mark
@@ -123,9 +127,9 @@ theorem cylinder_tail (J : Finset E) (allowed : ∀ i, Finset (Ω i))
       intro i hi
       simp [a,hi]
     · rw [show (t+t^2*d)*μ = ∑ i ∈ Finset.univ \ J, (t+t^2*d)*mean L X i from Finset.mul_sum ..,Real.exp_sum]
-      apply Finset.prod_le_prod (fun i _ => Finset.sum_nonneg (fun o _ => non i o))
+      apply Finset.prod_le_prod₀ (fun i _ => Finset.sum_nonneg (fun o _ => non i o))
       intro i hi
-      simp only [a,if_neg (Finset.mem_sdiff.mp hi).2]
+      simp only [a,ite_eq_right (Finset.mem_sdiff.mp hi).2]
       exact one_mgf L X i (range i (Finset.mem_sdiff.mp hi).2) small
     · exact Finset.prod_nonneg fun i _ => Finset.sum_nonneg (fun o _ => non i o)
     · exact Finset.prod_nonneg fun i _ => Finset.sum_nonneg (fun o _ => L.nonneg i o)
@@ -149,9 +153,9 @@ theorem prob_cover {I : Type*} (tests : Finset I) (event : (∀ i, Ω i) → Pro
   have item (t : I) : 0 ≤ (if bad t x then ∏ i, L.p i (x i) else 0) := by split_ifs <;> first | exact non | exact le_rfl
   by_cases h : event x
   · obtain ⟨t,ht,hh⟩ := cover x h
-    rw [if_pos h]
+    rw [ite_eq_left h]
     have one := Finset.single_le_sum (fun t (_ : t ∈ tests) => item t) ht
-    simpa only [if_pos hh] using one
-  · rw [if_neg h]; exact Finset.sum_nonneg (fun t _ => item t)
+    simpa only [ite_eq_left hh] using one
+  · rw [ite_eq_right h]; exact Finset.sum_nonneg (fun t _ => item t)
 
 end DesignThresholds.Bulk.Product

@@ -1,4 +1,8 @@
-import DesignThresholds.ReservePattern
+module
+
+public import DesignThresholds.ReservePattern
+
+@[expose] public section
 
 /-! The two simple signed copies of an r-face in the ordinary rooted absorber.
 All signs are expressed by pointwise integer identities on physical faces. -/
@@ -47,11 +51,11 @@ theorem indicator_union {I V : Type*} [DecidableEq I] [DecidableEq V] (H : Finse
     rw [Finset.sum_eq_single i]
     · simp [indicator,vi,h]
     · intro j hj ne
-      exact if_neg (fun vv => Finset.disjoint_left.mp (sep j hj i hi ne) vv vi)
+      exact ite_eq_right (fun vv => Finset.disjoint_left.mp (sep j hj i hi ne) vv vi)
     · exact fun hh => (hh hi).elim
   · rw [Finset.sum_eq_zero fun i hi => ?_]
     · simp [indicator,h]
-    · exact if_neg (fun hv => h (Finset.mem_biUnion.mpr ⟨i,hi,hv⟩))
+    · exact ite_eq_right (fun hv => h (Finset.mem_biUnion.mpr ⟨i,hi,hv⟩))
 
 /-- The positive copy is congruent to the original unit face modulo q-block boundaries. -/
 theorem positive_identity (hr : root ∈ ordinary q r) (T : Finset (Position q)) :

@@ -1,5 +1,9 @@
-import DesignThresholds.PhysicalUnion
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import DesignThresholds.PhysicalUnion
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-! Degree tails after erasing all source tags, including unread list bits. -/
 noncomputable section
@@ -22,23 +26,23 @@ theorem star_tail (T star : Finset B) (w : B → ℝ) (lo : ∀ b ∈ T, 0 ≤ w
       Real.exp ((Real.exp 1-1)*(∑ b ∈ T.filter (· ∈ star), w b)-z) := by
   let a := fun b : B => if b ∈ star then Real.exp 1 else 1
   have prod (H : Finset B) : (∏ b ∈ H, a b) = Real.exp ((H ∩ star).card:ℝ) := by
-    simp [a,← Real.exp_nat_mul]
+    simp [a,← Real.exp_natCast_mul]
   have mark := event_bound T lo hi (fun H => z ≤ ((H∩star).card:ℝ)) (fun H => ∏ b ∈ H, a b) (Real.exp z)
-    (fun H _ => by dsimp only; rw [prod H]; exact (Real.exp_pos _).le)
-    (fun H _ hh => by dsimp only; rw [prod H]; exact Real.exp_le_exp.mpr hh)
+    (fun H _ => by rw [prod H]; exact (Real.exp_pos _).le)
+    (fun H _ hh => by rw [prod H]; exact Real.exp_le_exp.mpr hh)
   rw [expect_product] at mark
   apply le_of_mul_le_mul_left (a := Real.exp z) _ (Real.exp_pos _)
   apply mark.trans
   rw [← Real.exp_add,show z+((Real.exp 1-1)*_ - z) = (Real.exp 1-1)*(∑ b ∈ T.filter (· ∈ star),w b) by ring,
     Finset.sum_filter,Finset.mul_sum,Real.exp_sum]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro b hb
     apply add_nonneg _ (sub_nonneg.mpr (hi b hb))
     apply mul_nonneg (lo b hb)
     dsimp [a]; split <;> positivity
   · intro b _
     by_cases hb : b∈star
-    · simp only [a,if_pos hb]
+    · simp only [a,ite_eq_left hb]
       linarith only [Real.add_one_le_exp ((Real.exp 1-1)*w b)]
     · simp [a,hb]
 
@@ -56,7 +60,7 @@ theorem prob_union {K : Type*} (T : Finset B) (w : B → ℝ) (lo : ∀ b ∈ T,
       (fun k _ => mul_nonneg non (by split <;> norm_num)) hk
     simpa [hh,show ∃ k ∈ idx, bad k H from ⟨k,hk,hh⟩] using term
   · dsimp only
-    rw [if_neg h,mul_zero]
+    rw [ite_eq_right h,mul_zero]
     exact Finset.sum_nonneg fun k _ => mul_nonneg non (by split <;> norm_num)
 
 /-- Finite simultaneous bound on the original independent, tagged source

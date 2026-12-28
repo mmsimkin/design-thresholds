@@ -1,6 +1,10 @@
-import DesignThresholds.ClosedSwitchSupply
-import DesignThresholds.MachineSafety
-import DesignThresholds.OrdinarySources
+module
+
+public import DesignThresholds.ClosedSwitchSupply
+public import DesignThresholds.MachineSafety
+public import DesignThresholds.OrdinarySources
+
+@[expose] public section
 
 /-! Conditional failure estimate on the pre-generated physical arm sample after
 fixing a prepared role draw. -/

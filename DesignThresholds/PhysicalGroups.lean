@@ -1,4 +1,8 @@
-import DesignThresholds.RealizedUnits
+module
+
+public import DesignThresholds.RealizedUnits
+
+@[expose] public section
 
 /-! The signed filling gives two actual partitions of the same physical
 copies, with divisibility and a common old root on every piece. -/

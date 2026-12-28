@@ -1,4 +1,8 @@
-import DesignThresholds.BulkGadgets
+module
+
+public import DesignThresholds.BulkGadgets
+
+@[expose] public section
 
 /-! Multiplicative initial weights for ordinary demands. A strong completion
 contributes exactly the root's share, and other permitted blocks only reduce it. -/
@@ -17,7 +21,7 @@ private theorem side_prod {n q r : ℕ} {Q e : Finset (Fin n)} (qc : Q.card=q)
   rw [← mul_prod_erase _ h hit]
   apply mul_le_mul_of_nonneg_left _ (hn _ hit)
   calc _ ≤ ∏ _f ∈ (Q.powersetCard r).erase e,(lam:ℝ) := by
-         exact prod_le_prod (fun f hf => hn f (mem_of_mem_erase hf)) (fun f hf => cap f (mem_of_mem_erase hf))
+         exact prod_le_prod₀ (fun f hf => hn f (mem_of_mem_erase hf)) (fun f hf => cap f (mem_of_mem_erase hf))
        _ = _ := by simp [card_erase_of_mem hit,card_powersetCard,qc]
 
 theorem baseline_bounds {n q r lam : ℕ} (lp : 0 < lam) (np : 0 < n) {m : Finset (Fin n) → ℕ}
@@ -32,10 +36,10 @@ theorem baseline_bounds {n q r lam : ℕ} (lp : 0 < lam) (np : 0 < n) {m : Finse
   have qc := mem_ordinary.mp (mem_sdiff.mp hQ).1
   let prod := ∏ f ∈ Q.powersetCard r,(residual m Y f:ℝ)
   have lo : 1 ≤ prod := by
-    simpa only [prod_const_one] using (prod_le_prod (s := Q.powersetCard r) (fun _ _ => (zero_le_one : (0:ℝ) ≤ 1))
+    simpa only [prod_const_one] using (prod_le_prod₀ (s := Q.powersetCard r) (fun _ _ => (zero_le_one : (0:ℝ) ≤ 1))
       (fun f hf => (Nat.one_le_cast (α := ℝ)).mpr (mem_filter.mp (pos hf)).2))
   have hi : prod ≤ (lam:ℝ)^(q.choose r) := by
-    calc _ ≤ ∏ _f ∈ Q.powersetCard r,(lam:ℝ) := prod_le_prod (fun f _ => Nat.cast_nonneg _)
+    calc _ ≤ ∏ _f ∈ Q.powersetCard r,(lam:ℝ) := prod_le_prod₀ (fun f _ => Nat.cast_nonneg _)
           (fun f _ => Nat.cast_le.mpr ((Nat.sub_le ..).trans (bound f)))
          _ = _ := by simp [card_powersetCard,qc]
   change _ ≤ ((q-r).factorial:ℝ)/_* (prod/_) ∧ ((q-r).factorial:ℝ)/_* (prod/_) ≤ _

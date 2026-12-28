@@ -1,5 +1,9 @@
-import DesignThresholds.DependentExposure
-import DesignThresholds.PivotHistory
+module
+
+public import DesignThresholds.DependentExposure
+public import DesignThresholds.PivotHistory
+
+@[expose] public section
 
 /-! Disintegrate the dependent main sample and the independent auxiliary at the
 same chronological pivot. A fixed exceptional event on the main sample may be

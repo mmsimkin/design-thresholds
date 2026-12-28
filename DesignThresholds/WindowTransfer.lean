@@ -1,6 +1,10 @@
-import DesignThresholds.CriticalWindow
-import DesignThresholds.ArrivalMarginal
-import DesignThresholds.RankedPrefix
+module
+
+public import DesignThresholds.CriticalWindow
+public import DesignThresholds.ArrivalMarginal
+public import DesignThresholds.RankedPrefix
+
+@[expose] public section
 
 /-! A Bernoulli subset can be placed first in a uniform physical order.
 Any fixed-p failure of the degree/solvability equivalence costs at most

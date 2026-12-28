@@ -1,4 +1,8 @@
-import DesignThresholds.TensorComparison
+module
+
+public import DesignThresholds.TensorComparison
+
+@[expose] public section
 
 /-! The mean/centered coordinate decomposition and annihilation by zero marginals. -/
 

@@ -1,5 +1,9 @@
-import DesignThresholds.BulkEndpoints
-import DesignThresholds.BulkRepair
+module
+
+public import DesignThresholds.BulkEndpoints
+public import DesignThresholds.BulkRepair
+
+@[expose] public section
 
 /-! Summing over physical radius-two path prescriptions with repetitions.
 A block already demanded by the prefix costs no extra presence probability. -/
@@ -63,10 +67,10 @@ theorem path_step (bd : E → Finset F) (present : ∀ i, Finset (Ω i))
   have estimate : (∑ i ∈ star bd root, cylinderMass L (insert i J) present) ≤ Q*((M:ℝ)+B) := by
     have point (i : E) : cylinderMass L (insert i J) present ≤ Q*((if i ∈ J then 1 else 0)+ρ i) := by
       by_cases h : i ∈ J
-      · simp only [Finset.insert_eq_of_mem h,if_pos h]
+      · simp only [Finset.insert_eq_of_mem h,ite_eq_left h]
         change Q ≤ Q*(1+ρ i)
         linarith only [mul_nonneg qnon (ρnon i)]
-      · simp only [cylinderMass,Finset.prod_insert h,if_neg h,zero_add,Q,ρ,mul_comm]
+      · simp only [cylinderMass,Finset.prod_insert h,ite_eq_right h,zero_add,Q,ρ,mul_comm]
         exact le_rfl
     apply (Finset.sum_le_sum (fun i _ => point i)).trans
     rw [← Finset.mul_sum,Finset.sum_add_distrib]
@@ -145,7 +149,7 @@ theorem ball_of_cylinders (bd : E → Finset F) (present : ∀ i, Finset (Ω i))
           · rw [Finset.card_insert_of_notMem fresh]; omega
           · rw [Finset.card_insert_of_notMem fresh]; omega
         · have no (x) : ¬(cylinder P present x ∧ T f x) := fun h => fresh h.2.1
-          simp only [prob,if_neg (no _),Finset.sum_const_zero]
+          simp only [prob,ite_eq_right (no _),Finset.sum_const_zero]
           exact mul_nonneg (Finset.prod_nonneg fun i _ => Finset.sum_nonneg fun o _ => L.nonneg i o)
             (mul_nonneg (pow_nonneg cnon _) enon)
       have step (P : Finset E) (g : F) (hp : P.card ≤ J.card+1) :

@@ -1,6 +1,10 @@
-import DesignThresholds.HistoryFinish
-import DesignThresholds.BandRates
-import DesignThresholds.ArrivalMarginal
+module
+
+public import DesignThresholds.HistoryFinish
+public import DesignThresholds.BandRates
+public import DesignThresholds.ArrivalMarginal
+
+@[expose] public section
 
 /-! The final intersection with the early minimum-degree failure is
 charged in the original mark law, before any history is conditioned upon. -/
@@ -30,10 +34,10 @@ theorem abort_bound (Q F : Finset (Finset V)) (r n lam : ℕ) (b : ℝ) (P : Rat
   have zero : prob (P.law Q) Z=0 := by
     apply sum_eq_zero;intro x _
     by_cases z : Z x
-    · rw [if_pos z]
+    · rw [ite_eq_left z]
       obtain ⟨i,hi⟩ := z
       exact prod_eq_zero (mem_univ i) hi
-    · exact if_neg z
+    · exact ite_eq_right z
   apply (prob_le_add (P.law Q) _ _ _ (fun x (h : abort Q F r n lam b P x)=>h)).trans
   apply add_le_add_right
   apply (prob_le_add (P.law Q) _ Z _ (fun _ h=>h)).trans

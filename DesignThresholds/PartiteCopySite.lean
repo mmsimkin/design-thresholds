@@ -1,4 +1,8 @@
-import DesignThresholds.PartitePhysicalCopies
+module
+
+public import DesignThresholds.PartitePhysicalCopies
+
+@[expose] public section
 
 /-! A whole top-rank site, including its signed projection witness and the
 persistent old-parent charge of every face of its physical simple copy. -/

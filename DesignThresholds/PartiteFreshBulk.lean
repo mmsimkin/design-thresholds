@@ -1,5 +1,9 @@
-import DesignThresholds.FreshBulk
-import DesignThresholds.PartiteBulkPhysical
+module
+
+public import DesignThresholds.FreshBulk
+public import DesignThresholds.PartiteBulkPhysical
+
+@[expose] public section
 
 /-! Erasure to independent samples of physical transversal blocks. Only the
 positive-residual main domain has to remain fresh after the pivot exposures. -/

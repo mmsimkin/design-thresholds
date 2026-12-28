@@ -1,5 +1,9 @@
-import DesignThresholds.PatternConcentration
-import DesignThresholds.DependentExposure
+module
+
+public import DesignThresholds.PatternConcentration
+public import DesignThresholds.DependentExposure
+
+@[expose] public section
 
 /-! A revelation of Bernoulli coordinates specifies the ones and zeros on the
 whole tested set. Its unnormalized mass factors even for zero-probability values. -/
@@ -24,9 +28,9 @@ theorem fixed_history {Q R V : Finset E} (rq : R⊆Q) (vr : V⊆R) (p : ℝ) (A 
           exact (mem_union.mp m).resolve_right (fun h=> (mem_sdiff.mp (hk h)).2 old)
         · intro he;exact mem_inter.mpr ⟨mem_union_left _ he,hH he⟩
       by_cases hv : H=V
-      · subst H;rw [if_pos rfl,←expect_indicator]
+      · subst H;rw [ite_eq_left rfl,←expect_indicator]
         apply Bernoulli.expect_congr;intro K hk;simp [inter K hk]
-      · rw [if_neg hv]
+      · rw [ite_eq_right hv]
         apply (Bernoulli.expect_congr (Y:=fun _=>0) p _).trans (expect_const ..)
         intro K hk;simp [inter K hk,hv]
     _ = _ := by simp [Bernoulli.expect,mul_ite,vr]

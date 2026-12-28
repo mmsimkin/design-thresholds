@@ -1,7 +1,11 @@
-import Mathlib.Data.Finsupp.SMul
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
-import Mathlib.Data.Finset.Prod
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Finsupp.SMul
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The signed partite lift on one set of parts (§4). Physical rows are finite
 sets of labelled parts, and integer coefficients are collected by pushforward. -/
@@ -95,7 +99,7 @@ theorem lift_erase {A : Finset K} (z : K → V) {B : Finset K → SignedRows K V
     have cut : (insert a I) ∩ D = I := by ext x; by_cases h : x = a <;> simp [h,ad,ai,Finset.inter_eq_left.mpr sub]
     by_cases top : I = D
     · subst I
-      simp only [emit,term,if_neg dA,addA,if_true,marginal,Finsupp.mapDomain_zero,add_zero]
+      simp only [emit,term,ite_eq_right dA,addA,ite_true,marginal,Finsupp.mapDomain_zero,add_zero]
       have idpad : pad D D z = restrict D := by funext t; simp [pad]
       have sign : A.card-1-D.card = 0 := by omega
       rw [sign,pow_zero,one_smul,← Finsupp.mapDomain_comp,restrict_pad dsub,Finset.inter_self,idpad]
@@ -114,15 +118,15 @@ theorem lift_erase {A : Finset K} (z : K → V) {B : Finset K → SignedRows K V
       have agree := ok (insert a I) cover iA' I (Finset.subset_insert ..)
       have push : Finsupp.mapDomain (pad D I z) (B (insert a I)) = Finsupp.mapDomain (pad D I z) (B I) := by
         rw [← agree,marginal,← Finsupp.mapDomain_comp,pad_restrict]
-      simp only [emit,term,if_neg iA,if_neg iA',if_neg top,marginal,Finsupp.mapDomain_smul]
+      simp only [emit,term,ite_eq_right iA,ite_eq_right iA',ite_eq_right top,marginal,Finsupp.mapDomain_smul]
       rw [← Finsupp.mapDomain_comp,← Finsupp.mapDomain_comp,restrict_pad dsub,restrict_pad dsub,
         Finset.inter_eq_left.mpr sub,cut,push,sign,pow_succ,mul_neg_one,neg_smul,neg_add_cancel]
   unfold lift marginal
-  rw [Finsupp.mapDomain_finset_sum]
+  rw [Finsupp.mapDomain_finsetSum]
   change (∑ I ∈ A.powerset, emit I) = B D
   conv_lhs => arg 1; rw [← addA]
   rw [Finset.sum_powerset_insert ad,← Finset.sum_add_distrib]
-  simp only [Finset.sum_congr rfl pair,Finset.sum_ite_eq',Finset.mem_powerset.mpr Finset.Subset.rfl,if_true]
+  simp only [Finset.sum_congr rfl pair,Finset.sum_ite_eq',Finset.mem_powerset.mpr Finset.Subset.rfl,ite_true]
 
 /-- Every proper marginal, including projection to the empty type, is exactly
 its prescribed input. -/
@@ -138,10 +142,10 @@ proper subtype, even when other occurrences at that row cancel. -/
 theorem lift_support {A : Finset K} {z : K → V} {B : Finset K → SignedRows K V}
     {t : Row K V} (ht : t ∈ (lift A z B).support) :
     ∃ I ⊆ A, I ≠ A ∧ ∃ u ∈ (B I).support, pad A I z u = t := by
-  obtain ⟨I,hI,hterm⟩ := Finsupp.mem_support_finset_sum t ht
+  obtain ⟨I,hI,hterm⟩ := Finsupp.mem_support_finsetSum t ht
   by_cases eq : I = A
   · simp [term,eq] at hterm
-  · rw [term,if_neg eq] at hterm
+  · rw [term,ite_eq_right eq] at hterm
     obtain ⟨u,hu,ht⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support (Finsupp.support_smul hterm))
     exact ⟨I,Finset.mem_powerset.mp hI,eq,u,hu,ht⟩
 

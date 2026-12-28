@@ -1,9 +1,13 @@
-import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! Finite load accounting for the replacement argument of §4. -/
 noncomputable section

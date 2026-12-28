@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.SelectionEntropy
-import DesignThresholds.Shared.FixedCoverEntropy
+module
+
+public import DesignThresholds.Shared.SelectionEntropy
+public import DesignThresholds.Shared.FixedCoverEntropy
+
+@[expose] public section
 
 /-! Uniform tolerance estimates for the extracted common-residual family in §5. -/
 

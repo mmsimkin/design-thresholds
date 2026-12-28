@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteRunClose
+module
+
+public import DesignThresholds.PartiteRunClose
+
+@[expose] public section
 
 /-! Record the actual result of the chosen partite arm trial and propose
 the newly exhausted incidences and failure victim before the next repair. -/
@@ -70,7 +74,7 @@ def queued (hi : i∈s.book.log.pending s.tags.ids) (r : Reply s i) : z.Pending 
     by_cases root : g∈GenerationOn.roots (h+1) i
     · exact mem_union_right _ (mem_union_left _ (mem_filter.mpr ⟨root,spent⟩))
     · change M≤(s.book.log.record i out f).uses (h+1) g at spent
-      rw [s.book.log.uses_record_on unused,if_neg root] at spent
+      rw [s.book.log.uses_record_on unused,ite_eq_right root] at spent
       exact mem_union_left _ (s.exhausted g spent)
   · rw [r.seq,List.length_append]
     change _≤(insert i s.book.log.attempts).card

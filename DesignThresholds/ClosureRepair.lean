@@ -1,5 +1,11 @@
-import DesignThresholds.ClosingArchive
-import DesignThresholds.DynamicHistory
+module
+
+public import DesignThresholds.ClosingArchive
+public import DesignThresholds.DynamicHistory
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! The actual post-attempt closure and the repair batch it supplies to
 the physical template. The empty-set obstruction retains its cascade history. -/

@@ -1,7 +1,11 @@
-import DesignThresholds.CoreExposure
-import DesignThresholds.ArrivalGeometry
-import DesignThresholds.FreeStarLaw
-import DesignThresholds.DependentStars
+module
+
+public import DesignThresholds.CoreExposure
+public import DesignThresholds.ArrivalGeometry
+public import DesignThresholds.FreeStarLaw
+public import DesignThresholds.DependentStars
+
+@[expose] public section
 
 /-! Remove the stars of the low faces and a further admissible revelation.
 Count the free coordinates separately for each nonlow face. -/

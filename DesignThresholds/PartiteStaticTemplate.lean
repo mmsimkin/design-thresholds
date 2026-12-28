@@ -1,10 +1,14 @@
-import DesignThresholds.CalibratedCopies
-import DesignThresholds.ListNetwork
-import DesignThresholds.CalibratedAbsorbers
-import DesignThresholds.PhysicalTemplateAssembly
-import DesignThresholds.PartiteTemplateStart
-import DesignThresholds.PartiteRootedAbsorber
-import DesignThresholds.PhysicalFillingSource
+module
+
+public import DesignThresholds.CalibratedCopies
+public import DesignThresholds.ListNetwork
+public import DesignThresholds.CalibratedAbsorbers
+public import DesignThresholds.PhysicalTemplateAssembly
+public import DesignThresholds.PartiteTemplateStart
+public import DesignThresholds.PartiteRootedAbsorber
+public import DesignThresholds.PhysicalFillingSource
+
+@[expose] public section
 
 /-! The physical partite template in Proposition 11. The bound on sharing
 is absolute. Both placement calibrations precede the input reserve density. -/

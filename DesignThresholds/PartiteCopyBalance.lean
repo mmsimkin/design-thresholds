@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteMultiBalance
-import DesignThresholds.NamedCopies
-import DesignThresholds.Demand
+module
+
+public import DesignThresholds.PartiteMultiBalance
+public import DesignThresholds.NamedCopies
+public import DesignThresholds.Demand
+
+@[expose] public section
 
 /-! Signed balance of the two simple copies on genuine physical partite labels. -/
 noncomputable section

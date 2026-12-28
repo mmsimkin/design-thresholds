@@ -1,5 +1,9 @@
-import DesignThresholds.Serving
-import DesignThresholds.PivotSample
+module
+
+public import DesignThresholds.Serving
+public import DesignThresholds.PivotSample
+
+@[expose] public section
 
 /-! Preparation of the §6 roles on one pre-generated array of tagged physical blocks. -/
 noncomputable section
@@ -130,7 +134,8 @@ private theorem row_failure {roles : Finset I} {i : I} (fresh : i∉roles) (host
   let row := host.map (tag i)
   have split : insert i roles ×ˢ host=Q∪row := by
     ext ⟨j,e⟩
-    simp [Q,row,tag,or_and_right,eq_comm]
+    have act (x : E) : tag i x = (i,x) := rfl
+    simp [Q,row,act,or_and_right,eq_comm]
     tauto
   have dis : Disjoint Q row := by
     apply disjoint_left.mpr

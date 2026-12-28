@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: apply sum congruence by transitivity across the two presentations of the indicator.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.MultiRefiner.Basic
 
@@ -89,7 +90,7 @@ theorem mdeg_mapEnds_eq_sum {ψ : V → V'} {ends : E → Finset V} {G : Finset 
   unfold mdeg
   rw [card_filter]
   simp only [RefineDown.mapEnds] at key ⊢
-  rw [sum_congr rfl key]
+  refine (sum_congr rfl key).trans ?_
   simp only [card_filter]
   exact sum_comm
 

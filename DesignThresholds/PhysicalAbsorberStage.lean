@@ -1,4 +1,8 @@
-import DesignThresholds.AbsorberRepair
+module
+
+public import DesignThresholds.AbsorberRepair
+
+@[expose] public section
 
 /-! Joint physical placement of all ordinary copies and additional absorbers. -/
 noncomputable section

@@ -1,4 +1,10 @@
-import DesignThresholds.InstalledCopies
+module
+
+public import DesignThresholds.InstalledCopies
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Balance, size and old-label counts for the physical pieces to which
 two-state absorbers will be attached. -/
@@ -22,7 +28,7 @@ theorem piece_balanced (blocks : ∀ t,∑ f∈rows t,indicator {f}∈balancedGr
   apply (z_of_nat _).mp
   apply balanced_congr_rows b
   intro f _
-  simp only [sum_apply]
+  rw [Finset.sum_apply]
   rw [indicator_union (members G j) z.copy (fun i _ k _ ne => z.distinct i k ne)]
   simp [piece,indicator]
 
@@ -41,7 +47,7 @@ private theorem live_pieces {A I V : Type} [Fintype A] [Fintype I] [DecidableEq 
   let live := univ.filter (fun a=>∃e∈copy a,C⊆e)
   let pick (a : A) := if h : ∃e∈copy a,C⊆e then h.choose else ∅
   have chosen (a) (ha : a∈live) : pick a∈copy a ∧ C⊆pick a := by
-    have yes := (mem_filter.mp ha).2;simpa only [pick,dif_pos yes] using yes.choose_spec
+    have yes := (mem_filter.mp ha).2;simpa only [pick,dite_eq_left yes] using yes.choose_spec
   have card : live.card≤degree (univ.biUnion copy) C := by
     exact card_le_card_of_injOn pick (fun a h => mem_filter.mpr ⟨mem_biUnion.mpr ⟨a,mem_univ _,(chosen a h).1⟩,(chosen a h).2⟩)
       (fun a ha b hb eq => by
@@ -65,6 +71,6 @@ theorem source_pieces (near : ∀ a : Atom G,(univ.filter (fun j => a∈members 
     congr 1
     ext i
     simp only [mem_filter,mem_univ,true_and]) C
-  convert price using 1
+  exact price
 
 end DesignThresholds.PartiteList.Choices.PlacedCopies

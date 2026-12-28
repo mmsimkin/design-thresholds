@@ -1,5 +1,9 @@
-import DesignThresholds.BulkJoint
-import DesignThresholds.BulkScale
+module
+
+public import DesignThresholds.BulkJoint
+public import DesignThresholds.BulkScale
+
+@[expose] public section
 
 /-! A uniform inverse-polynomial bound on failure of the ordinary bulk
 sampling conditions. The finite host and all its input data are quantified
@@ -119,7 +123,7 @@ theorem uniform_readiness (d lam r b : ℕ) (hd : 0<d) (hl : 0<lam) {a slack ξ 
   filter_upwards [uniform_readiness_window d lam r b 1 hd hl ha hs hξ hh hβ hA bsize] with n bound
   intro E F C iE dE dF dC bd U face Y roots inside live yr nr W v pick vr pr disj eligible pos
     size mult star av pair side ord pivot
-  simpa only [Nat.mul_one,one_pow, Nat.cast_ofNat] using
+  simpa only [Nat.mul_one,one_pow, Nat.cast_ofNat] using!
     bound bd U face Y roots inside live yr (by simpa only [one_mul] using nr) W v pick vr pr
       disj eligible pos size mult star av pair side (fun c hc => by rw [ord c hc,sub_self,abs_zero];positivity) pivot
 

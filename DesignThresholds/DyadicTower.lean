@@ -1,5 +1,9 @@
-import DesignThresholds.TowerDegrees
-import DesignThresholds.TorusLevels
+module
+
+public import DesignThresholds.TowerDegrees
+public import DesignThresholds.TorusLevels
+
+@[expose] public section
 
 /-! Finite towers of compatible permutations on the dyadic tori.
 The last level embeds into the graph and its size controls the gaps

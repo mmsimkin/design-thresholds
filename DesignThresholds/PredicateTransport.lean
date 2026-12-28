@@ -1,4 +1,8 @@
-import DesignThresholds.Basic
+module
+
+public import DesignThresholds.Basic
+
+@[expose] public section
 
 /-! Transport finite counts between decidability and finite enumeration instances. -/
 namespace DesignThresholds.PartiteList.PredicateTransport

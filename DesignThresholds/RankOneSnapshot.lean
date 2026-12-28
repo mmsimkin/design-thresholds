@@ -1,4 +1,8 @@
-import DesignThresholds.RankOneRelocate
+module
+
+public import DesignThresholds.RankOneRelocate
+
+@[expose] public section
 
 /-! A persistent rank-one template. A retirement deletes optional vertices
 and relocates affected auxiliary vertices in their original parts. The

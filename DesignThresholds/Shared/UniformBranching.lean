@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.GreedyGood
-import DesignThresholds.Shared.GreedyBranch
+module
+
+public import DesignThresholds.Shared.GreedyGood
+public import DesignThresholds.Shared.GreedyBranch
+
+@[expose] public section
 
 /-! Uniform positive-mass branching for the near-regular greedy matching process. -/
 noncomputable section

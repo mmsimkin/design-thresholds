@@ -1,5 +1,9 @@
-import DesignThresholds.PatternConcentration
-import DesignThresholds.PatternLoads
+module
+
+public import DesignThresholds.PatternConcentration
+public import DesignThresholds.PatternLoads
+
+@[expose] public section
 
 /-! Named-position versions of the two reserve estimates of Lemma 9.
 The ambient universe may contain just the transversal faces of a partite host. -/
@@ -34,7 +38,7 @@ theorem unrooted_two_tests (Q : Finset (Finset V)) (A : Finset (P → V))
     (fun f (i:S) => f i) (fun f (i:T) => f i) (fun _ => Δ) hp hp' ht inside
     (fun f hf => card_requirements pattern f (inj f hf))
     (fun e he => Nat.cast_le.mpr (unrooted_load A pattern shape e (rank e he))) (fun _ _ => tilt)
-  simpa [twoTestFailure,Δ,nsmul_eq_mul] using bound
+  simpa [Δ,nsmul_eq_mul] using! bound
 
 /-- The sum of all per-face loads counts incident assignment/face pairs.
 This avoids summing over the different numbers of free labels in a rooted face. -/

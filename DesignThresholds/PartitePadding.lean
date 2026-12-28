@@ -1,5 +1,9 @@
-import DesignThresholds.MainTheorem
-import DesignThresholds.PartiteCopyBalance
+module
+
+public import DesignThresholds.MainTheorem
+public import DesignThresholds.PartiteCopyBalance
+
+@[expose] public section
 
 /-! The Appendix A.1 padded-host decomposition also follows directly from
 the independently proved partite robust theorem. -/
@@ -102,7 +106,7 @@ private theorem dense_decomposition {q r : ℕ} (hr : 1≤r) (rq : r<q) (M : ℕ
       have inc : Robust.defects O (partite q n r) m 1⊆partite q n r\F := by
         intro e he
         obtain ⟨rank,_,bad⟩ := mem_filter.mp he
-        exact mem_sdiff.mpr ⟨rank,fun inF=>bad (if_pos inF)⟩
+        exact mem_sdiff.mpr ⟨rank,fun inF=>bad (ite_eq_left inF)⟩
       have bound : degree (Robust.defects O (partite q n r) m 1) I≤ M :=
         (card_le_card ((filter_subset ..).trans inc)).trans small
       exact (Nat.cast_le.mpr bound).trans (((div_le_iff₀ zp).mp size).trans_eq (mul_comm ..))
@@ -123,7 +127,7 @@ private theorem dense_decomposition {q r : ℕ} (hr : 1≤r) (rq : r<q) (M : ℕ
   by_cases he : e∈partite q n r
   · exact count e he
   · have out : e∉F := fun h=>he (legal h)
-    rw [if_neg out]
+    rw [ite_eq_right out]
     apply card_eq_zero.mpr
     apply eq_empty_iff_forall_notMem.mpr
     intro t ht

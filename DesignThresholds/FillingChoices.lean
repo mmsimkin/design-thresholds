@@ -1,5 +1,9 @@
-import DesignThresholds.PhysicalListRows
-import DesignThresholds.OccurrenceCounts
+module
+
+public import DesignThresholds.PhysicalListRows
+public import DesignThresholds.OccurrenceCounts
+
+@[expose] public section
 
 /-! A signed filling selects at most one of the two choices at each list
 occurrence. On each physical face, its selected positives and negatives

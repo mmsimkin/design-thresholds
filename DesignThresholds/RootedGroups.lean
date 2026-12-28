@@ -1,5 +1,9 @@
-import DesignThresholds.CopyCongruence
-import RefinedAbsorption.Absorber17.Library
+module
+
+public import DesignThresholds.CopyCongruence
+public import RefinedAbsorption.Absorber17.Library
+
+@[expose] public section
 
 /-! Two partitions of physical copies give the two modes of a rooted absorber.
 The absorber attached to a given piece remains fixed in both modes. -/

@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteAssemble
-import DesignThresholds.PartiteRefillLevel
+module
+
+public import DesignThresholds.PartiteAssemble
+public import DesignThresholds.PartiteRefillLevel
+
+@[expose] public section
 
 /-! A partite lower-rank service calibrated before the ambient size and
 every repair. Saved private labels and coefficients remain fixed wherever
@@ -114,7 +118,7 @@ theorem lower_service (q r k : ℕ) (below : k<r) (rq : r<q) :
       exact (assemble_prior a v g G (lower.prior prev) pos (lower.units prev) down (fun S hs no=>rank.rows S (mem_filter.mpr ⟨hs,no⟩))).2
     · rintro n G _ _ ⟨a,f,v,g,prev,rank,down,rfl,rfl⟩ j sj T small
       obtain less|eq := lt_or_eq_of_le sj
-      · have unchanged : ∀S∈partite q n j, assignRank k G a v S=a S := fun S hs=>if_neg (by rw [(mem_partite.mp hs).1];omega)
+      · have unchanged : ∀S∈partite q n j, assignRank k G a v S=a S := fun S hs=>ite_eq_right (by rw [(mem_partite.mp hs).1];omega)
         rw [sum_congr rfl (fun S hs=>congrArg (fun z : SignedRows (Fin q) (Fin n)=>(signedDegree univ j z T:ℝ)) (unchanged S hs))]
         exact (lower.degrees prev j (by omega) T small).trans (mul_le_mul_of_nonneg_right (le_max_left ..) (by positivity))
       subst j
@@ -128,7 +132,7 @@ theorem lower_service (q r k : ℕ) (below : k<r) (rq : r<q) :
         exact add_nonneg (div_nonneg (mul_nonneg (cal.positive _).le (by positivity)) (by norm_num)) (Nat.cast_nonneg _))
       exact ⟨_,_,a,f,v,g,prev,rank,host.down,rfl,rfl⟩
     · rintro n large δ small G H _ _ ⟨a,f,v,g,prev,old,oldDown,rfl,rfl⟩ shrinks host keep down live
-      have below_eq (S : Physical q n) (sz:S.card≤k) : assignRank k G a v S=a S := if_neg (by omega)
+      have below_eq (S : Physical q n) (sz:S.card≤k) : assignRank k G a v S=a S := ite_eq_right (by omega)
       obtain ⟨a',f',now,unchanged⟩ := lower.repair ((le_max_left ..).trans large) (small.trans (min_le_left ..))
         G H a f prev shrinks host keep down (fun j small S hs kept=>by
           simpa only [below_eq S ((mem_partite.mp hs).1.le.trans small)] using live j (by omega) S hs kept)
@@ -145,7 +149,7 @@ theorem lower_service (q r k : ℕ) (below : k<r) (rq : r<q) :
         refine (old.rows S oldBad).rebase rank (fun T sub small=>?_) ?_
         · have ht : T∈partite q n T.card := mem_partite.mpr ⟨rfl,card_image_of_injOn ((physical_typed rank).2.mono sub)⟩
           exact (unchanged T.card small T ht (down S kept T sub)).1
-        · simpa only [assignRank,if_pos (mem_partite.mp rank).1,if_neg bad] using live (k+1) le_rfl S rank kept
+        · simpa only [assignRank,ite_eq_left (mem_partite.mp rank).1,ite_eq_right bad] using live (k+1) le_rfl S rank kept
       obtain ⟨v',g',rank,same⟩ := fill ((le_max_right ..).trans large) (small.trans (min_le_right ..)) H host a' f' now seed
         (filter_subset ..) v g stillOk (fun T small=>
           (Nat.cast_le.mpr (variableDegree_mono univ (k+1) (fun _ hs=>wasBad _ hs) (fun S=>v S) g T)).trans (old.budget T small))
@@ -153,13 +157,13 @@ theorem lower_service (q r k : ℕ) (below : k<r) (rq : r<q) :
       intro j sz S hs kept
       obtain less|eq := lt_or_eq_of_le sz
       · have small : S.card≠k+1 := by rw [(mem_partite.mp hs).1];omega
-        simpa only [assignRank,assignFresh,if_neg small] using unchanged j (by omega) S hs kept
+        simpa only [assignRank,assignFresh,ite_eq_right small] using unchanged j (by omega) S hs kept
       subst j
       have size := (mem_partite.mp hs).1
       by_cases inH : S∈H
       · simp [assignRank,assignFresh,size,inH,shrinks inH]
       · have inSeed : S∈seed := mem_filter.mpr ⟨mem_filter.mpr ⟨hs,inH⟩,kept⟩
-        simpa only [assignRank,assignFresh,if_pos size,if_neg inH,if_neg (mem_filter.mp (wasBad S inSeed)).2] using same S inSeed
+        simpa only [assignRank,assignFresh,ite_eq_left size,ite_eq_right inH,ite_eq_right (mem_filter.mp (wasBad S inSeed)).2] using same S inSeed
 
 /-- A record is retained when every lower-row support in its dependency set
 avoids this batch of explicitly dropped physical sets. -/

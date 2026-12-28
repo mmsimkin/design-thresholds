@@ -1,4 +1,8 @@
-import DesignThresholds.ConditionalTests
+module
+
+public import DesignThresholds.ConditionalTests
+
+@[expose] public section
 
 /-! Inclusion moments after revealing a complete set of core indicators. -/
 noncomputable section

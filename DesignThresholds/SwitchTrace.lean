@@ -1,5 +1,9 @@
-import DesignThresholds.SwitchMachine
-import DesignThresholds.TicketWitnesses
+module
+
+public import DesignThresholds.SwitchMachine
+public import DesignThresholds.TicketWitnesses
+
+@[expose] public section
 
 /-! Provenance of every actual successful visit and its sampled arms, including
 the last visit when a closure refuses a batch. -/
@@ -17,7 +21,7 @@ local notation "D" => (Snapshot.Control.Policy.machine (policy e close) large po
 
 theorem post_bounds (s : e.History) (out : Option (Visit q A n)) :
     let t := postHistory e s out
-    t.visits.length≤s.visits.length+1 ∧ s.used⊆t.used ∧ s.lost⊆t.lost := by
+    t.visits.length ≤ s.visits.length+1 ∧ s.used⊆t.used ∧ s.lost⊆t.lost := by
   cases out with
   | none => exact ⟨Nat.le_succ _,Subset.rfl,Subset.rfl⟩
   | some v =>
@@ -28,7 +32,7 @@ theorem post_bounds (s : e.History) (out : Option (Visit q A n)) :
 
 structure Trace (st : State) : Prop where
   aligned : st.context.1.visits=st.visits
-  length : st.visits.length≤st.book.log.attempts.card
+  length : st.visits.length ≤ st.book.log.attempts.card
   mask : ∀ v∈st.visits,v.faces (h+1)⊆Mask.vertices e.full e.color
 
 theorem trace_start (snap : Snapshot p original Y blocks ε) (g : G) (hp : 0≤ε) (mp : 0<M) :
@@ -86,8 +90,8 @@ theorem trace_run (L j : ℕ) (st : State) (u : Site n→ℕ) (H : e.Bits) (old 
     apply ih _ _ _ 
     by_cases live : (D).enabled M st u
     · change Trace e ((E.advance (st,u) F).1)
-      simpa only [E,ArmLists.Installation.exposure,if_pos live] using trace_step e close large pos small scale st u L F old
-    · have unchanged : next=(st,u) := by dsimp only [next,E,ArmLists.Installation.exposure]; rw [if_neg live]
+      simpa only [E,ArmLists.Installation.exposure,ite_eq_left live] using trace_step e close large pos small scale st u L F old
+    · have unchanged : next=(st,u) := by dsimp only [next,E,ArmLists.Installation.exposure]; rw [ite_eq_right live]
       exact (congrArg Prod.fst unchanged).symm ▸ old
 
 theorem Trace.used {st : State} (old : Trace e st) :

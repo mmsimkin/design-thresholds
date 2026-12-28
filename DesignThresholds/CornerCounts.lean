@@ -1,6 +1,10 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Counting candidate corners of full difference boxes on a product of
 finite parts. All counts concern individual capacity units, including
@@ -24,8 +28,10 @@ theorem avoid_size (v : ι→V) : (avoid v).card=(m-1)^Fintype.card ι := by
 theorem fiber_size (S : Finset ι) (u : ι→V) :
     (univ.filter (fun v => agrees S v u)).card=m^(Fintype.card ι-S.card) := by
   have eq : univ.filter (fun v => agrees S v u)=Fintype.piFinset (fun i => if i∈S then {u i} else univ) := by
-    ext v
-    simp only [mem_filter,mem_univ,true_and,Fintype.mem_piFinset,agrees]
+    apply Finset.ext
+    intro v
+    rw [Finset.mem_filter, Fintype.mem_piFinset, and_iff_right (mem_univ v)]
+    unfold agrees
     constructor
     · intro same i
       by_cases hi : i∈S <;> simp [hi,same]

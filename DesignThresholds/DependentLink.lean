@@ -1,4 +1,8 @@
-import DesignThresholds.DependentExposure
+module
+
+public import DesignThresholds.DependentExposure
+
+@[expose] public section
 
 /-! In a residual link, previously exposed lifts are deterministic zeros.
 Their values remain fixed on every further link fibre. -/

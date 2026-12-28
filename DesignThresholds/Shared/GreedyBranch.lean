@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.GreedyStop
-import DesignThresholds.Shared.GreedyBootstrap
+module
+
+public import DesignThresholds.Shared.GreedyStop
+public import DesignThresholds.Shared.GreedyBootstrap
+
+@[expose] public section
 
 /-! Degree tracking gives the branching counts used to enumerate greedy matchings. -/
 namespace DesignThresholds.Shared.Greedy
@@ -16,7 +20,7 @@ theorem horizon_of_mem {host : Finset E} {l : List E} {u : ℕ}
     simp [eq]
   | succ u ih =>
     by_cases live : host.Nonempty
-    · rw [histories, if_pos live] at hl
+    · rw [histories, ite_eq_left live] at hl
       obtain ⟨e, _, hm⟩ := Finset.mem_biUnion.mp hl
       obtain ⟨l', hmem, rfl⟩ := Finset.mem_image.mp hm
       obtain ⟨hle, hstop⟩ := ih hmem

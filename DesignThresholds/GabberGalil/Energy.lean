@@ -1,7 +1,11 @@
+module
+
 /-
 Copyright (c) 2026 Edward Lockhart, Samuel Schlesinger. All rights reserved.
 Released under Apache 2.0 license. See vendor/cslib-frontier/LICENSE.
 Authors: Edward Lockhart, Samuel Schlesinger
+
+Modified for Lean 4.37.1 to use the module system and current Mathlib.
 
 Modified for the Lean 4.28 port from cslib-frontier revision
 f94cbdcf742ad773666384ac98f30f0ee19763e7. Source: GabberGalil.lean, retaining its torus estimate and complex quadratic-form bound.
@@ -9,7 +13,9 @@ The oriented neighbor is defined directly, and the final Poincaré inequality is
 derived by summing squared differences. This avoids a separate spectral graph API.
 -/
 
-import DesignThresholds.GabberGalil.DFT
+public import DesignThresholds.GabberGalil.DFT
+
+@[expose] public section
 
 namespace Cslib.RotationMap
 

@@ -1,8 +1,12 @@
-import DesignThresholds.RankOnePrices
-import DesignThresholds.RankOneRun
-import DesignThresholds.RankOneCertificate
-import DesignThresholds.MachineSafety
-import DesignThresholds.ClosedArmTail
+module
+
+public import DesignThresholds.RankOnePrices
+public import DesignThresholds.RankOneRun
+public import DesignThresholds.RankOneCertificate
+public import DesignThresholds.MachineSafety
+public import DesignThresholds.ClosedArmTail
+
+@[expose] public section
 
 /-! A finite rank-one run at the sharp installation scale. On the single
 arm draw all surviving tickets are served. The subpolynomial bundle factor
@@ -89,7 +93,7 @@ theorem run_budget (sw : Pattern q 1 A) {α τ φ θ χ K : ℝ} (ap : 0<α) (tp
   have fcap : (s.ledger.failed.card:ℝ)≤φ*n := by
     rw [count]
     apply (lt_of_not_ge (fun hi => noHit ⟨k,le_rfl,hi⟩)).le.trans
-    simpa only [cardK,Nat.zero_add,Nat.cast_one,pow_one] using cutoff
+    simpa only [cardK,Nat.zero_add,Nat.cast_one,pow_one] using! cutoff
   have tcap := s.ledger.attempt_bound mp budget init fcap rate
   have vis := (Nat.cast_le (α:=ℝ).mpr trace.visits).trans tcap
   have safe := s.safe_from_counts hq vn dn cn slots degreeCap vis smallUsed smallLost

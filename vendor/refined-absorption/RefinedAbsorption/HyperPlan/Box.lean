@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: omit two definitional simplifications already performed by Lean.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import Mathlib
 
@@ -113,7 +114,6 @@ theorem box_sum_eq_zero_of_free {R : Type*} [CommRing R] (h : BoxOK e F ρ) (S :
         exact (mem_bt_flip h hJ hx (fun h' => hxS (h' ▸ hy)) (fun h' => hρS (h' ▸ hy))).1 (hS hy)
       · intro hS y hy
         exact (mem_bt_flip h hJ hx (fun h' => hxS (h' ▸ hy)) (fun h' => hρS (h' ▸ hy))).2 (hS hy)
-    dsimp only
     by_cases hS : S ⊆ bt e ρ J
     · rw [if_pos hS, if_pos (hiff.1 hS)]
       have hcard : (e \ symmDiff J {x}).card + 1 = (e \ J).card ∨
@@ -154,7 +154,6 @@ theorem box_sum_eq_zero_of_free {R : Type*} [CommRing R] (h : BoxOK e F ρ) (S :
       · rw [← h1, pow_succ]; ring
     · rw [if_neg hS, if_neg (fun h' => hS (hiff.2 h'))]; simp
   · intro J hJ hne heq
-    dsimp only at heq
     have : x ∈ J ↔ x ∈ symmDiff J {x} := by rw [heq]
     simp [mem_symmDiff] at this
   · intro J hJ

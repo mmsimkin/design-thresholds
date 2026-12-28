@@ -1,5 +1,9 @@
-import DesignThresholds.StockLoads
-import DesignThresholds.BoxStock
+module
+
+public import DesignThresholds.StockLoads
+public import DesignThresholds.BoxStock
+
+@[expose] public section
 
 /-! Solve one face type while preserving every earlier type. Both the signed
 choice and its projections are taken on the same fixed list of full tuples. -/

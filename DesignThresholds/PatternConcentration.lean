@@ -1,5 +1,9 @@
-import DesignThresholds.BoundedDifferences
-import DesignThresholds.FreshSteps
+module
+
+public import DesignThresholds.BoundedDifferences
+public import DesignThresholds.FreshSteps
+
+@[expose] public section
 
 /-! Exact expectation and simultaneous finite pattern-count estimates in §7. -/
 noncomputable section
@@ -39,12 +43,12 @@ theorem prob_exists_le_sum (Q : Finset E) {p : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 
   apply expect_mono Q hp hp'
   intro H _
   by_cases h : ∃ t ∈ S, A t H
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     obtain ⟨a, ha, good⟩ := h
     have hh := Finset.single_le_sum (s := S) (f := fun t => if A t H then (1:ℝ) else 0)
-      (fun i _ => by dsimp only; split_ifs <;> norm_num) ha
+      (fun i _ => by split_ifs <;> norm_num) ha
     simpa [good] using hh
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact Finset.sum_nonneg (fun _ _ => by split_ifs <;> norm_num)
 
 end Bernoulli

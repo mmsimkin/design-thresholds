@@ -1,4 +1,8 @@
-import DesignThresholds.PivotGeometry
+module
+
+public import DesignThresholds.PivotGeometry
+
+@[expose] public section
 
 /-! The complete chronological load budget for a set which remains clean.
 Small unions are charged to sparse pivots. Large unions are charged only
@@ -13,7 +17,7 @@ def budgetChecks {I : Type*} (large : I→Prop) (cost : I→ℝ) (θ : ℝ) : Li
   | [],_ => True
   | i::L,t => (large i → 0<cost i → t<θ) ∧ budgetChecks large cost θ L (t+cost i)
 
-private theorem capped_sum {I : Type*} (L : List I) (large : I→Prop) (cost : I→ℝ) (t h θ b : ℝ)
+private theorem capped_sum {I : Type*} (L : List I) (large : I→Prop) [DecidablePred large] (cost : I→ℝ) (t h θ b : ℝ)
     (nonneg : ∀ i∈L, 0≤cost i) (step : ∀ i∈L, large i → cost i≤b)
     (below : h≤t) (initial : h≤θ+b) (checks : budgetChecks large cost θ L t) :
     h+(L.map (fun i => if large i then cost i else 0)).sum ≤ θ+b := by
@@ -26,7 +30,7 @@ private theorem capped_sum {I : Type*} (L : List I) (large : I→Prop) (cost : I
     have weak : amount≤cost i := by dsimp [amount]; split_ifs <;> simp_all
     have keep : h+amount≤θ+b := by
       by_cases charged : large i
-      · rw [show amount=cost i from if_pos charged]
+      · rw [show amount=cost i from ite_eq_left charged]
         by_cases pos : 0<cost i
         · exact add_le_add (below.trans (checks.1 charged pos).le) (step i (List.mem_cons_self ..) charged)
         · rwa [show cost i=0 by linarith,add_zero]
@@ -77,7 +81,6 @@ theorem prefix_load {n q r lam : ℕ} (Z : Finset (Fin n)) (L : List (Finset (Fi
       Nat.cast_le.mpr (large_batch _ (cap S h) S Z (fixed S h) more.le))
     le_rfl (by positivity) tests
   rw [zero_add,←List.sum_toFinset _ nodup] at heavy
-  simp only at heavy
   rw [←sum_filter (fun S => r<(S∪Z).card) (fun S => (degree (A S) Z:ℝ))] at heavy
   have split := sum_filter_add_sum_filter_not L.toFinset (fun S => (S∪Z).card≤r) (fun S => (degree (A S) Z:ℝ))
   simp only [not_le] at split

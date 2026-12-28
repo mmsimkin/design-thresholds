@@ -1,6 +1,10 @@
-import DesignThresholds.VariableBernoulli
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import DesignThresholds.VariableBernoulli
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-! Exponential tails under independent thinning with coordinate-specific retention rates. -/
 noncomputable section
@@ -165,7 +169,7 @@ theorem exists_simultaneous {I : Type*} (Q : Finset E) {w : E → ℝ}
   have h := expect_mono Q lo hi (X := fun _ => 1) (Y := fun H => ∑ i ∈ tests, A i H) (by
     intro H hH
     obtain ⟨i,hi',h⟩ := bad H hH
-    have one : A i H = 1 := if_pos h
+    have one : A i H = 1 := ite_eq_left h
     rw [← one]
     exact Finset.single_le_sum (f := fun j => A j H) (fun j _ => by dsimp [A]; split <;> norm_num) hi')
   rw [expect_const] at h

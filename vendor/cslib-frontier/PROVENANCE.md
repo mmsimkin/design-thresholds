@@ -1,6 +1,8 @@
 # Gabber–Galil proof provenance
 
-The Lean modules in `DesignThresholds/GabberGalil` adapt the Apache-2.0 proofs at commit `f94cbdcf742ad773666384ac98f30f0ee19763e7` of [cslib-community/cslib-frontier](https://github.com/cslib-community/cslib-frontier/tree/f94cbdcf742ad773666384ac98f30f0ee19763e7). The upstream toolchain is Lean 4.37.0. The local proofs compile with the project's existing Lean and Mathlib 4.28.0. Each adapted module retains its upstream copyright and contributor credits. The upstream license and notice are included in this directory.
+The Lean modules in `DesignThresholds/GabberGalil` adapt the Apache-2.0 proofs at commit `f94cbdcf742ad773666384ac98f30f0ee19763e7` of [cslib-community/cslib-frontier](https://github.com/cslib-community/cslib-frontier/tree/f94cbdcf742ad773666384ac98f30f0ee19763e7). The upstream toolchain is Lean 4.37.0. Each adapted module retains its upstream copyright and contributor credits. This directory includes the upstream [license](LICENSE) and [notice](NOTICE).
+
+The [earlier DesignThresholds revision](https://github.com/mmsimkin/design-thresholds/tree/dccb2dd7f1af21475c385099757abf8ca9fa4429/DesignThresholds/GabberGalil) ported selected proofs to Lean and Mathlib 4.28.0. The update to 4.37.1 keeps these adaptations and puts `Fourier`, `DFT` and `Energy` in Lean's module system with public imports and exposed public sections. Their headers record both stages of the port.
 
 The source paths below are relative to `CslibFrontier/Foundations/`. The hashes identify the original, unmodified files.
 

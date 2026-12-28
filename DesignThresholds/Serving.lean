@@ -1,5 +1,9 @@
-import DesignThresholds.SharedResidual
-import DesignThresholds.Shared.UniformService
+module
+
+public import DesignThresholds.SharedResidual
+public import DesignThresholds.Shared.UniformService
+
+@[expose] public section
 
 /-! Proposition 7. One sample supplies the residual and serves all adaptive requests. -/
 noncomputable section

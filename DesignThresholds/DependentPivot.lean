@@ -1,5 +1,9 @@
-import DesignThresholds.DependentPast
-import DesignThresholds.PartitePivotSample
+module
+
+public import DesignThresholds.DependentPast
+public import DesignThresholds.PartitePivotSample
+
+@[expose] public section
 
 /-! At a fixed revealed value, all positive-weight outcomes have the same
 old losses. An unassigned lower-rank auxiliary bit is unusable in any cover. -/

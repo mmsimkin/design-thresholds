@@ -1,5 +1,11 @@
-import DesignThresholds.TicketGenerations
-import DesignThresholds.Cascade
+module
+
+public import DesignThresholds.TicketGenerations
+public import DesignThresholds.Cascade
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Installation attempts and their immutable historical switch witnesses. -/
 noncomputable section

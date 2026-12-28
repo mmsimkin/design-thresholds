@@ -1,5 +1,9 @@
-import DesignThresholds.ArmLists
-import DesignThresholds.PivotSample
+module
+
+public import DesignThresholds.ArmLists
+public import DesignThresholds.PivotSample
+
+@[expose] public section
 
 /-! The physical array of arm lists. A bit is indexed by its trial number,
 its root and physical block, and the per-root bundle number. -/
@@ -20,7 +24,8 @@ def batch (cursor : I → ℕ) (Q : Finset (I × B)) (L : ℕ) : Finset (Bit I B
 
 theorem mem_batch {cursor : I → ℕ} {Q : Finset (I × B)} {L l k : ℕ} {e : I × B} :
     (l,e,k) ∈ batch cursor Q L ↔ l < L ∧ e ∈ Q ∧ k = cursor e.1 := by
-  simp [batch,stamp,Finset.mem_map,Prod.ext_iff,eq_comm]
+  have act (a : ℕ) (x : I × B) : stamp cursor a x = (a,x,cursor x.1) := rfl
+  simp [batch,act,Finset.mem_map,Prod.ext_iff,eq_comm]
 
 /-- The exact local product on L distinct rows. The same test may inspect
 the complete restriction of each row, using its own local physical indices. -/
@@ -137,7 +142,7 @@ theorem winner_failure (cursor : I → ℕ) (A : Finset X) (code : X → Finset 
     · intro h e he
       obtain ⟨f,hf,rfl⟩ := Finset.mem_map.mp he
       exact (Finset.mem_filter.mp (h hf)).2
-  rw [Bernoulli.prob_congr p (fun H _ => eq H),batch_failure,mul_comm (-c),Real.exp_nat_mul]
+  rw [Bernoulli.prob_congr p (fun H _ => eq H),batch_failure,mul_comm (-c),Real.exp_natCast_mul]
   apply pow_le_pow_left₀ _ _
   · exact Finset.sum_nonneg fun H _ => weight_nonneg hp hp'
   · rw [show prob Q p bad = 1-prob Q p (fun H => ∃ x ∈ A, code x ⊆ H) from prob_not ..]

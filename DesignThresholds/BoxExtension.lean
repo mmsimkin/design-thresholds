@@ -1,4 +1,8 @@
-import DesignThresholds.CornerCounts
+module
+
+public import DesignThresholds.CornerCounts
+
+@[expose] public section
 
 /-! Common extensions of finite lists of boxes. A single tuple is assigned to
 all corners of a box. Fiber counting and averaging keep every prescribed

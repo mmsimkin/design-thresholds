@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteInitialState
+module
+
+public import DesignThresholds.PartiteInitialState
+
+@[expose] public section
 
 /-! Exact dependency tests after a batch of deletions and retirements.
 Surviving block sites remain admissible and all rows of their piece are pinned. -/
@@ -56,7 +60,7 @@ theorem kept_piece (drops retired : Finset (Physical q n)) (J : CopiesMap q n)
     simp [fragment,inX,nx]
   · have noX : S∉X := fun hx=>disjoint_left.mp s.geo.disjoint (s.inside hx) inY
     have ks : S∈s.keepY drops retired := mem_filter.mpr ⟨inY,fun T sub=>sparedQ T (sub.trans (mem_powersetCard.mp hs).1),fun e he=>safe e
-      (mem_union_left _ (mem_biUnion.mpr ⟨S,hs,by simpa only [fragment,if_neg noX,if_pos inY] using he⟩))⟩
+      (mem_union_left _ (mem_biUnion.mpr ⟨S,hs,by simpa only [fragment,ite_eq_right noX,ite_eq_left inY] using he⟩))⟩
     have nx : S∉nextX X drops retired := fun mem=>noX (mem_filter.mp mem).1
     simp [fragment,nx,noX,inY,same S ks]
 

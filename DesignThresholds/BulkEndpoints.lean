@@ -1,5 +1,9 @@
-import DesignThresholds.BulkExceptional
-import Mathlib.Combinatorics.Pigeonhole
+module
+
+public import DesignThresholds.BulkExceptional
+public import Mathlib.Combinatorics.Pigeonhole
+
+@[expose] public section
 
 /-! A witness copy and the kind of degree failure may depend on the sample.
 The finite union over both choices costs at most (3λ)^k for k distinct faces. -/
@@ -81,7 +85,7 @@ theorem endpoints_cylinder (J : Finset E) (allowed : ∀ i, Finset (Ω i))
     change (Fintype.piFinset choices).card ≤ _
     rw [Fintype.card_piFinset]
     calc (∏ j : ends, (choices j).card) ≤ ∏ _j : ends, 3*lam := by
-           apply Finset.prod_le_prod' (fun j _ => ?_)
+           apply Finset.prod_le_prod (fun j _ => ?_)
            simpa [choices,Nat.mul_comm] using Nat.mul_le_mul_left 3 (cap _ j.property)
          _ = _ := by simp
   have tnon : 0 ≤ T := mul_nonneg (Finset.prod_nonneg fun i _ => Finset.sum_nonneg fun o _ => L.nonneg i o) (Real.exp_pos _).le

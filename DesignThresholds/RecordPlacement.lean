@@ -1,5 +1,9 @@
-import DesignThresholds.ProjectionRecords
-import DesignThresholds.PlacementBounds
+module
+
+public import DesignThresholds.ProjectionRecords
+public import DesignThresholds.PlacementBounds
+
+@[expose] public section
 
 /-! Injective physical relabelling of the bounded signed ordinary filling in §4. -/
 noncomputable section
@@ -40,7 +44,7 @@ private theorem image_preimage {U : Finset V} {B : Finset W} {f : V → W} (sub 
 omit [DecidableEq V] in
 theorem relabel_image {U B : Finset V} (f : V → W) (z : Weights V) (inj : Set.InjOn f U) (sub : B⊆U) :
     relabel U f z (B.image f)=z B := by
-  rw [relabel,if_pos (Finset.image_subset_image sub),preimage_image inj sub]
+  rw [relabel,ite_eq_left (Finset.image_subset_image sub),preimage_image inj sub]
 
 omit [DecidableEq V] in
 private theorem localSubset {U I J : Finset V} {f : V → W} (inj : Set.InjOn f U)
@@ -145,21 +149,21 @@ def relocate (W₀ : Finset V) (σ : ↥W₀→V) (x : V) : V :=
 
 theorem relocate_old {O W₀ : Finset V} (separate : Disjoint O W₀) (σ : ↥W₀→V) :
     ∀ o∈O, relocate W₀ σ o=o := fun _ ho =>
-  dif_neg (fun hw => Finset.disjoint_left.mp separate ho hw)
+  dite_eq_right (fun hw => Finset.disjoint_left.mp separate ho hw)
 
 theorem relocate_inj {O W₀ : Finset V} (σ : ↥W₀→V) (inj : Function.Injective σ)
     (off : ∀ i, σ i∉O) :
     Set.InjOn (relocate W₀ σ) (↑(O∪W₀ : Finset V) : Set V) := by
   intro x hx y hy eq
   by_cases a : x∈W₀ <;> by_cases b : y∈W₀
-  · exact congrArg Subtype.val (inj (by simpa only [relocate,dif_pos a,dif_pos b] using eq))
+  · exact congrArg Subtype.val (inj (by simpa only [relocate,dite_eq_left a,dite_eq_left b] using eq))
   · have old := (Finset.mem_union.mp hy).resolve_right b
-    rw [relocate,dif_pos a,relocate,dif_neg b] at eq
+    rw [relocate,dite_eq_left a,relocate,dite_eq_right b] at eq
     exact (off ⟨x,a⟩ (eq ▸ old)).elim
   · have old := (Finset.mem_union.mp hx).resolve_right a
-    rw [relocate,dif_neg a,relocate,dif_pos b] at eq
+    rw [relocate,dite_eq_right a,relocate,dite_eq_left b] at eq
     exact (off ⟨y,b⟩ (eq ▸ old)).elim
-  · simpa only [relocate,dif_neg a,dif_neg b] using eq
+  · simpa only [relocate,dite_eq_right a,dite_eq_right b] using eq
 
 theorem realize_namedSupport {O W₀ B : Finset V} (sep : Disjoint O W₀) (σ : ↥W₀→V) (sub : B⊆O∪W₀) :
     Replacement.realize σ (namedSupport O W₀ B) = B.image (relocate W₀ σ) := by
@@ -177,7 +181,7 @@ theorem realize_namedSupport {O W₀ B : Finset V} (sep : Disjoint O W₀) (σ :
     by_cases w : i∈W₀
     · apply Finset.mem_union_right
       exact Finset.mem_image.mpr ⟨⟨i,w⟩,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi⟩,by simp [relocate,w]⟩
-    · exact Finset.mem_union_left _ (by simpa only [relocate,dif_neg w] using
+    · exact Finset.mem_union_left _ (by simpa only [namedSupport,relocate,dite_eq_right w] using
         (Finset.mem_inter.mpr ⟨hi,(Finset.mem_union.mp (sub hi)).resolve_right w⟩))
 /-- Turn the injective assignment supplied by physical placement directly
 into a new signed record. The previously placed arrays P are kept fixed.
@@ -229,7 +233,7 @@ theorem placed_record_exact [DecidableEq A] (U O W₀ : Finset V) (S : Finset A)
   obtain ⟨b,hb,rfl⟩ := Finset.mem_image.mp (powerset_relabel one _ ▸ rankB)
   have valid : b.image f∈(O∪W₀.image f).powersetCard (k+1) := fD ▸ rankB
   have small := (Finset.mem_powersetCard.mp hb).1
-  exact ⟨b,hb,by simp only [v,trim,if_pos valid,moved,relabel_image f z one small],
+  exact ⟨b,hb,by simp only [v,trim,ite_eq_left valid,moved,relabel_image f z one small],
     (realize_namedSupport sep σ small).symm⟩
 
 /-- A relocated filling serving the unchanged lower-level records. -/

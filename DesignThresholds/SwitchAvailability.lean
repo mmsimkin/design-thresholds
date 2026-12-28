@@ -1,5 +1,9 @@
-import DesignThresholds.SwitchPlacement
-import Mathlib.Data.Finset.Sum
+module
+
+public import DesignThresholds.SwitchPlacement
+public import Mathlib.Data.Finset.Sum
+
+@[expose] public section
 
 /-! Available physical switch placements under the two persistent §6 records. -/
 noncomputable section

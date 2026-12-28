@@ -1,4 +1,8 @@
-import DesignThresholds.SparseLaw
+module
+
+public import DesignThresholds.SparseLaw
+
+@[expose] public section
 /-! Rank induction for the private link lists and their shared physical pool. -/
 noncomputable section
 namespace DesignThresholds.PartiteList

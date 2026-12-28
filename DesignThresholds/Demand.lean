@@ -1,5 +1,9 @@
-import DesignThresholds.Robust
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+module
+
+public import DesignThresholds.Robust
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+
+@[expose] public section
 
 /-! Removing a packing of physical blocks preserves ordinary divisibility and partite balance. -/
 namespace DesignThresholds.Robust

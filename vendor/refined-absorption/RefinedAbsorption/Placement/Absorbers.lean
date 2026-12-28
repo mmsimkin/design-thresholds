@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: apply the inverse law of the enumeration explicitly.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.Placement.Lemma52
 public import RefinedAbsorption.Absorber17.Library
@@ -76,7 +77,8 @@ theorem exists_rootedTemplate {q r : ℕ} (hr : 1 ≤ r) (hrq : r < q) (c : ℕ)
   let ψ : Fin k ↪ V := ⟨fun i => (T.equivFin.symm i).1, fun i j h =>
     T.equivFin.symm.injective (Subtype.val_injective h)⟩
   have hψT : ∀ i, ψ i ∈ T := fun i => (T.equivFin.symm i).2
-  have hrange : ∀ x ∈ T, ∃ i, ψ i = x := fun x hx => ⟨T.equivFin ⟨x, hx⟩, by simp [ψ]⟩
+  have hrange : ∀ x ∈ T, ∃ i, ψ i = x := fun x hx => ⟨T.equivFin ⟨x, hx⟩,
+    congrArg Subtype.val (T.equivFin.symm_apply_apply ⟨x, hx⟩)⟩
   have hpre : ∀ e ∈ L, (e.preimage ψ ψ.injective.injOn).map ψ = e := by
     intro e he
     ext x

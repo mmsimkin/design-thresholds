@@ -1,5 +1,9 @@
-import DesignThresholds.SwitchOverload
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import DesignThresholds.SwitchOverload
+public import Mathlib.Data.Nat.Choose.Bounds
+
+@[expose] public section
 
 /-! A single overload predicate for all ranks admitted by the ordinary
 closing rule. Its coefficient precedes the small request density ν. -/

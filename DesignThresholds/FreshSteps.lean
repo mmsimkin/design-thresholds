@@ -1,4 +1,8 @@
-import DesignThresholds.Monotone
+module
+
+public import DesignThresholds.Monotone
+
+@[expose] public section
 
 /-! History-dependent failures with fresh Bernoulli coordinates at each step.
 The exponential moment of the number of failures gives an alternative to applying

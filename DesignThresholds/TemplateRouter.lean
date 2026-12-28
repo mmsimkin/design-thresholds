@@ -1,4 +1,8 @@
-import DesignThresholds.ArcLoads
+module
+
+public import DesignThresholds.ArcLoads
+
+@[expose] public section
 
 /-! A reusable router at one underlying physical face. The same candidate
 partners serve every choice of equally numerous surviving terminals. -/

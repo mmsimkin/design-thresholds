@@ -1,4 +1,8 @@
-import DesignThresholds.ListPartitions
+module
+
+public import DesignThresholds.ListPartitions
+
+@[expose] public section
 
 /-! Each possible piece is balanced. The block choices contribute a signed
 whole boundary, and the pair choices contribute opposite copies of the

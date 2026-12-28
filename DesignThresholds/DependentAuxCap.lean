@@ -1,5 +1,11 @@
-import DesignThresholds.DependentAvailability
-import DesignThresholds.BulkScale
+module
+
+public import DesignThresholds.DependentAvailability
+public import DesignThresholds.BulkScale
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! The forbidden repair list consists of the ineligible physical rows and
 the independent auxiliary rows. The latter cost only logarithmically many

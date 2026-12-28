@@ -1,5 +1,9 @@
-import Mathlib.Data.Finset.Union
-import Mathlib.Data.Finset.SDiff
+module
+
+public import Mathlib.Data.Finset.Union
+public import Mathlib.Data.Finset.SDiff
+
+@[expose] public section
 
 /-!
 The last deterministic step of Lemma 6 in §5. Edges are indexed, so their identities

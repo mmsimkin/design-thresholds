@@ -1,8 +1,12 @@
-import DesignThresholds.RankOneBudget
-import DesignThresholds.RankOneTerminal
-import DesignThresholds.PartiteCommonMask
-import DesignThresholds.PartiteInstallationRate
-import DesignThresholds.Switch
+module
+
+public import DesignThresholds.RankOneBudget
+public import DesignThresholds.RankOneTerminal
+public import DesignThresholds.PartiteCommonMask
+public import DesignThresholds.PartiteInstallationRate
+public import DesignThresholds.Switch
+
+@[expose] public section
 
 /-! The rank-one partite installation on a common annotated draw.
 All source pools, service constants and retirement budgets are chosen

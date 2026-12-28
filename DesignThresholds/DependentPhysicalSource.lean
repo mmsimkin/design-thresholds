@@ -1,5 +1,9 @@
-import DesignThresholds.DependentReadiness
-import DesignThresholds.DependentAuxCap
+module
+
+public import DesignThresholds.DependentReadiness
+public import DesignThresholds.DependentAuxCap
+
+@[expose] public section
 
 /-! Pullback of the untouched physical sample and counts of its permitted
 repair blocks after all exclusions. -/

@@ -1,5 +1,9 @@
-import DesignThresholds.PreparedInput
-import DesignThresholds.UpperSampleBudget
+module
+
+public import DesignThresholds.PreparedInput
+public import DesignThresholds.UpperSampleBudget
+
+@[expose] public section
 
 /-! Removing the four physical tags in the ordinary preparation-to-threshold
 reduction. -/
@@ -84,9 +88,9 @@ theorem installed_comparison_on {I R X S B : Type*} [DecidableEq I] [DecidableEq
   have per (H : Finset (R×B)) (F : Finset (Bit I B)) :
       primary H F≤(if ¬prepared (allInstalled H F) then 1 else 0)+e₂ := by
     by_cases ok : prepared (allInstalled H F)
-    · rw [if_neg (not_not_intro ok),zero_add]
+    · rw [ite_eq_right (not_not_intro ok),zero_add]
       exact finish _ ok
-    · rw [if_pos ok]
+    · rw [ite_eq_left ok]
       apply le_trans _ (le_add_of_nonneg_right eb)
       change Bernoulli.expect blocks pMain _≤1
       rw [←Bernoulli.expect_const blocks pMain 1]

@@ -1,7 +1,11 @@
-import DesignThresholds.MaskCounts
-import DesignThresholds.RootedRate
-import DesignThresholds.BulkExtensions
-import DesignThresholds.LowerTail
+module
+
+public import DesignThresholds.MaskCounts
+public import DesignThresholds.RootedRate
+public import DesignThresholds.BulkExtensions
+public import DesignThresholds.LowerTail
+
+@[expose] public section
 
 /-! Uniform concentration for the common coloured mask, including the
 rainbow degree through a specified face with a specified colour. -/

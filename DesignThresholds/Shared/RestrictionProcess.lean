@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.FreshRestriction
-import DesignThresholds.FreshSteps
+module
+
+public import DesignThresholds.Shared.FreshRestriction
+public import DesignThresholds.FreshSteps
+
+@[expose] public section
 
 /-! Iteration of the §5 word restriction. Each step sees only the bits in its slot.
 The evolving state carries a legal run and a nonempty family. -/
@@ -76,7 +80,7 @@ def Rates.error (b : Rates) := max (b.h * (1 + Real.exp 1 * b.h) * Real.exp (-b.
 def Rates.goodFactor (b : Rates) := 1-2/b.h
 def Rates.floorFactor (b : Rates) := min 1 (b.Λ/b.degree)
 
-private theorem successor (b : Rates) (s : F.State) (i : I) (hi : i ∈ F.slots)
+theorem successor (b : Rates) (s : F.State) (i : I) (hi : i ∈ F.slots)
     (fresh : i ∉ s.processed) (degree : (F.pool i).card ≤ b.degree) :
     ∃ next : Finset E → F.State,
       (∀ H, (next H).processed = insert i s.processed ∧
@@ -142,11 +146,11 @@ private theorem trial_estimates (b : Rates) (i : I) (degree : (F.pool i).card �
   · obtain ⟨floor, tail⟩ := (F.successor b s i hi.1 hi.2 degree).choose_spec
     exact ⟨fun H => by simpa [trial, hi] using (floor H).2.2,
       by simpa [trial, hi] using tail⟩
-  · simp only [trial, dif_neg hi, sub_self, mul_zero]
+  · simp only [trial, dite_eq_right hi, sub_self, mul_zero]
     refine ⟨fun _ => (mul_le_of_le_one_left (F.mass_pos b.hΛ s).le (min_le_left _ _)), ?_⟩
     have hn : ¬ 2 * F.mass b.Λ s ≤ 0 := not_le.mpr (mul_pos (by norm_num) (F.mass_pos b.hΛ s))
     rw [← expect_indicator]
-    simp only [if_neg hn, expect_const]
+    simp only [ite_eq_right hn, expect_const]
     exact (by positivity : (0:ℝ) ≤ 16/b.h^4).trans (le_max_right _ _)
 
 /-- The endpoint after repeatedly using the current sample restriction. -/
@@ -165,7 +169,7 @@ private theorem trial_geometry (b : Rates) (i : I) (hi : i ∈ F.slots)
   classical
   by_cases fresh : i ∉ s.processed
   · have good := (F.successor b s i hi fresh degree).choose_spec.1 (H ∩ F.pool i)
-    simp only [trial, dif_pos (And.intro hi fresh)]
+    simp only [trial, dite_eq_left (And.intro hi fresh)]
     refine ⟨good.1, ?_⟩
     rw [good.2.1, good.1, prior]
     ext x
@@ -184,7 +188,7 @@ private theorem geometry (b : Rates) (degree : ∀ i, (F.pool i).card ≤ b.degr
     last.processed = order.toFinset ∪ s.processed ∧
       last.retained = H.filter (fun e => F.slot e ∈ last.processed) := by
   induction order generalizing s with
-  | nil => simp [finish, prior]
+  | nil => exact ⟨by simp [finish], prior⟩
   | cons i rest ih =>
     have front := F.trial_geometry b i (inside _ List.mem_cons_self) (degree i) s H host prior
     have last := ih (fun j hj => inside _ (List.mem_cons_of_mem _ hj)) _ front.2
@@ -236,12 +240,12 @@ private theorem mass_product (b : Rates) (degree : ∀ i, (F.pool i).card ≤ b.
     let bad := if t.fails s part then 1 else 0
     have score : F.mass b.Λ s * b.goodFactor * b.floorFactor^bad ≤ F.mass b.Λ s' := by
       by_cases fail : t.fails s part
-      · simp only [bad, if_pos fail, pow_one]
+      · simp only [bad, ite_eq_left fail, pow_one]
         apply le_trans _ ((F.trial_estimates b i _ s).1 part)
         have ha1 : b.goodFactor ≤ 1 := sub_le_self _ (div_nonneg (by norm_num) hh.le)
         have hw := mul_le_of_le_one_right (F.mass_pos b.hΛ s).le ha1
         linarith only [mul_le_mul_of_nonneg_right hw hf]
-      · simp only [bad, if_neg fail, pow_zero, mul_one]
+      · simp only [bad, ite_eq_right fail, pow_zero, mul_one]
         have gt : b.h * (F.mass b.Λ s - F.mass b.Λ s') < 2 * F.mass b.Λ s := lt_of_not_ge fail
         apply le_of_mul_le_mul_left (a := b.h) _ hh
         have cancel : b.h * b.goodFactor = b.h-2 := by

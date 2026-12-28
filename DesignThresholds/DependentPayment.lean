@@ -1,6 +1,10 @@
-import DesignThresholds.DependentInstalled
-import DesignThresholds.AuxiliaryParameters
-import DesignThresholds.OrdinaryInstallation
+module
+
+public import DesignThresholds.DependentInstalled
+public import DesignThresholds.AuxiliaryParameters
+public import DesignThresholds.OrdinaryInstallation
+
+@[expose] public section
 
 /-! Payment for the physical role, arm, pivot and final bulk samples. -/
 noncomputable section

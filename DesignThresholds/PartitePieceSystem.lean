@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteGround
-import DesignThresholds.PartiteCopyPiece
-import DesignThresholds.PartiteCopyRefill
+module
+
+public import DesignThresholds.PartiteGround
+public import DesignThresholds.PartiteCopyPiece
+public import DesignThresholds.PartiteCopyRefill
+
+@[expose] public section
 
 /-! Physical pieces at the candidates of the static list. Actual available
 reserve faces keep their identity rows and every other face uses its private
@@ -51,7 +55,7 @@ theorem physical_piece {P z : RecordMap q n} {G : Set (Physical q n)} {ban X Y :
       (∀I⊆S.image Prod.fst,I.card<h+1 → marginal I (v S)=P (restrict I S)) ∧
       (fun e=>indicator (fragment X Y J S) e-v S e)∈balancedGroup q (h+1) n := by
     by_cases inX : S∈X
-    · simp only [fragment,v,if_pos inX,card_singleton,singleton_subset_iff,mem_singleton,forall_eq,delta_support]
+    · simp only [fragment,v,ite_eq_left inX,card_singleton,singleton_subset_iff,mem_singleton,forall_eq,delta_support]
       refine ⟨le_max_left ..,xRank inX,good S inX,physical_typed (xRank inX),?_,?_⟩
       · intro I sub small
         rw [delta_marginal]
@@ -61,7 +65,7 @@ theorem physical_piece {P z : RecordMap q n} {G : Set (Physical q n)} {ban X Y :
         funext e;by_cases eq : e=S <;> simp [indicator,delta,eq]
     · have inY := (mem_union.mp (edges hs)).resolve_left inX
       have row := st.records S inY
-      simp only [fragment,v,if_neg inX,if_pos inY]
+      simp only [fragment,v,ite_eq_right inX,ite_eq_left inY]
       refine ⟨row.short.trans (le_max_right ..),row.rank,fun e he=>(row.safe e he).1,row.typed,?_,row.balance⟩
       intro I sub small
       apply row.marginal_eq I sub

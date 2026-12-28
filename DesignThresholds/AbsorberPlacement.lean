@@ -1,5 +1,9 @@
-import DesignThresholds.PhysicalCopyStage
-import DesignThresholds.CompactRooted
+module
+
+public import DesignThresholds.PhysicalCopyStage
+public import DesignThresholds.CompactRooted
+
+@[expose] public section
 
 /-! The second sparse physical placement in the ordinary template. Each
 absorber is charged to a simple physical copy face of its abstract candidate. -/
@@ -34,7 +38,7 @@ private theorem copy_degree {n r : ℕ} (D : Finset (Site n)) (J : Site n→Fins
   apply congrArg Nat.cast
   rw [← Finset.sum_subset rankD (fun S _ no => by simp [copyRows,no,signedDegree])]
   have eq (S) (hs:S∈D) : signedDegree Finset.univ r (copyRows D J S) C=degree (J S) C := by
-    rw [copyRows,if_pos hs,signed_indicator _ (rank S hs)]
+    rw [copyRows,ite_eq_left hs,signed_indicator _ (rank S hs)]
   rw [Finset.sum_congr rfl eq]
   unfold degree
   rw [Finset.filter_biUnion,Finset.card_biUnion]
@@ -110,7 +114,7 @@ theorem refill_absorbers {n q h w b N faceCap n₀ : ℕ} {X Y forbidden : Finse
   let O := oldPiece (h+1) J
   let pat := extraPattern live J compact
   let parents := copyRows D J
-  have same (t) (ht:t∈live) : pat t=(compact t ht).pattern := dif_pos ht
+  have same (t) (ht:t∈live) : pat t=(compact t ht).pattern := dite_eq_left ht
   have cap (t) (ht:t∈live) : (pat t).card≤b := (same t ht) ▸ (compact t ht).pattern_bound
   have rankR (S) (hs:S∈D) : J S⊆ordinary n (h+1) := fun f hf => mem_ordinary.mpr (sys.allowed S hs f hf).1
   have rankPool : pool⊆ordinary n (h+1) := by
@@ -173,9 +177,9 @@ theorem refill_absorbers {n q h w b N faceCap n₀ : ℕ} {X Y forbidden : Finse
   have both (t) (ht:t∈live) : IsDecomposition q (h+1) (E t) (inactive t) ∧
       IsDecomposition q (h+1) (piece (h+1) J t∪E t) (active t) ∧ (inactive t).card≤b ∧ (active t).card≤b := by
     by_cases prev:t∈seed
-    · simpa only [E,inactive,active,if_pos prev,(stable t prev).1] using oldStates t prev
-    · exact ⟨by simpa only [inactive,if_neg prev] using isOff t ht,by simpa only [active,if_neg prev] using isOn t ht,
-        by simpa only [inactive,if_neg prev] using width₀ t ht,by simpa only [active,if_neg prev] using width₁ t ht⟩
+    · simpa only [E,inactive,active,ite_eq_left prev,(stable t prev).1] using oldStates t prev
+    · exact ⟨by simpa only [inactive,ite_eq_right prev] using isOff t ht,by simpa only [active,ite_eq_right prev] using isOn t ht,
+        by simpa only [inactive,ite_eq_right prev] using width₀ t ht,by simpa only [active,ite_eq_right prev] using width₁ t ht⟩
   refine ⟨σ,v,W,inactive,active,stage,⟨fun t ht => (both t ht).1, fun t ht => (both t ht).2.1,
     fun t ht => ⟨Finset.card_image_le.trans (cap t ht),(both t ht).2.2⟩,stage.distinct,?_,?_,sparse⟩,?_⟩
   · intro t ht
@@ -184,6 +188,6 @@ theorem refill_absorbers {n q h w b N faceCap n₀ : ℕ} {X Y forbidden : Finse
     have recd := (stage.records t ht).faces f hf
     exact ⟨recd.1,recd.2.2.1,recd.2.2.2.2⟩
   · intro t ht
-    exact ⟨(stable t ht).1,(stable t ht).2.1,(stable t ht).2.2,if_pos ht,if_pos ht⟩
+    exact ⟨(stable t ht).1,(stable t ht).2.1,(stable t ht).2.2,ite_eq_left ht,ite_eq_left ht⟩
 
 end DesignThresholds.Template.TopPlacement

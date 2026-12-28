@@ -1,4 +1,8 @@
-import DesignThresholds.CapacityUnits
+module
+
+public import DesignThresholds.CapacityUnits
+
+@[expose] public section
 
 /-! Restrict signed list occurrences to any predicate on their underlying
 blocks. Positive and negative occurrences are counted separately. -/

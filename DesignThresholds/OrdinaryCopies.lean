@@ -1,6 +1,10 @@
-import DesignThresholds.TopPlacement
-import DesignThresholds.NamedCopies
-import DesignThresholds.PhysicalHierarchy
+module
+
+public import DesignThresholds.TopPlacement
+public import DesignThresholds.NamedCopies
+public import DesignThresholds.PhysicalHierarchy
+
+@[expose] public section
 
 /-! Simultaneous sparse physical signed copies for the ordinary template. -/
 noncomputable section
@@ -105,7 +109,7 @@ theorem ordinary_top_copies (q h M : ℕ) (rq : h+1≤q) (K R A : ℝ) (hK : 0�
   have rank : root∈ordinary q (h+1) := mem_ordinary.mpr rsz
   let Ids := fun S : Site n => Copies.CopyIds q (h+1) (O S) (W S) (z S)
   let pat := fun S : Site n => if hy:S∈Y then Copies.signedPattern (O S) (W S) (z S) root (sep S hy) rank else ∅
-  have patEq (S) (hy:S∈Y) : pat S=Copies.signedPattern (O S) (W S) (z S) root (sep S hy) rank := dif_pos hy
+  have patEq (S) (hy:S∈Y) : pat S=Copies.signedPattern (O S) (W S) (z S) root (sep S hy) rank := dite_eq_left hy
   have width (S) (hy:S∈Y) : (pat S).card≤w := by
     rw [patEq S hy]
     exact (Copies.signedPattern_bound ..).trans ((Nat.mul_le_mul_right _ (short S hy)).trans (le_max_right ..))
@@ -134,8 +138,8 @@ theorem ordinary_top_copies (q h M : ℕ) (rq : h+1≤q) (K R A : ℝ) (hK : 0�
     (fun S hs => labelCap S (Finset.mem_sdiff.mp hs).1) width hK hR hA hF cal start hε hδ εsmall scale missing avoid
     ridgeX (fun T ht => ridgeY T (mem_ordinary.mp ht)) (prior.degrees h (le_refl _)) σ₀ _ _ base
   let J := fun S => if S∈X then {S} else packing (pat S) (σ S)
-  have atX (S) (hs:S∈X) : J S={S} := if_pos hs
-  have atY (S) (hs:S∈Y) : J S=packing (pat S) (σ S) := if_neg (fun hx => Finset.disjoint_left.mp sepXY hx hs)
+  have atX (S) (hs:S∈X) : J S={S} := ite_eq_left hs
+  have atY (S) (hs:S∈Y) : J S=packing (pat S) (σ S) := ite_eq_right (fun hx => Finset.disjoint_left.mp sepXY hx hs)
   have physical (S) (hs:S∈Y) : ∃ row : Weights (Fin n),
       (∀ I : Site n, I.card<h+1 → project U (h+1) row I=subfaceSum P S I.card I) ∧
       Divisible U q (h+1) (fun I => Copies.indicator (J S) I-row I) := by
@@ -149,8 +153,8 @@ theorem ordinary_top_copies (q h M : ℕ) (rq : h+1≤q) (K R A : ℝ) (hK : 0�
     exact ⟨row,fun I small => proj I (Finset.subset_univ _) small,by simpa only [atY S hs,packing,patEq S hs] using congr⟩
   choose! placed projected congruent using physical
   let row := fun S => if S∈X then unitRow S else placed S
-  have rowX (S) (hs:S∈X) : row S=unitRow S := if_pos hs
-  have rowY (S) (hs:S∈Y) : row S=placed S := if_neg (fun hx => Finset.disjoint_left.mp sepXY hx hs)
+  have rowX (S) (hs:S∈X) : row S=unitRow S := ite_eq_left hs
+  have rowY (S) (hs:S∈Y) : row S=placed S := ite_eq_right (fun hx => Finset.disjoint_left.mp sepXY hx hs)
   refine ⟨J,row,⟨atX,rowX,?_,?_,?_,?_,?_,?_⟩⟩
   · intro S hs T ht ne
     rcases Finset.mem_union.mp hs with sx|sy <;> rcases Finset.mem_union.mp ht with tx|ty

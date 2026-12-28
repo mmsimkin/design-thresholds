@@ -1,4 +1,8 @@
-import DesignThresholds.RankOneSnapshot
+module
+
+public import DesignThresholds.RankOneSnapshot
+
+@[expose] public section
 
 /-! Actual attempted q-blocks, failed q-blocks and exhausted singleton list
 counters in rank one. A successful block which returns to the current

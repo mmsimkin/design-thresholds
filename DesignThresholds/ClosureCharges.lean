@@ -1,5 +1,11 @@
-import DesignThresholds.Closure
-import DesignThresholds.BulkExtensions
+module
+
+public import Mathlib.Data.Nat.Choose.Bounds
+
+public import DesignThresholds.Closure
+public import DesignThresholds.BulkExtensions
+
+@[expose] public section
 
 /-! Turn an actual closing log into the cascade count, including a possible
 first empty deletion and a batch of retirements added since the last closure. -/
@@ -72,10 +78,10 @@ theorem Run.cascade_prefix {R log Z} (run : D.Run R log Z) (ex : ℕ→Finset (F
     rw [levels_insert _ _ _ step.reason.1]
     rcases step.reason.2.2 with ⟨_,lt,test⟩|⟨_,sz,test⟩|⟨eq,_⟩|⟨eq,_,_⟩
     · apply Prefix.triggered pre (by omega) rfl
-      rw [if_neg lt.ne,levels,if_neg (show S.card+1≠h+1 by omega)]
+      rw [ite_eq_right lt.ne,levels,ite_eq_right (show S.card+1≠h+1 by omega)]
       simpa [extensionLoad,filter_filter] using test
     · apply Prefix.triggered pre (by omega) rfl
-      simpa only [sz,if_pos rfl,levels,degree] using test.le
+      simpa only [sz,ite_true,levels,degree] using test.le
     · exact Prefix.other pre (Nat.lt_succ_of_le step.reason.1) rfl (over S (eq ▸ List.mem_cons_self))
     · exact Prefix.other pre (Nat.lt_succ_of_le step.reason.1) rfl (damage S (eq ▸ List.mem_cons_self))
 

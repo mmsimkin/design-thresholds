@@ -1,5 +1,9 @@
-import DesignThresholds.SwitchRootSafety
-import DesignThresholds.MachineClosure
+module
+
+public import DesignThresholds.SwitchRootSafety
+public import DesignThresholds.MachineClosure
+
+@[expose] public section
 
 /-! Supply of the role-and-arm installation on the concrete ordinary closing process. -/
 noncomputable section

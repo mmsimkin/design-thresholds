@@ -1,4 +1,8 @@
-import DesignThresholds.Shared.Grouping
+module
+
+public import DesignThresholds.Shared.Grouping
+
+@[expose] public section
 
 /-! The one-slot mass estimate from both size regimes, with explicit constants. -/
 noncomputable section
@@ -148,7 +152,6 @@ theorem restriction_failure (D : Grouping slot i W) (m : ℕ) {p h Z Λ : ℝ}
     have hL : L H ≤ B := by
       apply Finset.sum_le_sum
       intro T _
-      dsimp [L, B, largeLoss, groupMass]
       split_ifs
       · simp
       · simp [mul_nonneg (weights T) (Nat.cast_nonneg _)]

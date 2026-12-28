@@ -1,5 +1,9 @@
-import DesignThresholds.PhysicalLevel
-import DesignThresholds.PrivateLabels
+module
+
+public import DesignThresholds.PhysicalLevel
+public import DesignThresholds.PrivateLabels
+
+@[expose] public section
 
 /-! Simultaneous sparse placement of all named ordinary top-rank copy patterns. -/
 noncomputable section

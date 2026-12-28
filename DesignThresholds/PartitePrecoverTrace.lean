@@ -1,5 +1,9 @@
-import DesignThresholds.PartitePrecoverData
-import DesignThresholds.PartiteTerminal
+module
+
+public import DesignThresholds.PartitePrecoverData
+public import DesignThresholds.PartiteTerminal
+
+@[expose] public section
 
 /-! Chronological partite precover batches and the physical packing through
 each successful prefix. -/

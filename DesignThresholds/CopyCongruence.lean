@@ -1,4 +1,8 @@
-import DesignThresholds.PrivateLabels
+module
+
+public import DesignThresholds.PrivateLabels
+
+@[expose] public section
 
 namespace DesignThresholds.Template.Copies
 open Signed ReservePattern

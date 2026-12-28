@@ -1,5 +1,9 @@
-import DesignThresholds.ClosingConstants
-import DesignThresholds.ClosedPreparation
+module
+
+public import DesignThresholds.ClosingConstants
+public import DesignThresholds.ClosedPreparation
+
+@[expose] public section
 
 /-! Ordered choices for the ordinary installation. The mask controls the
 overload coefficient G. The two template and role densities are fixed

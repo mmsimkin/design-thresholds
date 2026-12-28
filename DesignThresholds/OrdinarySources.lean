@@ -1,6 +1,12 @@
-import DesignThresholds.PreparationEvents
-import DesignThresholds.SwitchMachine
-import DesignThresholds.RoleScale
+module
+
+public import DesignThresholds.PreparationEvents
+public import DesignThresholds.SwitchMachine
+public import DesignThresholds.RoleScale
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Fixed coordinates for the ordinary preparation. The role enumeration
 and incidence pool precede both random draws, although the machine's state
@@ -85,7 +91,7 @@ theorem simple_boundaries {V : Type*} [DecidableEq V] (pool : Finset (Finset V))
   have inc (U W : Finset V) (size : U.card=q) (sub : U.powersetCard r⊆W.powersetCard r) : U⊆W := by
     intro v hv
     obtain ⟨F,vF,Fu,sz⟩ := exists_subsuperset_card_eq (singleton_subset_iff.mpr hv)
-      (by simpa only [card_singleton] using hr) (rq.trans_eq size.symm)
+      (by simpa only [card_singleton] using! hr) (rq.trans_eq size.symm)
     exact (mem_powersetCard.mp (sub (mem_powersetCard.mpr ⟨Fu,sz⟩))).1 (vF (mem_singleton_self _))
   exact Subset.antisymm (inc B T (rank B hB) (fun _ h => eq ▸ h)) (inc T B (rank T hT) (fun _ h => eq.symm ▸ h))
 

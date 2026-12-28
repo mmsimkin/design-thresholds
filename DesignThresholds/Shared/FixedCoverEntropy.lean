@@ -1,6 +1,10 @@
-import DesignThresholds.Shared.EntropyScalar
-import DesignThresholds.Shared.EntropyGrid
-import DesignThresholds.Shared.Pruning
+module
+
+public import DesignThresholds.Shared.EntropyScalar
+public import DesignThresholds.Shared.EntropyGrid
+public import DesignThresholds.Shared.Pruning
+
+@[expose] public section
 
 /-! The uniform fixed-coverage entropy estimate from §5, in the form consumed by
 Proposition 7. The error tolerance is chosen before the host and the packing family. -/

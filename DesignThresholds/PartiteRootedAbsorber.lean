@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteCompact
-import DesignThresholds.RankOneTemplate
-import DesignThresholds.PartiteRootedStates
+module
+
+public import DesignThresholds.PartiteCompact
+public import DesignThresholds.RankOneTemplate
+public import DesignThresholds.PartiteRootedStates
+
+@[expose] public section
 
 /-! Bounded rooted absorbers in equal physical parts, with old intersections
 contained in actual input faces and prescribed fresh part labels. -/
@@ -69,8 +73,9 @@ theorem singleton_pattern {q n : ℕ} (hq : 0<q) (O : Finset (Fin q×Fin n)) (J 
     refine ⟨fun f hf=>(mem_partite.mp (legal hf)).1,fun Q hQ=>(mem_partite.mp (rankY Q hQ)).1,?_⟩
     intro e he
     obtain ⟨⟨i,x⟩,rfl⟩ := card_eq_one.mp he
-    have iff : x∈RankOne.labels J i ↔ {(i,x)}∈J := by simp [RankOne.labels,RankOne.singletonLabel]
-    simpa only [iff] using counts i x
+    have iff : x∈RankOne.labels J i ↔ {(i,x)}∈J :=
+      ⟨fun h => (mem_filter.mp h).2, fun h => mem_filter.mpr ⟨mem_univ _,h⟩⟩
+    simpa only [iff,degree,cliqueMult] using counts i x
   have zero : IsDecomposition q 1 (∅ : Finset (Finset (Fin q×Fin n))) ∅ :=
     ⟨fun e he=>(notMem_empty e he).elim,fun e he=>(notMem_empty e he).elim,fun _ _=>by simp [cliqueMult]⟩
   have id : gmap (Function.Embedding.refl (Fin q×Fin n)) J=J := by

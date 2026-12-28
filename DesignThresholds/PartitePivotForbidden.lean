@@ -1,4 +1,8 @@
-import DesignThresholds.PartitePivotObstacles
+module
+
+public import DesignThresholds.PartitePivotObstacles
+
+@[expose] public section
 
 /-! The genuine exclusions at a transversal pivot. Old and used blocks,
 persistent holes, injuries on side faces and saturated lower sets are

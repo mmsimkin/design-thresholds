@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.CommonResidual
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import DesignThresholds.Shared.CommonResidual
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-! Finite word counts at fixed or variable slots and the loss from deleting
 edges meeting forbidden vertices in the initial matching family, §5. -/
@@ -57,7 +61,7 @@ theorem variable_slots_count (W : Finset (Finset E)) (H : Finset E) (slot : E �
     _ ≤ ∏ i ∈ L, (H.filter (fun e => slot e = i)).card := fixed_slots_count _ H slot L
       (fun P hp => host P (Finset.mem_filter.mp hp).1) (fun _ hp => (Finset.mem_filter.mp hp).2)
       (fun P hp => uniq P (Finset.mem_filter.mp hp).1)
-    _ ≤ ∏ _i ∈ L, D := Finset.prod_le_prod' (fun i hi => cap i (hLU hi))
+    _ ≤ ∏ _i ∈ L, D := Finset.prod_le_prod (fun i hi => cap i (hLU hi))
     _ = D^l := by simp [hl]
 
 variable [DecidableEq V]

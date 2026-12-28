@@ -1,5 +1,9 @@
-import DesignThresholds.BulkExtensions
-import Mathlib.Data.Fintype.Perm
+module
+
+public import DesignThresholds.BulkExtensions
+public import Mathlib.Data.Fintype.Perm
+
+@[expose] public section
 
 /-! Ordered label extensions of a fixed good physical ground. -/
 noncomputable section

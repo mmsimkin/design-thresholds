@@ -1,5 +1,9 @@
-import DesignThresholds.PartitePrecover
-import DesignThresholds.PartiteBulk
+module
+
+public import DesignThresholds.PartitePrecover
+public import DesignThresholds.PartiteBulk
+
+@[expose] public section
 
 /-! Partite §8 geometry after precover, with positive reserve, residual
 admissibility and physical freshness of every eligible main indicator. -/

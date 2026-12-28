@@ -1,5 +1,9 @@
-import DesignThresholds.BulkLabelled
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import DesignThresholds.BulkLabelled
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-! The external nibble with reserves and its finite repair interface (ordinary §2).
 The edge index is the categorical physical block, even if labelled edges coincide. -/

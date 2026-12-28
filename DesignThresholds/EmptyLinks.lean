@@ -1,4 +1,8 @@
-import DesignThresholds.SharedLinkLists
+module
+
+public import DesignThresholds.SharedLinkLists
+
+@[expose] public section
 
 /-! The empty link in a rank-one parent move. A distinct pool marker belongs
 to each old label, so an off-part singleton sees at most one link. -/
@@ -41,7 +45,7 @@ theorem empty_fills (C : Rows ι V ℕ) (b : ι→V⊕F) :
   · intro S hs v
     obtain rfl := card_eq_zero.mp hs
     have eq : v=u := Subsingleton.elim ..
-    rw [eq,point_project,if_pos (Subsingleton.elim ..)]
+    rw [eq,point_project,ite_eq_left (Subsingleton.elim ..)]
 
 theorem empty_link_lists (i : ι) (C : Rows ι V ℕ) (e : V ↪ F) {P M : ℝ} (pp : 0≤P)
     (cap : ∀ a, ((linkRows i a C ∅ emptyAssign:ℕ):ℝ) ≤ P)
@@ -54,7 +58,7 @@ theorem empty_link_lists (i : ι) (C : Rows ι V ℕ) (e : V ↪ F) {P M : ℝ} 
   let L a := emptyList (linkRows i a C) (w a)
   have emptyRow (a : V) (u : (∅ : Finset (Other i)) → V⊕F) :
       project ∅ (L a) u = linkRows i a C ∅ emptyAssign := by
-    rw [show L a = pointMass (w a) (linkRows i a C ∅ emptyAssign) from rfl,point_project,if_pos (Subsingleton.elim ..)]
+    rw [show L a = pointMass (w a) (linkRows i a C ∅ emptyAssign) from rfl,point_project,ite_eq_left (Subsingleton.elim ..)]
   have degree (a : V) : ListDegree 0 (L a) P := by
     intro S hs u
     obtain rfl := card_eq_zero.mp hs
@@ -65,7 +69,7 @@ theorem empty_link_lists (i : ι) (C : Rows ι V ℕ) (e : V ↪ F) {P M : ℝ} 
     rw [emptyRow,show u=emptyAssign from Subsingleton.elim ..]
   · intro S hs u
     obtain ⟨j,hj⟩ := card_pos.mp hs
-    rw [show L a = pointMass (w a) _ from rfl,point_project,if_neg]
+    rw [show L a = pointMass (w a) _ from rfl,point_project,ite_eq_right]
     intro eq
     have h := congrFun eq ⟨j,hj⟩
     cases h
@@ -84,11 +88,11 @@ theorem empty_link_lists (i : ι) (C : Rows ι V ℕ) (e : V ↪ F) {P M : ℝ} 
       have eq : (∑ v, project S (L v) u) = project S (L a) u := by
         apply sum_eq_single_of_mem a (mem_univ _)
         intro v _ ne
-        rw [show L v = pointMass (w v) _ from rfl,point_project,if_neg (other v ne)]
-      rw [eq,show L a = pointMass (w a) _ from rfl,point_project,if_pos ha]
+        rw [show L v = pointMass (w v) _ from rfl,point_project,ite_eq_right (other v ne)]
+      rw [eq,show L a = pointMass (w a) _ from rfl,point_project,ite_eq_left ha]
       exact cap a
     · have all (a : V) : project S (L a) u = 0 := by
-        rw [show L a = pointMass (w a) _ from rfl,point_project,if_neg (fun h => present ⟨a,h⟩)]
+        rw [show L a = pointMass (w a) _ from rfl,point_project,ite_eq_right (fun h => present ⟨a,h⟩)]
       simpa only [all,sum_const_zero,Nat.cast_zero] using pp
 
 end DesignThresholds.PartiteList

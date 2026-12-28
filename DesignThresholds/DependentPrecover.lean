@@ -1,6 +1,10 @@
-import DesignThresholds.DependentUniform
-import DesignThresholds.DependentPhysicalSchedule
-import DesignThresholds.DependentBulkTails
+module
+
+public import DesignThresholds.DependentUniform
+public import DesignThresholds.DependentPhysicalSchedule
+public import DesignThresholds.DependentBulkTails
+
+@[expose] public section
 
 /-! The dependent precover runs the same physical pivot tape, and leaves the
 full record of its main exposure available for the final bulk step. -/
@@ -65,7 +69,7 @@ theorem ordinary_precover_finite {q r lam n : ℕ} {b K τ a γ C p : ℝ} (hr :
     obtain ⟨pivot,no⟩ := prior split
     have stage := run.stage rq.le gp unit tiny large
     have positive (h : S∈D.marked) : 0<residual (y.restrictions D) D.initial S := by
-      rw [run.marks h,if_neg (show S∉y.past from no)];exact D.positiveMarked S h
+      rw [run.marks h,ite_eq_right (show S∉y.past from no)];exact D.positiveMarked S h
     dsimp only
     rw [exposure,D.actual_pool y pivot]
     intro v vv adm tested
@@ -79,9 +83,9 @@ theorem ordinary_precover_finite {q r lam n : ℕ} {b K τ a γ C p : ℝ} (hr :
     change (if D.trial.fails S y chosen then (1:ℝ) else 0) ≤ (if ¬∃Y⊆chosen,Batch (y.restrictions D) D.O q r lam γ (residual (y.restrictions D) D.initial) D.marked S Y then 1 else 0)
     by_cases yes : D.success y S chosen
     · have pass : ¬D.trial.fails S y chosen := not_not_intro yes
-      rw [if_neg pass];split <;>norm_num
+      rw [ite_eq_right pass];split <;>norm_num
     · have no : ¬∃Y⊆chosen,Batch (y.restrictions D) D.O q r lam γ (residual (y.restrictions D) D.initial) D.marked S Y := yes
-      rw [if_pos no];split <;>norm_num
+      rw [ite_eq_left no];split <;>norm_num
   · intro past S rest y split ok H _ pass
     obtain ⟨run,rfl⟩ := ok
     obtain ⟨pivot,no⟩ := prior split
@@ -127,7 +131,7 @@ theorem partite_precover_finite {q r lam n : ℕ} {b K τ a γ C p : ℝ} (hr : 
     obtain ⟨pivot,no⟩ := prior split
     have stage := run.stage hr rq.le np gp unit qsmall tiny large
     have positive (h : S∈D.marked) : 0<Partite.residual (y.restrictions D) D.initial S := by
-      rw [run.marks h,if_neg (show S∉y.past from no)];exact D.positiveMarked S h
+      rw [run.marks h,ite_eq_right (show S∉y.past from no)];exact D.positiveMarked S h
     dsimp only
     rw [exposure,D.actual_pool y pivot]
     intro v vv adm tested
@@ -141,9 +145,9 @@ theorem partite_precover_finite {q r lam n : ℕ} {b K τ a γ C p : ℝ} (hr : 
     change (if D.trial.fails S y chosen then (1:ℝ) else 0) ≤ (if ¬∃Y⊆chosen,Partite.Batch (y.restrictions D) D.O r lam γ (Partite.residual (y.restrictions D) D.initial) D.marked S Y then 1 else 0)
     by_cases yes : D.success y S chosen
     · have pass : ¬D.trial.fails S y chosen := not_not_intro yes
-      rw [if_neg pass];split <;>norm_num
+      rw [ite_eq_right pass];split <;>norm_num
     · have no : ¬∃Y⊆chosen,Partite.Batch (y.restrictions D) D.O r lam γ (Partite.residual (y.restrictions D) D.initial) D.marked S Y := yes
-      rw [if_pos no];split <;>norm_num
+      rw [ite_eq_left no];split <;>norm_num
   · intro past S rest y split ok H _ pass
     obtain ⟨run,rfl⟩ := ok
     obtain ⟨pivot,no⟩ := prior split

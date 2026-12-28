@@ -1,4 +1,8 @@
-import DesignThresholds.InitialHoles
+module
+
+public import DesignThresholds.InitialHoles
+
+@[expose] public section
 
 /-! Rooted ordinary extensions through a complex with local holes. Counting
 physical chains divides by exactly s!, preserving the leading coefficient of

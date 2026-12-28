@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteSharing
-import DesignThresholds.FillingList
+module
+
+public import DesignThresholds.PartiteSharing
+public import DesignThresholds.FillingList
+
+@[expose] public section
 /-! Row degrees for the relabelled link lists, including partial old prescriptions. -/
 noncomputable section
 namespace DesignThresholds.PartiteList.Sharing
@@ -20,11 +24,15 @@ theorem agrees_iff (t : Test ι O V) (b : ι → O ⊕ V) : agrees t b ↔ fits 
 theorem old_eq (L : (ι → O ⊕ V) → ℕ) (t : Test ι O V) : oldCount L t = raw L (strip t) := by
   simp only [oldCount,raw,agrees_iff]
 
+omit [Fintype O] [Fintype V] in
+private theorem in_scope (t : Test ι O V) (i : ι) : i ∈ scope t ↔ (t i).isSome := by
+  simp [scope]
+
 omit [Fintype O] in
 theorem split_scope (t : Test ι O V) :
     (scope (strip t)).card + (fresh t).card = (scope t).card := by
   have eq : scope (strip t) = scope t \ fresh t := by
-    ext i; rcases h : t i with _ | (u|w) <;> simp [scope,strip,fresh,h]
+    ext i; rcases h : t i with _ | (u|w) <;> simp [in_scope,strip,fresh,h]
   have sub : fresh t ⊆ scope t := by
     intro i hi
     obtain ⟨v,h⟩ := (mem_filter.mp hi).2
@@ -36,8 +44,8 @@ def thin (t : Test ι O V) (S : Finset ι) (i : ι) : Option (O ⊕ V) := if i �
 omit [Fintype O] [Fintype V] in
 theorem scope_thin (t : Test ι O V) (S : Finset ι) (sub : S ⊆ scope t) : scope (thin t S) = S := by
   ext i; by_cases hi : i ∈ S
-  · simpa [scope,thin,hi] using (mem_filter.mp (sub hi)).2
-  · simp [scope,thin,hi]
+  · simpa [in_scope,thin,hi] using (mem_filter.mp (sub hi)).2
+  · simp [in_scope,thin,hi]
 
 theorem raw_thin (L : (ι → O ⊕ V) → ℕ) (t : Test ι O V) (S : Finset ι) :
     raw L t ≤ raw L (thin t S) := by
@@ -64,7 +72,7 @@ def addTests (t : Test ι O V) (D : Finset ι) (u : D → O ⊕ V) (i : ι) : Op
 omit [Fintype O] [Fintype V] in
 theorem scope_add (t : Test ι O V) (D : Finset ι) (u : D → O ⊕ V) :
     scope (addTests t D u) = D ∪ scope t := by
-  ext i; by_cases h : i∈D <;> simp [scope,addTests,h]
+  ext i; by_cases h : i∈D <;> simp [in_scope,addTests,h]
 
 private theorem add_raw (L : (ι → O ⊕ V) → ℕ) (t : Test ι O V) (D : Finset ι)
     (clean : Disjoint D (scope t)) :
@@ -127,7 +135,7 @@ theorem raw_project (L : (ι → O ⊕ V) → ℕ) (t : Test ι O V) :
   apply sum_congr rfl
   intro b _
   by_cases h : fits t b
-  · simp only [h,(eq b).mp h,if_true]
-  · simp only [h,(eq b).not.mp h,if_false]
+  · simp only [h,(eq b).mp h,ite_true]
+  · simp only [h,(eq b).not.mp h,ite_false]
 
 end DesignThresholds.PartiteList.Sharing

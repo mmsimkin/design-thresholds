@@ -1,4 +1,8 @@
-import DesignThresholds.PivotClean
+module
+
+public import DesignThresholds.PivotClean
+
+@[expose] public section
 
 /-! The good complex of a lower-rank ordinary pivot link. -/
 noncomputable section

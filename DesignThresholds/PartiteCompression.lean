@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteStage
-import DesignThresholds.GabberTower
+module
+
+public import DesignThresholds.PartiteStage
+public import DesignThresholds.GabberTower
+
+@[expose] public section
 
 /-! Sparse filling stages on a fixed n-label alphabet. Folding maps on different
 parts are disjoint coordinate operations. Their combined fiber bound is uniform

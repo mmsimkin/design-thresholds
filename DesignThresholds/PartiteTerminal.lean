@@ -1,4 +1,8 @@
-import DesignThresholds.PartitePivotStage
+module
+
+public import DesignThresholds.PartitePivotStage
+
+@[expose] public section
 
 /-! The terminal pivot has exactly n^(q−r) prospective physical blocks.
 It retains one copy at marked roots, including when the initial demand is one. -/

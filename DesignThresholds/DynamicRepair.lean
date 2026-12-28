@@ -1,4 +1,8 @@
-import DesignThresholds.DynamicPlan
+module
+
+public import DesignThresholds.DynamicPlan
+
+@[expose] public section
 
 /-! One complete repair of the ordinary physical template after a batch. -/
 noncomputable section

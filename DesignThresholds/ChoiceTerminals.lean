@@ -1,4 +1,8 @@
-import DesignThresholds.TemplateRouter
+module
+
+public import DesignThresholds.TemplateRouter
+
+@[expose] public section
 
 /-! Signed choices on list occurrences give equally many enabled terminals
 on each underlying face. The vertex and partner sets are fixed before the

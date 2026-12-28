@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.RestrictionLoss
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import DesignThresholds.Shared.RestrictionLoss
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-! Uniform asymptotic conversion of the finite restriction loss at confidence
 exp(−N^(1/3)). The slot count m may be any number at most N. -/

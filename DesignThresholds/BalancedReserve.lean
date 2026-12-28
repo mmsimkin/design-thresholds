@@ -1,4 +1,8 @@
-import DesignThresholds.ThinningSimultaneous
+module
+
+public import DesignThresholds.ThinningSimultaneous
+
+@[expose] public section
 
 /-! Final balanced subreserve in §7, from undamaged depth-two counts. -/
 noncomputable section

@@ -1,5 +1,9 @@
-import DesignThresholds.MaskSwitch
-import DesignThresholds.SwitchPlacement
+module
+
+public import DesignThresholds.MaskSwitch
+public import DesignThresholds.SwitchPlacement
+
+@[expose] public section
 
 /-! One positive placement constant for every ordered ordinary root in the
 full-demand complex, before any role restriction or installation. -/

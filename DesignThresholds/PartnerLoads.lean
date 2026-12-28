@@ -1,4 +1,8 @@
-import DesignThresholds.ChoicePieces
+module
+
+public import DesignThresholds.ChoicePieces
+
+@[expose] public section
 
 /-! The list of possible balanced pieces containing a specified atom has
 bounded size, independently of the number of copies of its physical face. -/

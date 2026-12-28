@@ -1,5 +1,9 @@
-import DesignThresholds.MaskHost
-import DesignThresholds.PartiteStrong
+module
+
+public import DesignThresholds.MaskHost
+public import DesignThresholds.PartiteStrong
+
+@[expose] public section
 
 /-! The physical partite rainbow host and its rooted link tests. -/
 noncomputable section

@@ -1,4 +1,8 @@
-import DesignThresholds.Shared.GreedyCount
+module
+
+public import DesignThresholds.Shared.GreedyCount
+
+@[expose] public section
 
 /-! The surviving host, vertices and slots after greedy picks in §5. -/
 
@@ -16,7 +20,8 @@ theorem remaining_eq_avoiding (H : Finset E) (l : List E) :
   | cons e l ih =>
     rw [remaining, ih]
     ext f
-    simp [afterPick, covered, Finset.biUnion_insert, Finset.disjoint_union_right, and_assoc]
+    rw [Finset.mem_filter, afterPick, Finset.mem_filter, Finset.mem_filter]
+    simp [covered, Finset.biUnion_insert, and_assoc]
 
 theorem remaining_subset (H : Finset E) (l : List E) : remaining bd H l ⊆ H := by
   rw [remaining_eq_avoiding]

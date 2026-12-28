@@ -1,4 +1,8 @@
-import DesignThresholds.SignedCorners
+module
+
+public import DesignThresholds.SignedCorners
+
+@[expose] public section
 
 /-! Restricting a box on one face type to a second type. A full tuple
 splits into its coordinates in the current type and in its complement. -/
@@ -53,8 +57,8 @@ theorem paste_agrees (I J : Finset ι) (x : I→V) (y : (Iᶜ : Finset ι)→V) 
       simpa [paste,mem_compl.mp i.property] using h i.val (mem_filter.mp hi).2
   · rintro ⟨a,b⟩ i hi
     by_cases h : i∈I
-    · exact (dif_pos h).trans (a ⟨i,h⟩ (mem_filter.mpr ⟨mem_univ _,hi⟩))
-    · exact (dif_neg h).trans (b ⟨i,mem_compl.mpr h⟩ (mem_filter.mpr ⟨mem_univ _,hi⟩))
+    · exact (dite_eq_left h).trans (a ⟨i,h⟩ (mem_filter.mpr ⟨mem_univ _,hi⟩))
+    · exact (dite_eq_right h).trans (b ⟨i,mem_compl.mpr h⟩ (mem_filter.mpr ⟨mem_univ _,hi⟩))
 
 def full [Nonempty V] (I : Finset ι) (u : I→V) := paste I u (fun _ => Classical.choice inferInstance)
 

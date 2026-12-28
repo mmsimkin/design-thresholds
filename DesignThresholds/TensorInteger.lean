@@ -1,4 +1,8 @@
-import DesignThresholds.TensorPaths
+module
+
+public import DesignThresholds.TensorPaths
+
+@[expose] public section
 
 /-! An integral particular solution for arbitrary zero marginals. The path
 coefficients depend on their vertex only in the edge coordinates. Therefore

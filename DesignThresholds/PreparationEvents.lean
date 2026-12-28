@@ -1,5 +1,9 @@
-import DesignThresholds.OrdinaryInstallation
-import DesignThresholds.ArmDegreeRate
+module
+
+public import DesignThresholds.OrdinaryInstallation
+public import DesignThresholds.ArmDegreeRate
+
+@[expose] public section
 
 /-! Combine role preparation, the role-dependent arm process, and the full
 physical union degree event without exposing unused lists to the process. -/

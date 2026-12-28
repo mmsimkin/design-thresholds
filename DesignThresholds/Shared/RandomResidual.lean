@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.CommonResidual
-import DesignThresholds.Shared.RestrictionRate
+module
+
+public import DesignThresholds.Shared.CommonResidual
+public import DesignThresholds.Shared.RestrictionRate
+
+@[expose] public section
 
 /-! The random restriction and the common residual selection, §5, TeX 390–430. -/
 noncomputable section

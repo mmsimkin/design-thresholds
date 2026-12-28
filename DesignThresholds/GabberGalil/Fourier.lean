@@ -1,15 +1,21 @@
+module
+
 /-
 Copyright (c) 2026 Samuel Schlesinger, Christian Reitwiessner. All rights reserved.
 Released under Apache 2.0 license. See vendor/cslib-frontier/LICENSE.
 Authors: Samuel Schlesinger, Christian Reitwiessner
 
+Modified for Lean 4.37.1 to use the module system and current Mathlib.
+
 Modified for the Lean 4.28 port from cslib-frontier revision
 f94cbdcf742ad773666384ac98f30f0ee19763e7. Source: FiniteAbelian.lean, retaining the transform, reindexing and Parseval proofs.
 -/
 
-import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic
+public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open scoped BigOperators ComplexConjugate
 

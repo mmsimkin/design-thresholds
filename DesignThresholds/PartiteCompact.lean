@@ -1,8 +1,12 @@
-import DesignThresholds.PartiteGround
-import DesignThresholds.CompactRooted
-import DesignThresholds.PartiteAntiClique
-import DesignThresholds.PlacedStates
-import DesignThresholds.Shared.CommonResidual
+module
+
+public import DesignThresholds.PartiteGround
+public import DesignThresholds.CompactRooted
+public import DesignThresholds.PartiteAntiClique
+public import DesignThresholds.PlacedStates
+public import DesignThresholds.Shared.CommonResidual
+
+@[expose] public section
 
 /-! Compress both states of a partite rooted absorber to the fresh vertices
 actually used by its added faces. Each named variable has one prescribed part. -/
@@ -19,7 +23,7 @@ structure ColoredRooted (O : Finset (Fin q×Fin n)) (J : Finset (Finset (Fin q×
 private theorem block_support {W : Type} [DecidableEq W] {E Q : Finset (Finset W)} (d : IsDecomposition q r E Q)
     (hr : 1≤r) (rq : r≤q) {B v} (hb : B∈Q) (hv : v∈B) : ∃ e∈E,v∈e := by
   obtain ⟨e,inc,sub,sz⟩ := exists_subsuperset_card_eq (singleton_subset_iff.mpr hv)
-    (by simpa only [card_singleton] using hr) (rq.trans_eq (d.card_eq B hb).symm)
+    (by rw [card_singleton]; exact hr) (rq.trans_eq (d.card_eq B hb).symm)
   exact ⟨e,d.cliqueEdges_subset hb (mem_powersetCard.mpr ⟨sub,sz⟩),inc (mem_singleton_self _)⟩
 
 private theorem block_count {W : Type} [DecidableEq W] {E Q : Finset (Finset W)} (d : IsDecomposition q r E Q)
@@ -75,15 +79,16 @@ theorem compress {W : Type} [DecidableEq W] (O : Finset (Fin q×Fin n)) (J : Fin
   have eEq := push_pull seed E eSupp
   have aEq := push_pull seed Q₀ q₀Supp
   have bEq := push_pull seed Q₁ q₁Supp
-  let source := rootedRows O J
-  have sEq : gmap seed (gmap Function.Embedding.inl source)=gmap j J := by
-    rw [←rootedRows_eq O J pool,gmap_comp,gmap_comp];rfl
+  have sEq : gmap seed (gmap Function.Embedding.inl (rootedRows O J))=gmap j J := by
+    conv_rhs => rw [←rootedRows_eq O J pool]
+    rw [gmap_comp,gmap_comp];rfl
   have card1 := (block_count on rq).trans (card_union_le ..)
   have cap (F : Finset (Finset W)) : (pullFamily seed F).card≤F.card := card_image_le
   refine ⟨U.card,width,⟨⟨⟨ex,inact,act,?_,?_,?_,?_⟩,tag,?_⟩⟩⟩
   · exact decomposition_pull seed (by simpa only [ex,inact,eEq,aEq] using off)
   · apply decomposition_pull seed
-    simpa only [gmap_union,sEq,ex,act,eEq,bEq,union_comm,source] using on
+    rw [gmap_union,union_comm,sEq]
+    simpa only [ex,act,eEq,bEq] using on
   · exact ⟨(cap E).trans (Nat.le_add_right ..),(cap Q₀).trans ((block_count off rq).trans (Nat.le_add_right ..)),
       (cap Q₁).trans (by simpa [gmap] using card1)⟩
   · intro f hf

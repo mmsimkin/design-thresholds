@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteCurrent
-import DesignThresholds.PartiteInitialState
-import DesignThresholds.PartiteClosureRepair
+module
+
+public import DesignThresholds.PartiteCurrent
+public import DesignThresholds.PartiteInitialState
+public import DesignThresholds.PartiteClosureRepair
+
+@[expose] public section
 
 /-! Specialize a partite static template to the original reserve and place
 all dynamic records before the first closure. -/

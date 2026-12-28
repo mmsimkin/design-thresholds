@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteFreshBulk
-import DesignThresholds.PartiteSwitchHistory
-import DesignThresholds.Demand
+module
+
+public import DesignThresholds.PartiteFreshBulk
+public import DesignThresholds.PartiteSwitchHistory
+public import DesignThresholds.Demand
+
+@[expose] public section
 
 /-! Final physical completion of a multiple partite demand. -/
 noncomputable section
@@ -52,7 +56,7 @@ theorem complete (m : Face q n→ℕ) (A reserve installed Z early main aux pre 
     (activate : ∀ L⊆reserve,Robust.Balanced q r n (fun e=>if e∈L then 1 else 0) →
       ∃W⊆installed \ Z,IsDecomposition q r (A∪L) W)
     (sampled : pre⊆early) (legal : pre⊆host q (Z∪installed))
-    (fit : ∀e∈partite q n r,degree pre e≤subtractFaces m A e)
+    (fit : ∀e∈partite q n r,degree pre e ≤ subtractFaces m A e)
     (positive : ∀e∈reserve,degree pre e<subtractFaces m A e)
     (bulk : Leaves r (fun e=>subtractFaces m A e-degree pre e) reserve
       ((main∪aux)∩host q ((Z∪installed)∪pre))) :
@@ -75,7 +79,7 @@ theorem complete (m : Face q n→ℕ) (A reserve installed Z early main aux pre 
     intro e he
     rw [count e he]
     by_cases saved : e∈L
-    · rw [if_pos saved];have pos := leftPos e saved;omega
+    · rw [ite_eq_left saved];have pos := leftPos e saved;omega
     · simp [saved]
   obtain ⟨W,used,decomp⟩ := activate L sub admissible
   have before : Disjoint pre B := disjoint_left.mpr fun t hp hb=>(mem_sdiff.mp (permitted hb)).2 (mem_union_right _ hp)

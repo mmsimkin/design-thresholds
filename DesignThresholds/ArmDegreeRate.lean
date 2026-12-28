@@ -1,4 +1,10 @@
-import DesignThresholds.ArmUnion
+module
+
+public import DesignThresholds.ArmUnion
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! The complete physical union has maximum face degree below n^(1/3)
 except with superpolynomially small probability. -/

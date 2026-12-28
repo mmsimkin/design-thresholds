@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteLowerService
+module
+
+public import DesignThresholds.PartiteLowerService
+
+@[expose] public section
 
 /-! Place the variables of the top signed filling while the retained loads
 remain frozen. Every lower subset meeting a new variable passes saturation.

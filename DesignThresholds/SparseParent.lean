@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteCompression
-import DesignThresholds.DenseList
+module
+
+public import DesignThresholds.PartiteCompression
+public import DesignThresholds.DenseList
+
+@[expose] public section
 
 /-! The terminal parent-only list. Its rank-one empty ridge and its zeros on
 positive all-original prescriptions are included. -/

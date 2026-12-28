@@ -1,4 +1,8 @@
-import DesignThresholds.ArrivalAbort
+module
+
+public import DesignThresholds.ArrivalAbort
+
+@[expose] public section
 
 /-! A canonical finite key for the revealed history. A default mark
 outside the inspected stars carries no information. -/
@@ -17,7 +21,7 @@ def historyTag (Q F : Finset (Finset V)) (t : ℕ) (x : Q→Mark) : Finset (Fins
 
 theorem pins_key (x : Q→Mark) :
     pinned ((historyTag Q F t x).1.biUnion (star Q)) (historyTag Q F t x).2 x :=
-  fun i seen=>by change x i=if _ then _ else _;exact (if_pos seen).symm
+  fun i seen=>by change x i=if _ then _ else _;exact (ite_eq_left seen).symm
 
 theorem historyTag_iff (x w : Q→Mark) :
     historyTag Q F t x=historyTag Q F t w ↔
@@ -34,8 +38,8 @@ theorem historyTag_iff (x w : Q→Mark) :
     by_cases seen : i.val∈H
     · have same := pin i seen
       change x i=redact H w i at same
-      simpa only [redact,if_pos seen] using same
-    · simp only [redact,if_neg seen]
+      simpa only [redact,ite_eq_left seen] using same
+    · simp only [redact,ite_eq_right seen]
 
 theorem historyTag_configs (x w : Q→Mark) :
     let L := (historyTag Q F t w).1

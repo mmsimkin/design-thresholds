@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteFilling
-import DesignThresholds.Demand
-import RefinedAbsorption.Absorber17.Theorem
+module
+
+public import DesignThresholds.PartiteFilling
+public import DesignThresholds.Demand
+public import RefinedAbsorption.Absorber17.Theorem
+
+@[expose] public section
 
 /-! Signed rooted partite fillings as actual positive and negative lists of
 full blocks, enumerated in physical part order. -/
@@ -14,14 +18,14 @@ local notation "Face" => Row (Fin q) V
 def indicatorRows (J : Finset Face) : SignedRows (Fin q) V := ∑ e∈J,Finsupp.single e (1:ℤ)
 
 @[simp] theorem indicatorRows_apply (J : Finset Face) (e : Face) : indicatorRows J e=if e∈J then 1 else 0 := by
-  simp [indicatorRows,Finsupp.finset_sum_apply,Finsupp.single_apply]
+  simp [indicatorRows,_root_.sum_apply,Finsupp.single_apply]
 
 @[simp] theorem indicatorRows_support (J : Finset Face) : (indicatorRows J).support=J := by
   ext e
   by_cases h : e∈J <;> simp [Finsupp.mem_support_iff,h]
 
 omit [DecidableEq V] in
-private theorem unique_at_part {t : Face} (h : Typed univ t) (k : Fin q) : ∃v∈t,v.1=k := by
+theorem unique_at_part {t : Face} (h : Typed univ t) (k : Fin q) : ∃v∈t,v.1=k := by
   exact mem_image.mp (h.1.symm ▸ mem_univ k)
 
 def partOrder (t : Face) (h : Typed univ t) : Fin q ↪ Fin q×V :=
@@ -58,12 +62,12 @@ private theorem copies_count (R : Finset Face) (mult : Face→ℕ) (e : Face) :
   intro t _
   change ((Multiset.replicate (mult t) t).filter (e⊆·)).card=_
   by_cases contains : e⊆t
-  · rw [Multiset.filter_eq_self.mpr (fun v hv=>(Multiset.mem_replicate.mp hv).2.symm ▸ contains),if_pos contains,Multiset.card_replicate]
-  · rw [Multiset.filter_eq_nil.mpr (fun v hv=>(Multiset.mem_replicate.mp hv).2.symm ▸ contains),if_neg contains,Multiset.card_zero]
+  · rw [Multiset.filter_eq_self.mpr (fun v hv=>(Multiset.mem_replicate.mp hv).2.symm ▸ contains),ite_eq_left contains,Multiset.card_replicate]
+  · rw [Multiset.filter_eq_nil.mpr (fun v hv=>(Multiset.mem_replicate.mp hv).2.symm ▸ contains),ite_eq_right contains,Multiset.card_zero]
 
 private theorem inclusion_coeff (F : SignedRows (Fin q) V) (e : Face) (rank : e.card=r) :
     inclusion r F e=∑t∈F.support,if e⊆t then F t else 0 := by
-  simp [inclusion,Finsupp.finset_sum_apply,Finsupp.single_apply,rank]
+  simp [inclusion,_root_.sum_apply,Finsupp.single_apply,rank]
 
 /-- Positive and negative copies form the two multidecompositions of the same
 auxiliary demand. Their difference is the given simple face family. -/
@@ -109,7 +113,7 @@ theorem multiData_of_filling (F : SignedRows (Fin q) V) (J : Finset Face) (old :
       let b := (minus.filter (e⊆·)).card
       change (a:ℤ)-b=if e∈J then 1 else 0 at eq
       change a=b+if e∈J then 1 else 0
-      by_cases h : e∈J <;> simp only [h,if_true,if_false] at eq ⊢ <;> omega
+      by_cases h : e∈J <;> simp only [h,ite_true,ite_false] at eq ⊢ <;> omega
     cntM := fun e _=>mcount e }
   refine ⟨D,(fun i k=>partOrder_part (hp i).1 k),(fun i k=>partOrder_part (hm i).1 k),?_,?_,?_⟩
   · intro i;simpa only [D,P,partOrder_map] using (hp i).2

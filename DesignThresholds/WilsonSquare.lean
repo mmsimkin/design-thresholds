@@ -1,5 +1,9 @@
-import DesignThresholds.SignedProjection
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import DesignThresholds.SignedProjection
+public import Mathlib.Data.Nat.Choose.Sum
+
+@[expose] public section
 
 /-! An integer right inverse of the inclusion matrix at n=a+b, on divisible arrays. -/
 namespace DesignThresholds.Template.Signed
@@ -27,7 +31,7 @@ private theorem isolate_row (U S : Finset V) (b : ℕ) (x : Weights V) (row : S 
     obtain ⟨tu,tSize⟩ := Finset.mem_powersetCard.mp hT
     have miss : ¬ T ⊆ S := fun ss => ne (Finset.eq_of_subset_of_card_le ss ((Finset.mem_powersetCard.mp row).2.trans tSize.symm).le)
     obtain ⟨v,vt,vs⟩ := Finset.not_subset.mp miss
-    rw [alternating,if_neg (Finset.nonempty_iff_ne_empty.mp ⟨v,Finset.mem_inter.mpr ⟨Finset.mem_sdiff.mpr ⟨tu vt,vs⟩,vt⟩⟩)]
+    rw [alternating,ite_eq_right (Finset.ne_empty_iff_nonempty.mpr ⟨v,Finset.mem_inter.mpr ⟨Finset.mem_sdiff.mpr ⟨tu vt,vs⟩,vt⟩⟩)]
   · exact fun h => (h row).elim
 
 private theorem avoiding (U S I : Finset V) (a : ℕ) (hu : I ⊆ U) :

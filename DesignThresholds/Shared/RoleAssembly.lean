@@ -1,4 +1,8 @@
-import DesignThresholds.Shared.UniformService
+module
+
+public import DesignThresholds.Shared.UniformService
+
+@[expose] public section
 
 /-! Combining witnesses across roles and sampled arms at final activation (§8). -/
 noncomputable section

@@ -1,4 +1,8 @@
-import DesignThresholds.HittingTilt
+module
+
+public import DesignThresholds.HittingTilt
+
+@[expose] public section
 /-! Disjoint residual stars after deleting pinned blocks and shared extensions. -/
 noncomputable section
 namespace DesignThresholds.Process
@@ -71,7 +75,7 @@ theorem cylinder_low_stars (L : Law Ω) (J : Finset E) (G : Finset F) (star : F�
   have tn : Real.exp t-1≤0 := by linarith only [Real.exp_le_one_iff.mpr negative]
   apply pr.trans
   apply mul_le_mul_of_nonneg_left _ (prod_nonneg (fun _ _=>sum_nonneg (fun _ _=>L.nonneg ..)))
-  rw [←Real.exp_nat_mul,Real.exp_le_exp]
+  rw [←Real.exp_natCast_mul,Real.exp_le_exp]
   simp only [physical,sum_const,nsmul_eq_mul]
   have scaled := mul_le_mul_of_nonneg_right (Nat.cast_le (α:=ℝ).mpr size) pn
   push_cast at scaled

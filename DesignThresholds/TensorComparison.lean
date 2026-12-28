@@ -1,4 +1,8 @@
-import DesignThresholds.TensorBox
+module
+
+public import DesignThresholds.TensorBox
+
+@[expose] public section
 
 /-! A coordinatewise comparison of finite tensor transforms in counting ℓ₁. -/
 

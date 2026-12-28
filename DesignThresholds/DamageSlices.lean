@@ -1,4 +1,8 @@
-import DesignThresholds.DamageRate
+module
+
+public import DesignThresholds.DamageRate
+
+@[expose] public section
 
 /-! Split historical damage charges by root type while retaining the original
 times of all selected tests and the terminal state of the original prefix. -/
@@ -40,7 +44,7 @@ def clock : ℕ →o ℕ where
 theorem clock_at (j : Fin (ridges history times).length) :
     clock history times j.val = (originalTime history times j).val := by
   have h : j.val < times.card := by simpa only [ridges,List.length_ofFn] using j.isLt
-  simp only [clock,OrderHom.coe_mk,dif_pos h]
+  simp only [clock,OrderHom.coe_mk,dite_eq_left h]
   rfl
 
 theorem clock_terminal : clock history times (ridges history times).length = history.length := by
@@ -92,7 +96,7 @@ theorem partition_damage_history (history : List R) (badAt : Fin history.length 
     constructor
     · rintro ⟨j,hj,rfl⟩
       obtain ⟨hj',hf⟩ := (Finset.mem_filter.mp hj).2
-      exact ⟨history.get_mem j,by simpa only [chosen,dif_pos (history.get_mem j),← hj'] using hf⟩
+      exact ⟨history.get_mem j,by simpa only [chosen,dite_eq_left (history.get_mem j),← hj'] using hf⟩
     · rintro ⟨hz,ht⟩
       let j := pick z hz
       have e : history.get j = z := selected z hz
@@ -101,7 +105,7 @@ theorem partition_damage_history (history : List R) (badAt : Fin history.length 
       · simpa [chosen,hz,j] using ht
   · intro t j hj
     obtain ⟨hj',hf⟩ := (Finset.mem_filter.mp hj).2
-    refine ⟨by simpa only [chosen,dif_pos (history.get_mem j),← hj'] using hf,?_⟩
+    refine ⟨by simpa only [chosen,dite_eq_left (history.get_mem j),← hj'] using hf,?_⟩
     have ht : 0 < (types.card:ℝ) := Nat.cast_pos.mpr (Finset.card_pos.mpr populated)
     rw [div_mul_eq_mul_div,div_le_iff₀ ht,← hf,mul_comm _ (types.card:ℝ)]
     exact le_trans (many j) (by exact_mod_cast plentiful j)

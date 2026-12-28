@@ -1,9 +1,14 @@
-import DesignThresholds.BulkSampling
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import DesignThresholds.BulkSampling
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-! The two kinds of labelled auxiliary alternatives in §2. Ordinary
 alternatives choose one actual copy at each face, independently and uniformly.
 Reserve alternatives are indexed by the single pivot copy. -/
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Classical
 namespace DesignThresholds.Bulk.Draw
@@ -79,9 +84,9 @@ theorem ordinary_mass (B : Finset F) (copies : F → Finset C) (face : C → F) 
       if face c ∈ B then O/(copies (face c)).card else 0 := by
   classical
   rw [ordHits,Finset.sum_filter,Fintype.sum_sum_type]
-  simp only [Sum.elim_inl,Sum.elim_inr,if_false,Finset.sum_const_zero,add_zero,mass]
+  simp only [Sum.elim_inl,Sum.elim_inr,mass,ite_false,Finset.sum_const_zero,add_zero]
   by_cases yes : face c ∈ B
-  · rw [if_pos yes]
+  · rw [ite_eq_left yes]
     let j : B := ⟨face c,yes⟩
     have term (w : words B copies) : c ∈ ordinaryEdge w ↔ w.val j = c := by
       constructor
@@ -107,14 +112,14 @@ theorem ordinary_mass (B : Finset F) (copies : F → Finset C) (face : C → F) 
           (words B copies).card := by exact_mod_cast relation
       field_simp [cc.ne',(Nat.cast_pos (α := ℝ) |>.mpr wp.card_pos).ne']
       nlinarith only [nr,congrArg (fun z : ℝ => O*z) nr]
-  · rw [if_neg yes]
+  · rw [ite_eq_right yes]
     apply Finset.sum_eq_zero
     intro w _
     have nothit : c ∉ ordinaryEdge w := by
       intro h
       obtain ⟨j,_,hj⟩ := Finset.mem_image.mp h
       exact yes ((hj ▸ projects j.val _ (Fintype.mem_piFinset.mp w.property j)) ▸ j.property)
-    rw [if_neg nothit]
+    rw [ite_eq_right nothit]
 
 /-- Each pivot whose side faces belong to Y contributes exactly P, even for
 several copies of the same pivot face. -/
@@ -124,7 +129,7 @@ theorem pivot_mass (B : Finset F) (copies : F → Finset C) (face : C → F) (Y 
       if face c ∈ B ∧ B.erase (face c) ⊆ Y then P else 0 := by
   classical
   rw [resPivots,Finset.sum_filter,Fintype.sum_sum_type]
-  simp only [Sum.elim_inl,Sum.elim_inr,if_false,Finset.sum_const_zero,zero_add,mass]
+  simp only [Sum.elim_inl,Sum.elim_inr,mass,ite_false,Finset.sum_const_zero,zero_add]
   rw [Finset.sum_coe_sort (pivots B copies face Y) (fun a => if a=c then P else 0)]
   have mem : c ∈ pivots B copies face Y ↔ face c ∈ B ∧ B.erase (face c) ⊆ Y := by
     rw [pivots,Finset.mem_filter,Finset.mem_biUnion]
@@ -149,17 +154,17 @@ theorem side_mass (B : Finset F) (copies : F → Finset C) (face : C → F) (Y :
     ∑ a ∈ resSides B copies face Y designated z,mass O P a ≤ if face z ∈ B then (B.card*lam:ℕ)*P else 0 := by
   classical
   rw [resSides,Finset.sum_filter,Fintype.sum_sum_type]
-  simp only [Sum.elim_inl,Sum.elim_inr,if_false,Finset.sum_const_zero,zero_add,mass]
+  simp only [Sum.elim_inl,Sum.elim_inr,mass,ite_false,Finset.sum_const_zero,zero_add]
   by_cases h : face z ∈ B
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     apply (Finset.sum_le_sum (g := fun _ => P) (fun _ _ => by split_ifs <;> first | exact pnon | exact le_rfl)).trans
     simp only [Finset.sum_const,Finset.card_univ,Fintype.card_coe,nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast pivot_bound B copies face Y lam cap) pnon
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply le_of_eq
     apply Finset.sum_eq_zero
     intro y _
-    apply if_neg
+    apply ite_eq_right
     intro hit
     obtain ⟨f,hf,hz⟩ := Finset.mem_image.mp hit
     apply h

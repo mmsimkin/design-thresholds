@@ -1,9 +1,13 @@
-import Mathlib.Combinatorics.Hall.Finite
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic
-import DesignThresholds.Basic
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Mathlib.Combinatorics.Hall.Finite
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic
+public import DesignThresholds.Basic
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-! Rank-one partite templates: matching arbitrary equally sized optional
 sets on two sides via neighborhoods in the permanently present cores. -/
@@ -97,7 +101,7 @@ theorem pool_size (slots : Finset T) (links : T→Fin q→Finset (Fin n)) {d : �
   intro t ht
   apply card_image_le.trans
   rw [Fintype.card_piFinset]
-  simpa using prod_le_prod' (s:=(univ : Finset (Fin q))) (g:=fun _=>d) (fun i _ => cap t ht i)
+  simpa using prod_le_prod (s:=(univ : Finset (Fin q))) (g:=fun _=>d) (fun i _ => cap t ht i)
 
 omit [DecidableEq T] in
 theorem pool_degree (slots : Finset T) (links : T→Fin q→Finset (Fin n)) {d D : ℕ}
@@ -151,14 +155,14 @@ theorem service (slots active : Finset T) (subset : active⊆slots) (links : T�
         · intro h
           obtain rfl := mem_singleton.mp h
           exact mem_filter.mpr ⟨mem_image_of_mem _ (mem_univ _),singleton_subset_iff.mpr (mem_block.mpr present)⟩
-      simp only [degree,only,card_singleton,if_pos hit]
+      simp only [degree,only,card_singleton,ite_eq_left hit]
     · have nil : Y.filter (fun Q => {(i,x)}⊆Q)=∅ := by
         apply eq_empty_iff_forall_notMem.mpr
         intro Q h
         obtain ⟨inside,covered⟩ := mem_filter.mp h
         obtain ⟨t,_,rfl⟩ := mem_image.mp inside
         exact hit ((mem_block.mp (singleton_subset_iff.mp covered)) ▸ (f i t).property)
-      simp only [degree,nil,card_empty,if_neg hit]
+      simp only [degree,nil,card_empty,ite_eq_right hit]
 
 /-- Actual physical rank-one response from core expansion, for any chosen
 equal-size target sets. The pool and both of its degree bounds are fixed

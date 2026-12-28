@@ -1,4 +1,10 @@
-import DesignThresholds.BulkRealization
+module
+
+public import DesignThresholds.BulkRealization
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! Identification of the degree, star and codegree observables from one
 categorical draw with the deterministic repair tests. -/
@@ -129,7 +135,7 @@ theorem physical_pair_mean {A : E → Type*} [∀ i,Fintype (A i)] (W : ActionWe
   · rw [← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul]
   intro i _
   by_cases h : f∈bd i ∧ g∈bd i
-  · simp only [if_pos h,union_mass]
+  · simp only [ite_eq_left h,union_mass]
     exact (sub_le_self _ (mul_nonneg (W.main_mem i).1 (W.aux_mem i).1)).trans (cap i)
   · simp [h]
 

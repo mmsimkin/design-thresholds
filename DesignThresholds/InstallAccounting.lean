@@ -1,5 +1,9 @@
-import DesignThresholds.InstallRegister
-import DesignThresholds.ArmBudget
+module
+
+public import DesignThresholds.InstallRegister
+public import DesignThresholds.ArmBudget
+
+@[expose] public section
 
 /-! Issuance, retirement and attempt counts for the evolving ordinary
 template. Each lower-dimensional deletion is charged once at its real rank. -/

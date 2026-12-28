@@ -1,7 +1,11 @@
-import DesignThresholds.DependentFinishFibers
-import DesignThresholds.DependentPrecoverRate
-import DesignThresholds.DependentPartiteBulk
-import DesignThresholds.PartiteInstalled
+module
+
+public import DesignThresholds.DependentFinishFibers
+public import DesignThresholds.DependentPrecoverRate
+public import DesignThresholds.DependentPartiteBulk
+public import DesignThresholds.PartiteInstalled
+
+@[expose] public section
 
 /-! Complete a partite preparation using the exact conditional law on the
 untouched domain. Reserve faces of residual demand zero are excluded from
@@ -136,7 +140,7 @@ theorem prepared_partite_finish {q r lam : ℕ} (hr : 1≤r) (rq : r<q) (lp : 1�
       (D.post_instance rq γp.le unit np large pack) (D.post_balanced pack) D.special_rank
       (fun f hf=>D.reserve_positive pack prep.available hf) spare discrep (fun f hf=>D.post_reserve enough prep.supply pack hf)
       w' T P' ground inside nn' upper degreeMin
-    simpa only [mul_one] using cert
+    simpa only [mul_one] using! cert
   have completed := finish_fibers w U P R p err good after nn preRate.1 preRate.2 error_nonneg
       (fun x _ B _=>(prob_mono_event auxRate.1 auxRate.2 (host:=Q) (A:=fun H=>¬Robust.Decomposes (partite q n r) Z m (P x∪B∪H∪layers))
         (B:=fun _=>True) (fun _ _ _=>True.intro)).trans_eq (prob_true Q h)) fiberBound
@@ -152,9 +156,9 @@ theorem prepared_partite_finish {q r lam : ℕ} (hr : 1≤r) (rq : r<q) (lp : 1�
       apply mixed_mono nn _ preRate.1 preRate.2
       intro x _ H _
       by_cases yes : good (P x∩R) H
-      · rw [if_pos yes];split <;>norm_num
+      · rw [ite_eq_left yes];split <;>norm_num
       · have rule : ¬(D.Packs ((P x∩D.exposed)∪H) ∧ Clear (partite q n r) D.candidates (P x∩D.exposed) ((b/4)*Real.log n)) := yes
-        rw [if_neg yes,if_pos rule]
+        rw [ite_eq_right yes,ite_eq_left rule]
     apply (add_le_add preCost le_rfl).trans
     have price := scalar 2 (by simp)
     simp only [Nat.cast_zero,add_zero,Nat.cast_ofNat] at price

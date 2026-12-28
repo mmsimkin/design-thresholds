@@ -1,6 +1,10 @@
-import DesignThresholds.Basic
-import DesignThresholds.Bernoulli
-import Mathlib.Tactic.Linarith
+module
+
+public import DesignThresholds.Basic
+public import DesignThresholds.Bernoulli
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Exact star probabilities and a finite second-moment obstruction for Theorem 1. -/
 noncomputable section

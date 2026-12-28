@@ -1,4 +1,8 @@
-import DesignThresholds.ListPartitions
+module
+
+public import DesignThresholds.ListPartitions
+
+@[expose] public section
 
 /-! Sum the per-face router costs on all underlying faces extending a
 given partial prescription. This is the prescribed-old-label bound for

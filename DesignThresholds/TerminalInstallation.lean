@@ -1,6 +1,10 @@
-import DesignThresholds.ClosedPreparation
-import DesignThresholds.PhysicalSwitchAbsorber
-import DesignThresholds.ClosureRepair
+module
+
+public import DesignThresholds.ClosedPreparation
+public import DesignThresholds.PhysicalSwitchAbsorber
+public import DesignThresholds.ClosureRepair
+
+@[expose] public section
 
 /-! From a serviced terminal template to the finite ordinary installation event. -/
 noncomputable section
@@ -11,7 +15,7 @@ open scoped Classical
 theorem sample_margin (s : ℕ) (hs : 0<s) {δ : ℝ} (hd : 0<δ) :
     ∀ᶠ n : ℕ in atTop,(n:ℝ)^(1/3:ℝ) ≤ δ*(n:ℝ)^s := by
   have gap : 0<(s:ℝ)-1/3 := by
-    have : (1:ℝ)≤s := by exact_mod_cast hs
+    have : (1:ℝ) ≤ s := by exact_mod_cast hs
     linarith
   have decay := (tendsto_rpow_neg_atTop gap).comp (tendsto_natCast_atTop_atTop (R:=ℝ))
   filter_upwards [decay.eventually_le_const hd,eventually_ge_atTop (1:ℕ)] with n cap hn

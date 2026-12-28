@@ -1,4 +1,8 @@
-import DesignThresholds.ClosingArchive
+module
+
+public import DesignThresholds.ClosingArchive
+
+@[expose] public section
 
 /-! Finite normalized bounds preventing an empty-set deletion at every
 prefix, including the prefix at which such a deletion would first be tried. -/
@@ -75,7 +79,7 @@ theorem empty_excluded {init R T : Finset (LowerSet n)} {over : LowerSet n→Pro
     exact mul_le_mul_of_nonneg_left (count j (by simpa using hj)) (by positivity)
   have topBound : ((h+1).factorial:ℝ)/(κ^h*χ)*(Q (h+1)).card/(n:ℝ)^(h+1)≤(h+1).factorial/(κ^h*χ)*top := by
     rw [div_le_iff₀ (pow_pos npos _),mul_assoc]
-    simpa only [Q,levels,if_pos rfl] using mul_le_mul_of_nonneg_left ret
+    simpa only [Q,levels,ite_true] using mul_le_mul_of_nonneg_left ret
       (show 0≤((h+1).factorial:ℝ)/(κ^h*χ) by positivity)
   have all := cascade_two_thresholds a.cascade npos kp cp
   have sum := sum_le_sum each

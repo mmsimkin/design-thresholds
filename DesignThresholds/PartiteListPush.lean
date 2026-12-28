@@ -1,6 +1,10 @@
-import DesignThresholds.FillingList
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import DesignThresholds.FillingList
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-! Coordinate pushforwards in the sparse filling induction. Fiber summation
 commutes with marginalisation, including on the signed target. -/
@@ -70,7 +74,7 @@ theorem tuple_fibers (f : ι → V → W) (b : ℕ)
     ext v
     simp [fibersAt,mapTuple,funext_iff]
   rw [eq,Fintype.card_piFinset]
-  exact (prod_le_prod' (fun (i : S) (_ : i∈univ) => fibers i (u i))).trans_eq (by simp)
+  exact (prod_le_prod (fun (i : S) (_ : i∈univ) => fibers i (u i))).trans_eq (by simp)
 
 omit [Fintype W] in
 theorem push_peak (f : ι → V → W) {b K r : ℕ}

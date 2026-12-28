@@ -1,5 +1,9 @@
-import DesignThresholds.ClosingDamage
-import DesignThresholds.PreparedInput
+module
+
+public import DesignThresholds.ClosingDamage
+public import DesignThresholds.PreparedInput
+
+@[expose] public section
 
 /-! Terminal deletion geometry and the subreserve in the ordinary installation. -/
 noncomputable section
@@ -8,7 +12,7 @@ open Finset Cascade ReserveThinning
 open scoped Classical
 
 def terminalGood {n : ℕ} (r : ℕ) (R : Finset (LowerSet n)) : Set (LowerSet n) :=
-  fun S => S.card<r ∧ Survives R S
+  {S | S.card<r ∧ Survives R S}
 
 variable {q h n s lam : ℕ} {ζ κ χ η γ : ℝ}
 

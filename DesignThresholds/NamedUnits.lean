@@ -1,5 +1,9 @@
-import DesignThresholds.NamedCopies
-import DesignThresholds.RealizedUnits
+module
+
+public import DesignThresholds.NamedCopies
+public import DesignThresholds.RealizedUnits
+
+@[expose] public section
 
 /-! Private signed blocks for both partitions of one ordinary integer filling. -/
 noncomputable section
@@ -59,12 +63,12 @@ theorem named_units (U old : Finset V) (q r : ℕ) (w : Weights V) (J : Finset (
   have inAmbient (f : Finset V) (o : Occ V) (mem : (f,some o)∈idx) (h : f.card=r) (v : Position q) :
       attach f o h v ∈ ambient := by
     by_cases base : v∈fixed root
-    · simp only [attach,placePoint,Function.Embedding.coeFn_mk,dif_pos base,ambient,inl_mem_disjSum]
+    · simp only [attach,placePoint,Function.Embedding.coeFn_mk,dite_eq_left base,ambient,inl_mem_disjSum]
       exact (oldRank (f,some o) (mem_union_right _ mem)).1 ((order f h ⟨v,base⟩).property)
     · simp [attach,placePoint,base,ambient,mem]
   have privatePoint (f : Finset V) (o : Occ V) (B) (hb : B∈atom (f,some o)) (h : f.card=r) :
       ∃ v, Sum.inr ((f,some o),v) ∈ B := by
-    simp only [atom,dif_pos h] at hb
+    simp only [atom,dite_eq_left h] at hb
     obtain ⟨b,named,rfl⟩ := mem_map.mp hb
     obtain ⟨v,hv,fr⟩ := Named.gadget_fresh root hr _ _ named
     exact ⟨v,mem_map.mpr ⟨v,hv,by simp [attach,placePoint,fr]⟩⟩
@@ -86,7 +90,7 @@ theorem named_units (U old : Finset V) (q r : ℕ) (w : Weights V) (J : Finset (
       exact ne (congrArg (fun t => (t,none)) ((map_injective p) ((mem_singleton.mp hB).symm.trans (mem_singleton.mp hC))))
     · exact mixed f e l (oldRank _ hb).2
     · exact (mixed e f o (oldRank _ ha).2).symm
-    · simp only [atom,dif_pos (oldRank _ ha).2,dif_pos (oldRank _ hb).2]
+    · simp only [atom,dite_eq_left (oldRank _ ha).2,dite_eq_left (oldRank _ hb).2]
       apply named_disjoint root ne
       exact Named.gadget_fresh root hr _
   have rankAll (a) (ha : a∈active) : atom a ⊆ ambient.powersetCard r := by
@@ -97,7 +101,7 @@ theorem named_units (U old : Finset V) (q r : ℕ) (w : Weights V) (J : Finset (
         obtain ⟨v,hv,rfl⟩ := mem_map.mp hx
         exact inl_mem_disjSum.mpr ((oldRank _ ha).1 hv),(card_map _).trans (oldRank _ ha).2⟩
     · intro B hB
-      simp only [atom,dif_pos (oldRank _ ha).2] at hB
+      simp only [atom,dite_eq_left (oldRank _ ha).2] at hB
       obtain ⟨b,hb,rfl⟩ := mem_map.mp hB
       exact mem_powersetCard.mpr ⟨fun x hx => by
         obtain ⟨v,_,rfl⟩ := mem_map.mp hx
@@ -111,7 +115,7 @@ theorem named_units (U old : Finset V) (q r : ℕ) (w : Weights V) (J : Finset (
     obtain ⟨f,_|o⟩ := a
     · rw [mem_singleton.mp hb] at hit
       exact (mem_map' p).mp hit
-    · simp only [atom,dif_pos (oldRank _ ha).2] at hb
+    · simp only [atom,dite_eq_left (oldRank _ ha).2] at hb
       obtain ⟨b,_,rfl⟩ := mem_map.mp hb
       exact old_inside root _ b hit
   have bounded (f : Finset V) (o : Occ V) (sz : f.card=r) (mem : (f,some o)∈idx) :=
@@ -128,7 +132,7 @@ theorem named_units (U old : Finset V) (q r : ℕ) (w : Weights V) (J : Finset (
       obtain ⟨mem,through,sgn⟩ := mem_filter.mp ho
       have good := (bounded f o sz (tok f o mem (mem_powersetCard.mpr ⟨through,sz⟩))).2
       rw [boundRoot f o sz] at good
-      simpa only [atom,dif_pos sz,decide_eq_true sgn,Named.gadget,if_true] using good
+      simpa only [atom,dite_eq_left sz,decide_eq_true sgn,Named.gadget,if_true] using good
     · split_ifs at orig
       · obtain rfl := mem_singleton.mp orig
         intro T _ _
@@ -141,7 +145,7 @@ theorem named_units (U old : Finset V) (q r : ℕ) (w : Weights V) (J : Finset (
     obtain ⟨mem,through,sgn⟩ := mem_filter.mp ho
     have good := (bounded f o sz (tok f o mem (mem_powersetCard.mpr ⟨through,sz⟩))).1
     rw [boundRoot f o sz] at good
-    simpa only [atom,dif_pos sz,decide_eq_false (not_lt.mpr sgn.le),Named.gadget,Bool.false_eq_true,if_false] using good
+    simpa only [atom,dite_eq_left sz,decide_eq_false (not_lt.mpr sgn.le),Named.gadget,Bool.false_eq_true,if_false] using good
   let c : UnitCopies U old q r w J p := {
     ambient := ambient
     ingredients := fun x h => by obtain ⟨v,hv,rfl⟩ := mem_map.mp h; exact inl_mem_disjSum.mpr hv
@@ -163,7 +167,7 @@ theorem named_units (U old : Finset V) (q r : ℕ) (w : Weights V) (J : Finset (
       change ({f.map p} : Finset _).card ≤ _
       rw [card_singleton]; nlinarith
     · change (atom (f,some o)).card ≤ _
-      simp only [atom,dif_pos (oldRank _ active).2,familyMap,card_map]
+      simp only [atom,dite_eq_left (oldRank _ active).2,familyMap,card_map]
       exact Named.gadget_bound root _ hr
   · change (U.disjSum _).card ≤ _
     rw [card_disjSum,card_product,card_univ]

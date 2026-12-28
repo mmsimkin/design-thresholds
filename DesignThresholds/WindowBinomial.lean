@@ -1,5 +1,9 @@
-import DesignThresholds.WindowScale
-import DesignThresholds.WindowStars
+module
+
+public import DesignThresholds.WindowScale
+public import DesignThresholds.WindowStars
+
+@[expose] public section
 
 /-! The binomial lower tail, with its leading coefficient, through every
 fixed additive point of the sharp window. -/
@@ -38,7 +42,7 @@ theorem WindowScale.survival {D : ℕ→ℕ} {p : ℕ→ℝ} {r k : ℕ} {x : �
   dsimp only [windowMean,Function.comp_apply]
   rw [show (D n:ℝ)*(Real.log (1-p n)+p n)-((D n:ℝ)*p n-((r:ℝ)*Real.log n+k*Real.log (Real.log n)+x))-x=
     (r:ℝ)*Real.log n+(k:ℝ)*Real.log (Real.log n)+(D n:ℝ)*Real.log (1-p n) by ring,
-    Real.exp_add,Real.exp_add,Real.exp_nat_mul,Real.exp_nat_mul,Real.exp_nat_mul,
+    Real.exp_add,Real.exp_add,Real.exp_natCast_mul,Real.exp_natCast_mul,Real.exp_natCast_mul,
     Real.exp_log (zero_lt_one.trans n1),Real.exp_log lg,Real.exp_log (sub_pos.mpr hp)]
 
 theorem WindowScale.atom {D : ℕ→ℕ} {p : ℕ→ℝ} {r k : ℕ} {x : ℝ}
@@ -87,7 +91,7 @@ theorem WindowScale.binomial_small {D : ℕ→ℕ} {p : ℕ→ℝ} {r k : ℕ} {
     change 0<Real.log n at pos
     dsimp only [a];field_simp [pos.ne']
   have earlier : Tendsto (fun n=>∑j∈range k,a j n) atTop (𝓝 0) := by
-    simpa using tendsto_finset_sum (range k) (fun j hj=>small j (mem_range.mp hj))
+    simpa using tendsto_finsetSum (range k) (fun j hj=>small j (mem_range.mp hj))
   have all := earlier.add last
   simp only [zero_add] at all
   apply all.congr

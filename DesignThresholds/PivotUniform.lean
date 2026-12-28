@@ -1,4 +1,8 @@
-import DesignThresholds.PivotTerminalRate
+module
+
+public import DesignThresholds.PivotTerminalRate
+
+@[expose] public section
 
 /-! A single density and success bound work for all ordinary pivot ranks,
 under the stated lower-rank induction hypothesis only. -/

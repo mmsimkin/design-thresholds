@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteRunSetup
+module
+
+public import DesignThresholds.PartiteRunSetup
+
+@[expose] public section
 
 /-! Closed partite runtime state and projected terminal data. -/
 noncomputable section

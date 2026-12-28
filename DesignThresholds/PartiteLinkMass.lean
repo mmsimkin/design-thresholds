@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteListShuffle
+module
+
+public import DesignThresholds.PartiteListShuffle
+
+@[expose] public section
 
 /-! Total current mass of a link prescription and simultaneous physical degrees
 after independent shuffling of the private labels. -/
@@ -30,7 +34,7 @@ theorem total_link [AddCommMonoid R] (i : ι) (S : Finset (Other i)) (C : Rows �
              ((upEquiv i S) v).2 = u := by
            rw [← (offEquiv i S).apply_eq_iff_eq,Equiv.apply_symm_apply]
            rfl
-         by_cases h : ((upEquiv i S) v).2 = u <;> simp only [g,Equiv.symm_apply_apply,eq,h,if_true,if_false]
+         by_cases h : ((upEquiv i S) v).2 = u <;> simp only [g,Equiv.symm_apply_apply,eq,h,ite_true,ite_false]
        _ = _ := by
          rw [Fintype.sum_prod_type]
          simp [g,linkRows]

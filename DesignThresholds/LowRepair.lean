@@ -1,6 +1,10 @@
-import DesignThresholds.RankedPrefix
-import DesignThresholds.PhysicalSeparation
-import DesignThresholds.Demand
+module
+
+public import DesignThresholds.RankedPrefix
+public import DesignThresholds.PhysicalSeparation
+public import DesignThresholds.Demand
+
+@[expose] public section
 
 /-! The first λ available blocks on the exposed stars. The chosen family
 is determined there; coverage in a subsequent prefix is a consequence
@@ -30,7 +34,7 @@ theorem zero (R : LowRepair Q F L lam) {e} (he : e∈L) : R.residual e=0 := by
 
 theorem fits (R : LowRepair Q F L lam) (lp : 1≤lam) (e) (he : e∈F) :
     degree R.blocks e≤Robust.fullDemand F lam e := by
-  simp only [Robust.fullDemand,if_pos he]
+  simp only [Robust.fullDemand,ite_eq_left he]
   by_cases l : e∈L
   · exact (R.fills e l).le
   · exact (R.sides e he l).trans lp

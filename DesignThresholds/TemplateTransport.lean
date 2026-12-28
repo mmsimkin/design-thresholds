@@ -1,4 +1,8 @@
-import DesignThresholds.Shared.RoleAssembly
+module
+
+public import DesignThresholds.Shared.RoleAssembly
+
+@[expose] public section
 
 /-! Transport of an abstract template decomposition through current copy and absorber records
 (§4). Abstract occurrence identifiers and physical block names are separate types. -/

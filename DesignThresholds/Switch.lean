@@ -1,9 +1,13 @@
-import DesignThresholds.Basic
-import DesignThresholds.SwitchLabels
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Nat.Prime.Infinite
-import Mathlib.Algebra.Group.Basic
-import Mathlib.Data.Finset.Card
+module
+
+public import DesignThresholds.Basic
+public import DesignThresholds.SwitchLabels
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Data.Nat.Prime.Infinite
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Data.Finset.Card
+
+@[expose] public section
 
 /-! Physical packings and arms in the orthogonal-array switch of §6. -/
 noncomputable section
@@ -108,7 +112,7 @@ structure Pattern (q r : ℕ) (A : Type*) [Fintype A] [DecidableEq A] [Zero A] w
   arm_fresh : ∀ I J, I ≠ J → Disjoint (arm I \ root q A) (arm J \ root q A)
 
 
-private theorem transversal_of_subset_graph {f : Finset (Fin q × A)} {w : Fin q → A}
+theorem transversal_of_subset_graph {f : Finset (Fin q × A)} {w : Fin q → A}
     (size : f.card = r) (sub : f ⊆ graph Finset.univ w) : Transversal r f := by
   refine ⟨size, (Finset.card_image_iff.mpr ?_).trans size⟩
   rintro ⟨i,a⟩ hi ⟨j,b⟩ hj eq
@@ -122,7 +126,7 @@ private theorem degree_one {V : Type*} [DecidableEq V] {F : Finset (Finset V)} {
   apply Finset.card_eq_one.mpr
   exact ⟨B,Finset.eq_singleton_iff_unique_mem.mpr ⟨Finset.mem_filter.mpr hB, fun _ h => uniq _ (Finset.mem_filter.mp h)⟩⟩
 
-private theorem array_degree [Zero A] {rows : Finset (Fin q → A)} (array : Orthogonal r rows)
+theorem array_degree [Zero A] {rows : Finset (Fin q → A)} (array : Orthogonal r rows)
     (f : Finset (Fin q × A)) (size : f.card = r) [Decidable (Transversal r f)] :
     degree (rows.image (graph Finset.univ)) f = if Transversal r f then 1 else 0 := by
   split_ifs with trans

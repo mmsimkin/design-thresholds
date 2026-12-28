@@ -1,10 +1,14 @@
-import DesignThresholds.PartiteTemplateStart
-import DesignThresholds.PartiteInstallationConstants
-import DesignThresholds.PartiteInstallationRate
-import DesignThresholds.PartiteCommonMask
-import DesignThresholds.PartiteRunLaw
-import DesignThresholds.PartiteCompleteInstalled
-import DesignThresholds.Switch
+module
+
+public import DesignThresholds.PartiteTemplateStart
+public import DesignThresholds.PartiteInstallationConstants
+public import DesignThresholds.PartiteInstallationRate
+public import DesignThresholds.PartiteCommonMask
+public import DesignThresholds.PartiteRunLaw
+public import DesignThresholds.PartiteCompleteInstalled
+public import DesignThresholds.Switch
+
+@[expose] public section
 
 /-! Physical installation on the common partite draw, conditional on the
 bounded-multiplicity static transversal template. -/
@@ -118,7 +122,7 @@ theorem installation_of_template (h s lam : ℕ) (hs : 0<s) (hl : 0<lam)
     vp.le cp.le upper (mul_le_mul_of_nonneg_right degreeBound (by positivity)) rfl good cost bill.bounds
   have startState : z.Local z.initial ∅ := by
     change LocalState plan orig Y blocks orig ((mask∪D.defects)∪∅) _ ε
-    simpa only [union_empty] using st
+    simpa only [union_empty] using! st
   have sized : (2:ℝ)≤(n:ℝ)^(q-r) := (Nat.cast_le.mpr nr).trans (le_self_pow₀ (by exact_mod_cast np) (Nat.sub_pos_of_lt rq).ne')
   have result := run e z rfl rfl closedBudget startState sized supply J.experiment rfl
   apply le_trans _ result

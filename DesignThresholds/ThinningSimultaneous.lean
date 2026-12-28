@@ -1,6 +1,10 @@
-import DesignThresholds.ThinningLoads
-import DesignThresholds.VariableConcentration
-import DesignThresholds.RootedRate
+module
+
+public import DesignThresholds.ThinningLoads
+public import DesignThresholds.VariableConcentration
+public import DesignThresholds.RootedRate
+
+@[expose] public section
 
 /-! Simultaneous concentration of central counts and reserve projections. -/
 noncomputable section

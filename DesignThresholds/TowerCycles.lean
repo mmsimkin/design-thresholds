@@ -1,4 +1,8 @@
-import DesignThresholds.IntegralBox
+module
+
+public import DesignThresholds.IntegralBox
+
+@[expose] public section
 
 /-! Bounded integral cycles in a tower of finite graphs. Joining every
 vertex to its parent makes a square for each horizontal edge whose image
@@ -48,8 +52,8 @@ private theorem square_support (new : F→U×U) (p : F→E) (f : F) :
   let four : Finset (Edges E F U) := {.inl (p f),.inr (.inl f),.inr (.inr (new f).1),.inr (.inr (new f).2)}
   have sub : univ.filter (fun e => square new p f e≠0)⊆four := by
     rintro (e|g|u) he
-    · by_contra ne;exact (mem_filter.mp he).2 (if_neg (fun eq => ne (by simp [four,eq])))
-    · by_contra ne;exact (mem_filter.mp he).2 (if_neg (fun eq => ne (by simp [four,eq])))
+    · by_contra ne;exact (mem_filter.mp he).2 (ite_eq_right (fun eq => ne (by simp [four,eq])))
+    · by_contra ne;exact (mem_filter.mp he).2 (ite_eq_right (fun eq => ne (by simp [four,eq])))
     · by_contra ne
       have a : (new f).1≠u := fun eq => ne (by simp [four,eq])
       have b : (new f).2≠u := fun eq => ne (by simp [four,eq])
@@ -67,7 +71,7 @@ private theorem square_cycle (old : E→V×V) (new : F→U×U) (p : U→V) (pe :
     Int.cast_zero,Int.cast_sub,sub_mul,ite_mul,neg_one_mul,one_mul,zero_mul,sum_sub_distrib]
   simp [mapEdge];ring
 
-private def liftEntry (w : E→J→ℤ) (new : F→U×U) (pe : F→E) : Edges E F U→J⊕F→ℤ :=
+def liftEntry (w : E→J→ℤ) (new : F→U×U) (pe : F→E) : Edges E F U→J⊕F→ℤ :=
   fun e j => match j with
   | .inr f => square new pe f e
   | .inl j => match e with
@@ -84,7 +88,7 @@ def attach (old : E→V×V) (new : F→U×U) (p : U→V) (pe : F→E)
     rintro (j|f)
     · have eq : univ.filter (fun e => liftEntry w.entry new pe e (.inl j)≠0)=
           (univ.filter (fun e => w.entry e j≠0)).map (Function.Embedding.inl) := by
-        ext e;cases e <;> simp [liftEntry]
+        ext e; rw [mem_filter]; cases e <;> simp [liftEntry]
       rw [eq,card_map];exact w.support j
     · exact square_support new pe f
   unit := by

@@ -1,6 +1,10 @@
-import DesignThresholds.Shared.InitialEntropy
-import DesignThresholds.Shared.UniformBranching
-import DesignThresholds.Shared.RestrictionProcess
+module
+
+public import DesignThresholds.Shared.InitialEntropy
+public import DesignThresholds.Shared.UniformBranching
+public import DesignThresholds.Shared.RestrictionProcess
+
+@[expose] public section
 
 /-! Starting entropy for Lemma 6, before Bernoulli retention. -/
 noncomputable section
@@ -124,7 +128,7 @@ theorem uniform_starting_family (d : ℕ) (hd : 0 < d) {ε : ℝ} (hε : 0 < ε)
   let slot (e : E) := if he : e ∈ host then (Finset.card_eq_one.mp (oneSlot e he)).choose
     else (Finset.card_pos.mp Upos).choose
   have chosen (e : E) (he : e ∈ host) : bd e ∩ U = {slot e} := by
-    simpa only [slot,dif_pos he] using (Finset.card_eq_one.mp (oneSlot e he)).choose_spec
+    simpa only [slot,dite_eq_left he] using (Finset.card_eq_one.mp (oneSlot e he)).choose_spec
   have incident (e : E) (he : e ∈ host) : slot e ∈ U ∧ slot e ∈ bd e := by
     have hx : slot e ∈ bd e ∩ U := (chosen e he).symm ▸ Finset.mem_singleton_self _
     exact (Finset.mem_inter.mp hx).symm

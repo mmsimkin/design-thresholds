@@ -1,5 +1,9 @@
-import DesignThresholds.SwitchAvailability
-import DesignThresholds.ServiceTrace
+module
+
+public import DesignThresholds.SwitchAvailability
+public import DesignThresholds.ServiceTrace
+
+@[expose] public section
 
 /-! Actual adaptive role states and the persistent face and support records from §6. -/
 noncomputable section

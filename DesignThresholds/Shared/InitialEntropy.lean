@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.SelectionEntropy
-import DesignThresholds.Shared.GreedyEntropy
+module
+
+public import DesignThresholds.Shared.SelectionEntropy
+public import DesignThresholds.Shared.GreedyEntropy
+
+@[expose] public section
 
 /-! Forbidden-vertex trimming in the initial matching entropy estimate of Lemma 6. -/
 
@@ -54,7 +58,6 @@ theorem trimmed_entropy (bd : E → Finset V) (Z vertices : Finset V) (W : Finse
   have lPos : 0 < (U.card.choose l : ℝ) := Nat.cast_pos.mpr hslotc
   have aPos : 0 < (A.card : ℝ) := Nat.cast_pos.mpr hnA.card_pos
   have c : (W.card : ℝ) ≤ (Z.card+1 : ℝ) * (vertices.card.choose J.card) * ((U.card.choose l)*D^l) * A.card := by
-    push_cast at cap'
     exact (Nat.cast_le.mpr cnt).trans (by push_cast; gcongr)
   have logs := Real.log_le_log (Nat.cast_pos.mpr hne.card_pos) c
   rw [Real.log_mul (by positivity) aPos.ne', Real.log_mul (by positivity) (by positivity),

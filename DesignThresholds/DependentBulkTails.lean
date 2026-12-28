@@ -1,4 +1,8 @@
-import DesignThresholds.DependentBulkLaw
+module
+
+public import DesignThresholds.DependentBulkLaw
+
+@[expose] public section
 
 /-! Simultaneous codegree upper tails and logarithmic main-degree caps
 on an arbitrary positive or zero-mass exposure fibre. -/
@@ -32,8 +36,8 @@ theorem mass_cover {w : X→ℝ} {U : Finset X} (nn : ∀x∈U,0≤w x) (T : Fin
   have non (i : I) : 0≤(if B i x then w x else 0) := by split_ifs <;> first | exact nn x hx | rfl
   by_cases ha : A x
   · obtain ⟨i,hi,yes⟩ := cover x hx ha
-    simpa only [if_pos ha,if_pos yes] using single_le_sum (s:=T) (fun j _=>non j) hi
-  · simpa only [if_neg ha] using sum_nonneg (s:=T) (fun j _=>non j)
+    simpa only [ite_eq_left ha,ite_eq_left yes] using single_le_sum (s:=T) (fun j _=>non j) hi
+  · simpa only [ite_eq_right ha] using sum_nonneg (s:=T) (fun j _=>non j)
 
 theorem codegree_rate {A R : ℝ} (hR : 0≤R) (b : ℕ) (size : R<b) :
     ∀ᶠ n : ℕ in atTop,∀ {X E I : Type*} [Fintype E] [DecidableEq E] {Ω : E→Type*} [∀i,Fintype (Ω i)] {w : X→ℝ} {U : Finset X} (_nn : ∀x∈U,0≤w x) (L : Law Ω)

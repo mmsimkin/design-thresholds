@@ -1,6 +1,10 @@
-import DesignThresholds.CopyCongruence
-import DesignThresholds.RecordPlacement
-import Mathlib.Data.Finset.Sum
+module
+
+public import DesignThresholds.CopyCongruence
+public import DesignThresholds.RecordPlacement
+public import Mathlib.Data.Finset.Sum
+
+@[expose] public section
 
 /-! A family of rooted signed copies with a common list of filling variables
 and private variables indexed by the signed occurrence. -/

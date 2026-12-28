@@ -1,4 +1,8 @@
-import DesignThresholds.RankOneTrace
+module
+
+public import DesignThresholds.RankOneTrace
+
+@[expose] public section
 
 /-! The terminal rank-one ledger is obtained by executing the actual
 pre-generated lists. Its failed count agrees with the adaptive exposure,
@@ -18,7 +22,7 @@ theorem trace_step (L : ℕ) (s : ArmState e B M initial X fixed) (u : Face q n�
       (if ((machine e B M initial X fixed σ).exposure M L).fails (s,u) K then 1 else 0)+s.ledger.failed.card := by
   by_cases live : (machine e B M initial X fixed σ).enabled M s u
   · let win := winner u ((machine e B M initial X fixed σ).options s) ((machine e B M initial X fixed σ).code s) L K
-    simp only [Installation.exposure,live,if_true,true_and]
+    simp only [Installation.exposure,live,ite_true,true_and]
     cases eq : s.choose σ with
     | none =>
       have h := live.1
@@ -36,7 +40,7 @@ theorem trace_step (L : ℕ) (s : ArmState e B M initial X fixed) (u : Face q n�
         obtain ⟨l,f⟩ := pair
         have h := winner_some hit
         exact (c.trace_some old h.2.1 (h.2.2.1.trans part)).imp_right (fun h=>by simpa using h)
-  · simp only [Installation.exposure,live,if_false,false_and,zero_add]
+  · simp only [Installation.exposure,live,ite_false,false_and,zero_add]
     exact ⟨old,trivial⟩
 
 theorem trace_run (L j : ℕ) (s : ArmState e B M initial X fixed) (u : Face q n→ℕ) (H F : Bits q n) (sub : H⊆F)
@@ -71,7 +75,7 @@ theorem done_of_stopped (s : ArmState e B M initial X fixed) (u : Face q n→ℕ
   have pending : Q∈s.ledger.pending := mem_sdiff.mpr ⟨hQ,notTried⟩
   have existsChoice : Nonempty (s.Choice σ) := ⟨⟨Q,pending,regular Q pending,capacity Q pending,safe⟩⟩
   let c := existsChoice.some
-  have eq : s.choose σ=some c := dif_pos existsChoice
+  have eq : s.choose σ=some c := dite_eq_left existsChoice
   apply stopped
   have current := (mem_sdiff.mp c.pending).1
   have legal := s.ledger.snap.snapshot.candidates current

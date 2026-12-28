@@ -1,5 +1,9 @@
-import DesignThresholds.MaskHost
-import DesignThresholds.BulkBalls
+module
+
+public import DesignThresholds.MaskHost
+public import DesignThresholds.BulkBalls
+
+@[expose] public section
 
 /-! Physical ridge degrees of the mask and reserve, and size of the colour
 classes on the good full-demand faces. -/

@@ -1,5 +1,9 @@
-import DesignThresholds.PartitePhysicalCopies
-import DesignThresholds.StaticPlacement
+module
+
+public import DesignThresholds.PartitePhysicalCopies
+public import DesignThresholds.StaticPlacement
+
+@[expose] public section
 
 /-! The physical placement for a signed copy in Appendix A. Each call has
 one underlying root, while the previously installed physical faces share
@@ -41,7 +45,7 @@ theorem static_copy (root : Physical q n) (rank : root∈partite q n (h+1)) (b :
   let A := root.image Prod.fst
   let z := Finsupp.single root (signUnit b)
   have nz : signUnit b≠0 := by cases b <;> decide
-  have supp : z.support={root} := Finsupp.support_single_ne_zero _ nz
+  have supp : z.support={root} := Finsupp.support_single _ nz
   have coeff (e : Physical q n) : z e=signUnit b*indicator {root} e := by
     by_cases eq : root=e <;> simp [z,indicator,eq,Ne.symm]
   have budget : mass z≤1 := by

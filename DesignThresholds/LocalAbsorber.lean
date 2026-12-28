@@ -1,4 +1,8 @@
-import DesignThresholds.AbstractTemplateInput
+module
+
+public import DesignThresholds.AbstractTemplateInput
+
+@[expose] public section
 
 /-! A bounded pair of decompositions for an ordinary divisible root. The
 quantifier on the ambient size precedes the choice of the old labels. -/

@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.EntropyOrder
-import DesignThresholds.Shared.EntropyCandidates
+module
+
+public import DesignThresholds.Shared.EntropyOrder
+public import DesignThresholds.Shared.EntropyCandidates
+
+@[expose] public section
 
 /-! Finite Jensen averaging in the fixed-coverage entropy argument of §5. The
 priority of the current slot is held fixed while averaging across slots, words,
@@ -96,7 +100,7 @@ theorem priority_jensen_bound {L : ℕ} (hL : 0 < L) (slots : Finset I)
   · simp only [empty, Finset.card_empty, Nat.cast_zero, zero_mul, zero_div]
     have h := priority_reveal F live bd slot slots (fun _ => (⟨0, hL⟩ : Fin L)) matching occupied uniq
     simpa [empty] using h
-  have hs := Finset.nonempty_iff_ne_empty.mpr empty
+  have hs := Finset.ne_empty_iff_nonempty.mp empty
   let c (i : I) (P : Finset E) (π : I → Fin L) := ((priorityCandidates F bd slot π P i).card : ℝ)
   have hc (i : I) (hi : i ∈ slots) (P : Finset E) (hp : P ∈ F) (π : I → Fin L) : 1 ≤ c i P π := by
     dsimp [c]
@@ -139,7 +143,7 @@ theorem priority_jensen {L : ℕ} (hL : 0 < L) (slots : Finset I)
   intro j
   by_cases empty : slots = ∅
   · simp [empty, fiberSize, fiberSum]
-  · have hn := (Finset.nonempty_iff_ne_empty.mpr empty).card_pos
+  · have hn := (Finset.ne_empty_iff_nonempty.mp empty).card_pos
     have pos : 0 < fiberSize slots F L := by
       dsimp [fiberSize]
       exact mul_pos (mul_pos (Nat.cast_pos.mpr hn) (Nat.cast_pos.mpr live.card_pos))

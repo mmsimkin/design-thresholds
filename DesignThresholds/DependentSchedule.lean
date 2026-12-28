@@ -1,4 +1,8 @@
-import DesignThresholds.DependentTrial
+module
+
+public import DesignThresholds.DependentTrial
+
+@[expose] public section
 
 /-! A successful pivot history is measurable on the complete values of all
 past physical indicators and the already used auxiliary coordinates. -/

@@ -1,6 +1,10 @@
-import DesignThresholds.DependentPrecover
-import DesignThresholds.OrdinaryPrecover
-import DesignThresholds.PartitePrecover
+module
+
+public import DesignThresholds.DependentPrecover
+public import DesignThresholds.OrdinaryPrecover
+public import DesignThresholds.PartitePrecover
+
+@[expose] public section
 
 /-! Prices and tolerances for the precover precede the host and the main law. -/
 noncomputable section

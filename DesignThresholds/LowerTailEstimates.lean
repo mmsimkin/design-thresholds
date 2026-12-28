@@ -1,5 +1,9 @@
-import DesignThresholds.Targets
-import Mathlib.Tactic.Linarith
+module
+
+public import DesignThresholds.Targets
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Uniform subcritical estimates for the second-moment bound in Theorem 1. -/
 
@@ -16,7 +20,7 @@ private theorem inv_survival_le_exp {p : ℝ} (hp : p < 1) (k : ℕ) :
     have h' := mul_le_mul_of_nonneg_right h hx.le
     rw [sub_mul, inv_mul_cancel₀ hx.ne'] at h'
     linarith
-  rw [← Real.exp_log hx, ← Real.exp_nat_mul, ← Real.exp_neg, Real.exp_le_exp,
+  rw [← Real.exp_log hx, ← Real.exp_natCast_mul, ← Real.exp_neg, Real.exp_le_exp,
     Real.exp_log hx, neg_mul_eq_mul_neg, mul_div_assoc]
   exact mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg _)
 
@@ -43,7 +47,7 @@ theorem lowerTail_estimate {s r : ℕ} (hs : 1 ≤ s) {psi c b err : ℝ} (hpsi 
       (show -psi/2 < 0 by linarith)
     simpa using (Real.tendsto_exp_atBot.comp h).div_const b
   have hterm₂ : Tendsto (fun n : ℕ => Real.exp (2*(k*(Real.log n / (n : ℝ))))) atTop (𝓝 1) := by
-    simpa using (Real.continuous_exp.continuousAt.tendsto.comp (hsmall.const_mul 2))
+    simpa [Function.comp_def] using (Real.continuous_exp.continuousAt.tendsto.comp (hsmall.const_mul 2))
   apply eventually_atTop.mp
   filter_upwards [eventually_ge_atTop 1, hsmall.eventually_lt_const (show 0 < psi/(2*r) by positivity),
     hterm₁.eventually_lt_const (show 0 < err/2 by positivity),
@@ -85,7 +89,7 @@ theorem lowerTail_estimate {s r : ℕ} (hs : 1 ≤ s) {psi c b err : ℝ} (hpsi 
   have hsplit : Real.exp (((r : ℝ)-psi/2)*Real.log n) =
       Real.exp ((-psi/2)*Real.log n)*(n : ℝ)^r := by
     rw [show ((r : ℝ)-psi/2)*Real.log n = (-psi/2)*Real.log n + (r : ℝ)*Real.log n by ring,
-      Real.exp_add, Real.exp_nat_mul, Real.exp_log hn0]
+      Real.exp_add, Real.exp_natCast_mul, Real.exp_log hn0]
   have hF' : 0 < (F : ℝ) := lt_of_lt_of_le (by positivity) hF
   have hdiag : 1/((F : ℝ)*(1-p)^D) ≤ Real.exp ((-psi/2)*Real.log n)/b := by
     rw [one_div, mul_inv_rev, ← div_eq_mul_inv, div_le_div_iff₀ hF' hb]

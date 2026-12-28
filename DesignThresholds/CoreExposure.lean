@@ -1,4 +1,8 @@
-import DesignThresholds.StarConditioning
+module
+
+public import DesignThresholds.StarConditioning
+
+@[expose] public section
 
 /-! Upper inclusion moments for a core restricted to a fixed domain after
 conditioning on every nonlow star. All bits outside the domain are zero. -/

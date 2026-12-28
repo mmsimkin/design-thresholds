@@ -1,7 +1,11 @@
-import DesignThresholds.Shared.Extraction
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import DesignThresholds.Shared.Extraction
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-! One step of the greedy matching process at the beginning of Lemma 6.
 H denotes the available physical edges. The charge to a vertex is zero on its removal step. -/
@@ -27,7 +31,7 @@ private theorem exclusive_bound (H : Finset E) (f : E) {u : V} (hu : u ∈ bd f)
     intro t ht
     by_cases hp : ∀ w ∈ (bd f).erase u, w ∉ bd t
     · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨ht, hp⟩)
-    · push_neg at hp
+    · push Not at hp
       obtain ⟨w, hw, hwt⟩ := hp
       exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨w, hw,
         Finset.mem_inter.mpr ⟨ht, Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp ht).1, hwt⟩⟩⟩)
@@ -116,7 +120,7 @@ theorem drift_bounds {H : Finset E} {d c lo hi : ℕ} (v : V)
     (fun f hf => by simpa only [uniform f (Finset.mem_filter.mp hf).1] using (hb f hf).1)
   have hiSum := Finset.sum_le_sum (s := through bd H v) (g := fun _ => (d-1)*hi)
     (fun f hf => by simpa only [uniform f (Finset.mem_filter.mp hf).1] using (hb f hf).2)
-  simpa only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul] using And.intro loSum hiSum
+  simpa only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, Nat.cast_id] using And.intro loSum hiSum
 
 theorem loss_le {H : Finset E} {v : V} {t : E} {c : ℕ}
     (codeg : ∀ x y, x ≠ y → (through bd H x ∩ through bd H y).card ≤ c) :

@@ -1,4 +1,8 @@
-import DesignThresholds.DependentRates
+module
+
+public import DesignThresholds.DependentRates
+
+@[expose] public section
 
 /-! Choose a single auxiliary coefficient for all four independent sources,
 and absorb the two polynomial failure terms. -/

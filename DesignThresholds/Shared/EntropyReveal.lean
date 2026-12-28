@@ -1,8 +1,12 @@
-import DesignThresholds.Shared.Extraction
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import DesignThresholds.Shared.Extraction
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! The finite entropy reveal step in §5. Words are given equal weight; their
 conditional symbol distribution need not be uniform. -/
@@ -55,7 +59,7 @@ private theorem kraft (F : Finset A) (sym : A → I → E) (order : List I)
     · simp [empty]
     let keys := F.image (fun Q => sym Q i)
     have hk : 0 < (keys.card : ℝ) := Nat.cast_pos.mpr
-      (Finset.card_pos.mpr ((Finset.nonempty_iff_ne_empty.mpr empty).image _))
+      (Finset.card_pos.mpr ((Finset.ne_empty_iff_nonempty.mp empty).image _))
     rw [← Finset.sum_fiberwise_of_maps_to (t := keys) (g := fun Q => sym Q i)
       (fun Q hQ => Finset.mem_image_of_mem _ hQ)]
     calc

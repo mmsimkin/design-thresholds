@@ -1,4 +1,8 @@
-import DesignThresholds.PivotStage
+module
+
+public import DesignThresholds.PivotStage
+
+@[expose] public section
 
 /-! Exact ordinary precover input and the consequences of minimality. -/
 noncomputable section

@@ -1,6 +1,9 @@
 module
+-- TriangleHT change for Lean 4.37.1: import the finite powerset sum lemma
+-- explicitly and remove a now-redundant beta reduction in Pr_exists_le.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.MathlibImports
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 
 /-!
 # Finite product probability for random subsets
@@ -165,7 +168,7 @@ theorem Pr_exists_le {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (E : Finset β) {
   · rw [if_pos h]
     obtain ⟨i, hi, hPi⟩ := h
     refine le_trans ?_ (single_le_sum (f := fun j => if P j S then (1 : ℝ) else 0)
-      (fun j _ => by dsimp only; split_ifs <;> norm_num) hi)
+      (fun j _ => by split_ifs <;> norm_num) hi)
     simp [hPi]
   · rw [if_neg h]
     exact sum_nonneg fun j _ => by split_ifs <;> norm_num

@@ -1,6 +1,10 @@
-import DesignThresholds.Basic
-import DesignThresholds.Bernoulli
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import DesignThresholds.Basic
+public import DesignThresholds.Bernoulli
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-! Proposed formal specifications for Theorem 1. A definition of a proposition is
 not a proof. The quantified tail formulation is equivalent to the two limits in §1. -/

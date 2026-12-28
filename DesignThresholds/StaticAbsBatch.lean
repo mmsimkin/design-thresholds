@@ -1,4 +1,8 @@
-import DesignThresholds.StaticBatches
+module
+
+public import DesignThresholds.StaticBatches
+
+@[expose] public section
 
 /-! Attach independent off and on states to every potential balanced piece.
 Their additional faces are disjoint across all pieces and avoid the entire
@@ -47,7 +51,7 @@ theorem static_abs_batch (sites : Finset S) (piece : S→Finset (Physical q n)) 
   let empty : AbsData q n := ⟨∅,∅,∅,∅⟩
   let d (s : S) := if hs : s∈sites then (work s hs).choose else empty
   have spec (s : S) (hs : s∈sites) : AbsValid h b (fullHost q n) host (piece s) (d s) ∧ (d s).extra=J s := by
-    simpa only [d,dif_pos hs] using (work s hs).choose_spec
+    simpa only [d,dite_eq_left hs] using (work s hs).choose_spec
   refine ⟨d,fun s hs => (spec s hs).1,?_,?_⟩
   · intro i hi j hj ne
     change Disjoint (d i).extra (d j).extra

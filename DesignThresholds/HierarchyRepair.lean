@@ -1,4 +1,8 @@
-import DesignThresholds.PhysicalHierarchy
+module
+
+public import DesignThresholds.PhysicalHierarchy
+
+@[expose] public section
 
 /-! Fixed rank-by-rank calibrations and physical rows for every ordinary
 lower-hierarchy repair, independently of the number of earlier repairs. -/
@@ -109,7 +113,7 @@ theorem hierarchy_service (h : ℕ) :
       obtain ⟨a',f',newLower,unchanged⟩ := service.repair n ((le_max_left ..).trans hn) old good a f loaded loses empty down δ
         (small.trans (min_le_left ..)) (fun C sz => extend C (by omega)) keep closed (fun S sz hs I nz C sub => by
           apply valid S (by omega) hs I _ C sub
-          simpa only [setLevel,if_neg (by omega : S.card≠k+1)] using nz)
+          simpa only [setLevel,ite_eq_right (by omega : S.card≠k+1)] using nz)
       let seed := (generatedAt k good).filter keep
       have below (S : LowerFace n) (ss:S.card=k+1) (ks:keep S) (T : LowerFace n) (st:T⊂S) : a' T=a T ∧ f' T=f T := by
         have lt := Finset.card_lt_card st
@@ -125,7 +129,7 @@ theorem hierarchy_service (h : ℕ) :
         have ss := mem_ordinary.mp (Finset.mem_filter.mp (seedWas S hs)).1
         have ks := (Finset.mem_filter.mp hs).2
         exact (prevRank.rank.generated S (seedWas S hs)).rebase Finset.univ S ss a a' old (z S) (w S)
-          (fun T sub => (below S ss ks T sub).1) good (fun I nz => valid S ss.le ks I (by simpa only [setLevel,if_pos ss] using nz))
+          (fun T sub => (below S ss ks T sub).1) good (fun I nz => valid S ss.le ks I (by simpa only [setLevel,ite_eq_left ss] using nz))
       have fixed (S) (hs:S∈fixedAt k good) : S∈fixedAt k old :=
         Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hs).1,loses S (Finset.mem_filter.mp hs).2⟩
       obtain ⟨v,F,rank,stable⟩ := level n ((le_max_right ..).trans hn) good down δ (small.trans (min_le_right ..)) extend
@@ -134,12 +138,12 @@ theorem hierarchy_service (h : ℕ) :
       refine ⟨_,_,⟨a',v,f',F,newLower,rank,rfl,rfl⟩,?_⟩
       intro S ss ks
       by_cases eq : S.card=k+1
-      · simp only [setLevel,if_pos eq]
+      · simp only [setLevel,ite_eq_left eq]
         by_cases gd : good S
         · have hs : S∈fixedAt k good := Finset.mem_filter.mpr ⟨mem_ordinary.mpr eq,gd⟩
           exact ⟨(rank.rank.identity S hs).trans (prevRank.rank.identity S (fixed S hs)).symm,(rank.units S hs).trans (prevRank.units S (fixed S hs)).symm⟩
         · exact stable S (Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨mem_ordinary.mpr eq,gd⟩,ks⟩)
-      · simpa only [setLevel,if_neg eq] using unchanged S (by omega) ks
+      · simpa only [setLevel,ite_eq_right eq] using unchanged S (by omega) ks
 
 
 /-- All lower dependencies of an abstract set avoid the physical deletions.

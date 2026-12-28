@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteClosingDamage
+module
+
+public import DesignThresholds.PartiteClosingDamage
+
+@[expose] public section
 
 /-! In rank one the empty ridge is the only possible closure record. A
 single hypothetical damage observation would contradict Lemma 10 on a

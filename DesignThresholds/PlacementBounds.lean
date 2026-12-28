@@ -1,5 +1,9 @@
-import DesignThresholds.GreedyPlacement
-import Mathlib.Tactic.Ring
+module
+
+public import DesignThresholds.GreedyPlacement
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Uniform finite constants and application of the §4 placement observation. -/
 noncomputable section

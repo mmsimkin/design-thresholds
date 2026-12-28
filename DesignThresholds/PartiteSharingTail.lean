@@ -1,5 +1,9 @@
-import DesignThresholds.BulkProduct
-import Mathlib.Tactic
+module
+
+public import DesignThresholds.BulkProduct
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Simultaneous loads of independent bounded link contributions in Appendix A.3. -/
 noncomputable section
@@ -38,7 +42,7 @@ theorem simultaneous_loads (L : Law Ω) (tests : Finset T) (X : T → ∀ i, Ω 
     exact h
   by_contra! fail
   have all : (1:ℝ) = prob L (fun _ => True) := by
-    simp only [prob,if_true, ← Fintype.prod_sum,L.total,prod_const_one]
+    simp only [prob,ite_true, ← Fintype.prod_sum,L.total,prod_const_one]
   have cover := prob_cover L tests (fun _ => True) bad (fun o _ => by
     obtain ⟨t,ht,out⟩ := fail o
     exact ⟨t,ht,out⟩)

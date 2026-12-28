@@ -1,4 +1,8 @@
-import DesignThresholds.DependentRank
+module
+
+public import DesignThresholds.DependentRank
+
+@[expose] public section
 
 /-! Terminal pivots use actual positive main blocks. The sparse set of
 currently forbidden lifts may depend on the recorded past, and is charged
@@ -42,7 +46,7 @@ private theorem terminal_test {E Ω : Type*} [DecidableEq E] {w : Ω→ℝ} {U :
         exact_mod_cast (card_le_card (cover H)).trans (card_union_le _ _)
       exact_mod_cast (show (lam:ℝ)≤(hits H).card by linarith only [lt_of_not_ge few,room,count,minimum x hx pos])
     by_cases bad : b*Real.log n≤((P x∩L).card:ℝ)
-    · simp only [if_pos bad]
+    · simp only [ite_eq_left bad]
       apply le_trans (mul_le_mul_of_nonneg_left (expect_mono domain pn p1 (Y:=fun _=>1) (fun H _=>by split <;> norm_num)) pos.le)
       simp [Bernoulli.expect_const]
     · simp [bad,yes _ bad,Bernoulli.expect_const]
@@ -84,7 +88,7 @@ theorem ordinary_terminal_call {q r n lam : ℕ} {γ p K b a minD lost : ℝ}
       intro e he se
       obtain rfl := eq_of_subset_of_card_le se ((mem_ordinary.mp he).trans sr.symm).le
       simp [degree,no,zero]
-    change mixed w U _ p (fun x H=>if ¬∃Y⊆_,Batch F O q r lam γ m marked S Y then 1 else 0)≤_
+    change mixed w U (F.domain q S) p (fun x H=>if ¬∃Y⊆(P x∩F.domain q S)∪H,Batch F O q r lam γ m marked S Y then 1 else 0)≤_
     simp only [yes,not_true_eq_false,if_false,mixed_constant,mul_zero]
     exact mul_nonneg (mass_nonneg nn) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
   · have eq := F.terminalPool_eq (q:=q) (lam:=lam) O γ m S sr zero
@@ -153,7 +157,7 @@ theorem partite_terminal_call {q r n lam : ℕ} {γ p K b a minD lost : ℝ}
       intro e he se
       obtain rfl := eq_of_subset_of_card_le se ((mem_partite.mp he).1.trans sr.symm).le
       simp [degree,no,zero]
-    change mixed w U _ p (fun x H=>if ¬∃Y⊆_,Partite.Batch F O r lam γ m marked S Y then 1 else 0)≤_
+    change mixed w U (F.domain S) p (fun x H=>if ¬∃Y⊆(P x∩F.domain S)∪H,Partite.Batch F O r lam γ m marked S Y then 1 else 0)≤_
     simp only [yes,not_true_eq_false,if_false,mixed_constant,mul_zero]
     exact mul_nonneg (mass_nonneg nn) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
   · have eq := F.terminalPool_eq (lam:=lam) O γ m S sr zero

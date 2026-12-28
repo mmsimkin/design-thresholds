@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteRunFrame
+module
+
+public import DesignThresholds.PartiteRunFrame
+
+@[expose] public section
 
 /-! Commit one proposed batch, including the initial closure. All upper
 and lower prices are booked before testing the empty-set obstruction. -/

@@ -1,4 +1,8 @@
-import DesignThresholds.ArrivalRates
+module
+
+public import DesignThresholds.ArrivalRates
+
+@[expose] public section
 
 /-! Low-face cardinality and both separation tests on common physical
 outcomes, with finite error probabilities throughout. -/

@@ -1,5 +1,9 @@
-import DesignThresholds.SparseRun
-import DesignThresholds.SparseScales
+module
+
+public import DesignThresholds.SparseRun
+public import DesignThresholds.SparseScales
+
+@[expose] public section
 /-! Uniform quantifiers and composition for the sparse filling list. -/
 noncomputable section
 namespace DesignThresholds.PartiteList
@@ -99,7 +103,7 @@ theorem sparse_of_stages {q s D d : ℕ} (room : s<q) (expPos : 0<d) (stage : St
   have Kface : (b:ℝ)^(s+1)*K+B ≤ g := logK.trans (by simpa only [pow_one] using pow_le_pow_right₀ log1 (show 1≤d from expPos))
   have pad : (b:ℝ)^s*(ε*n) ≤ m := (by nlinarith only [mul_le_mul_of_nonneg_right eb (Nat.cast_nonneg n : (0:ℝ)≤n)] : (b:ℝ)^s*(ε*n)≤δ*n) |>.trans lo
   obtain ⟨P,fill,peakP,ridgeP,oldP⟩ := terminal_parent (F := Fin (D*n)) k s b (by omega) msize C f e fib peak
-    (mul_nonneg ep.le (Nat.cast_nonneg _)) pad (by simpa only [Nat.add_sub_cancel] using ridge)
+    (mul_nonneg ep.le (Nat.cast_nonneg _)) pad (by simpa only [Nat.add_sub_cancel] using! ridge)
   have use := steps ι V cq cv C (fun T S h ht hs u => (ridge T S h ht hs u).trans
     (mul_le_mul_of_nonneg_right ea (Nat.cast_nonneg _))) peak p pFib
   have mr : (1+(B:ℝ))*m ≤ ξ/4*n := by

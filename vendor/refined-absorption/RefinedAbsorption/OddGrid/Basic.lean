@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: simplify both endpoint indicators with the explicit equality split.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.GridRefiner.Labels
 
@@ -139,7 +140,7 @@ lemma lcls_walkL (p : V) (tl : List V) (h : (p :: tl).IsChain (· ≠ ·)) (w : 
       (if v = p then w else 0) + (-1) ^ (tl.length + 1) *
         (if v = (p :: tl).getLast (List.cons_ne_nil _ _) then w else 0) := by
   induction tl generalizing p w with
-  | nil => simp only [walkL, lcls, List.getLast_singleton]; split_ifs <;> simp
+  | nil => by_cases hv : v = p <;> simp [walkL, lcls, hv]
   | cons q rest ih =>
     have hpq : p ≠ q := (List.isChain_cons_cons.1 h).1
     have h' := (List.isChain_cons_cons.1 h).2

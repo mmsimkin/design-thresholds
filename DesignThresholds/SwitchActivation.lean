@@ -1,5 +1,9 @@
-import DesignThresholds.SwitchStates
-import DesignThresholds.RoleActivation
+module
+
+public import DesignThresholds.SwitchStates
+public import DesignThresholds.RoleActivation
+
+@[expose] public section
 
 /-! Activate any compatible choice of states on the current switch tickets. -/
 noncomputable section
@@ -51,8 +55,8 @@ theorem decomp_of_matching {r q : ℕ} {V : Type*} [DecidableEq V]
       · rintro ⟨b,hb⟩; exact ⟨b,(mem_filter.mp hb).1,mem_powersetCard.mpr ⟨(mem_filter.mp hb).2,rank⟩⟩
     change (blocks.filter (f⊆·)).card=_
     by_cases fIn : f∈faces
-    · rw [if_pos fIn]; exact Nat.le_antisymm one (pos.mp fIn)
-    · rw [if_neg fIn]; exact Nat.eq_zero_of_not_pos (fun h => fIn (pos.mpr h))
+    · rw [ite_eq_left fIn]; exact Nat.le_antisymm one (pos.mp fIn)
+    · rw [ite_eq_right fIn]; exact Nat.eq_zero_of_not_pos (fun h => fIn (pos.mpr h))
 
 /-- Current ticket indices may form any subfamily of the persistent history.
 Only the chosen root occurrences need to have pairwise disjoint boundaries.
@@ -110,7 +114,7 @@ theorem activate_on (s : PhysicalHistory draw n) (ids on : Finset T) (u : T→Vi
       · obtain ⟨i,hi,hw⟩ := mem_biUnion.mp w
         exact insert i hi (mem_union_left _ hw)
       · obtain ⟨i,hi,row⟩ := (mem_covered _).mp (rootCover ▸ rt)
-        exact insert i (sub hi) (mem_union_right _ (by simpa only [if_pos hi] using row))
+        exact insert i (sub hi) (mem_union_right _ (by simpa only [ite_eq_left hi] using row))
   have apartK : Disjoint (univ.biUnion draw.K) (covered rows occ) := by
     rw [coverage,disjoint_union_right]
     refine ⟨?_,apart.symm.mono_left subset_union_left⟩

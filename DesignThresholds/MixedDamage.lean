@@ -1,5 +1,11 @@
-import DesignThresholds.PhysicalDamage
-import DesignThresholds.DamageSlices
+module
+
+public import DesignThresholds.PhysicalDamage
+public import DesignThresholds.DamageSlices
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 namespace DesignThresholds.ReservePattern
@@ -43,7 +49,7 @@ theorem partiteRootOrder_image (hn : 0 < n) (R : Finset (Fin q)) {e : Finset (Fi
       rw [typeEq]
       exact Finset.subset_of_eq parts (Finset.mem_image_of_mem Prod.fst j.prop))
     unfold partiteRootOrder
-    simp only [Function.Embedding.coeFn_mk,dif_pos ex]
+    simp only [Function.Embedding.coeFn_mk,dite_eq_left ex]
     exact ex.choose_spec.1
   · simp [card_fixed,hr,(mem_partite.mp he).1]
 
@@ -120,7 +126,7 @@ theorem partite_damage_charge {k q n : ℕ} (hrq : k+1 ≤ q) (hn : 0 < n)
   have good' : ¬ patternCountFailure q r n (q*n)
       (fun S i => partAlphabet S r n (newPos i)) (fun S a => ∀ j, a j ∈ partAlphabet S r n (oldPos j))
       (fun S => fullPool (partAlphabet S r n)) p ε H := by
-    simpa only [partAlphabet_mem,full_partite] using good
+    simpa only [partAlphabet_mem,full_partite] using! good
   rw [← dc]
   apply all_type_damage_charge ridges badAt kind types existsType valid many
   intro R hR times enough
@@ -152,7 +158,7 @@ theorem partite_damage_charge {k q n : ℕ} (hrq : k+1 ≤ q) (hn : 0 < n)
       have result := damage (idx j) e old
       change kind e = R at typ
       subst R
-      simpa only [Function.comp_apply,atTime] using result)
+      simpa only [Function.comp_apply,atTime] using! result)
   let b := (historyPositions ↥(domain R r) k).card
   have width : (b:ℝ) ≤ B := by exact_mod_cast bound_positions ht
   have errPos : 0 ≤ ((q:ℝ)*n)^((m:ℝ)-1/4) := Real.rpow_nonneg (by positivity) _

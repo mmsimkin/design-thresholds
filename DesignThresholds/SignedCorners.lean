@@ -1,6 +1,10 @@
-import DesignThresholds.PeakPlacement
-import DesignThresholds.FillingList
-import DesignThresholds.TensorSpan
+module
+
+public import DesignThresholds.PeakPlacement
+public import DesignThresholds.FillingList
+public import DesignThresholds.TensorSpan
+
+@[expose] public section
 
 /-! Signed corners of a difference box, including degenerate edges and
 singleton coordinates. The same corner enumeration records the unsigned
@@ -28,7 +32,7 @@ theorem Box.abs_sign (b : Box A V) (S : Finset A) : |b.sign S|≤1 := by
   · have eq : b.sign S=(-1)^S.card := by
       unfold sign
       rw [←prod_const]
-      exact prod_congr rfl (fun i hi => if_pos (sub hi))
+      exact prod_congr rfl (fun i hi => ite_eq_left (sub hi))
     simp [eq]
   · obtain ⟨i,hi,out⟩ := Finset.not_subset.mp sub
     have eq : b.sign S=0 := prod_eq_zero hi (by simp [negSign,out])

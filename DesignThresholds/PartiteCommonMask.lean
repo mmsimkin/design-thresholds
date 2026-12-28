@@ -1,8 +1,12 @@
-import DesignThresholds.PartiteMaskRegular
-import DesignThresholds.PartiteMaskSwitch
-import DesignThresholds.PartiteMaskSizes
-import DesignThresholds.PartiteMaskRidges
-import DesignThresholds.CommonRealization
+module
+
+public import DesignThresholds.PartiteMaskRegular
+public import DesignThresholds.PartiteMaskSwitch
+public import DesignThresholds.PartiteMaskSizes
+public import DesignThresholds.PartiteMaskRidges
+public import DesignThresholds.CommonRealization
+
+@[expose] public section
 
 /-! A common physical draw for the transversal rainbow host, every part-ordered
 switch root and the uniform two-test reserve estimates. -/

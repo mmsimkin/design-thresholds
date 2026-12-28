@@ -1,4 +1,8 @@
-import DesignThresholds.CopyRecipes
+module
+
+public import DesignThresholds.CopyRecipes
+
+@[expose] public section
 
 /-! Survivor-preserving reconstruction of the physical top-rank copy families. -/
 noncomputable section
@@ -45,10 +49,10 @@ private theorem assemble {n q h w N oldCap M : ℕ} {X Y forbidden : Finset (Sit
   classical
   let J := assembledCopies X a σ
   let row := assembledRows X signed
-  have atX (S) (hs:S∈X) : J S={S} := if_pos hs
-  have atY (S) (hs:S∈Y) : J S=packing (a S).pattern (σ S) := if_neg (fun hx => Finset.disjoint_left.mp apart hx hs)
-  have rowX (S) (hs:S∈X) : row S=unitRow S := if_pos hs
-  have rowY (S) (hs:S∈Y) : row S=signed S := if_neg (fun hx => Finset.disjoint_left.mp apart hx hs)
+  have atX (S) (hs:S∈X) : J S={S} := ite_eq_left hs
+  have atY (S) (hs:S∈Y) : J S=packing (a S).pattern (σ S) := ite_eq_right (fun hx => Finset.disjoint_left.mp apart hx hs)
+  have rowX (S) (hs:S∈X) : row S=unitRow S := ite_eq_left hs
+  have rowY (S) (hs:S∈Y) : row S=signed S := ite_eq_right (fun hx => Finset.disjoint_left.mp apart hx hs)
   change CopySystem q h w X Y forbidden good P J row B ε
   refine ⟨atX,rowX,?_,?_,?_,?_,?_,?_⟩
   · intro S hs T ht ne
@@ -130,15 +134,15 @@ theorem repair_copy_state {n q h w N oldCap n₀ M : ℕ} {X₀ Y₀ forbidden�
         after.weights S=before.weights S ∧ after.copy S=before.copy S ∧ after.signed S=before.signed S := by
   classical
   let a := fun S => if m:S∈Y \ seed then (vacant S m).choose else before.recipes S
-  have retain (S) (hs:S∈seed) : a S=before.recipes S := dif_neg (fun h => (Finset.mem_sdiff.mp h).2 hs)
+  have retain (S) (hs:S∈seed) : a S=before.recipes S := dite_eq_right (fun h => (Finset.mem_sdiff.mp h).2 hs)
   have valid (S) (hs:S∈Y) : (a S).Valid q h w oldCap S P := by
     by_cases m:S∈seed
     · rw [retain S m]
       exact (before.valid S (was m)).stable (mem_ordinary.mp (rankY hs)) (parents S m)
     · have openSite := Finset.mem_sdiff.mpr ⟨hs,m⟩
-      simpa only [a,dif_pos openSite] using (vacant S openSite).choose_spec
+      simpa only [a,dite_eq_left openSite] using (vacant S openSite).choose_spec
   have saved (S) (hs:S∈seed) : before.copy S=packing (before.recipes S).pattern (before.assign S) :=
-    if_neg (fun x => Finset.disjoint_left.mp priorApart x (was hs))
+    ite_eq_right (fun x => Finset.disjoint_left.mp priorApart x (was hs))
   have pared := before.placed.retain seed was X forbidden P good (fun S hs T ht => by
       obtain ⟨inc,sz⟩ := Finset.mem_powersetCard.mp ht
       have sr := mem_ordinary.mp (rankY (kept hs))
@@ -163,7 +167,7 @@ theorem repair_copy_state {n q h w N oldCap n₀ M : ℕ} {X₀ Y₀ forbidden�
       Divisible Finset.univ q (h+1) (fun I => Copies.indicator (packing (a S).pattern (σ S)) I-signed S I) := by
     by_cases m:S∈seed
     · have notX : S∉X₀ := fun hx => Finset.disjoint_left.mp priorApart hx (was m)
-      have oldRow : assembledRows X₀ before.signed S=before.signed S := if_neg notX
+      have oldRow : assembledRows X₀ before.signed S=before.signed S := ite_eq_right notX
       have inOld := Finset.mem_union_right X₀ (was m)
       have proj := before.system.projected S inOld
       have congr := before.system.congruent S inOld
@@ -171,17 +175,17 @@ theorem repair_copy_state {n q h w N oldCap n₀ M : ℕ} {X₀ Y₀ forbidden�
       have cp := saved S m
       change assembledCopies X₀ before.recipes before.assign S=_ at cp
       rw [cp] at congr
-      rw [show signed S=before.signed S from if_pos m,retain S m,(same S m).1]
+      rw [show signed S=before.signed S from ite_eq_left m,retain S m,(same S m).1]
       exact ⟨fun I sm => (proj I sm).trans (congrFun (subfaceSum_unchanged (parents S m) ((mem_ordinary.mp (rankY hs)) ▸ sm)) I),congr⟩
-    · simpa only [signed,if_neg m,dif_pos hs] using (physical S hs).choose_spec
+    · simpa only [signed,ite_eq_right m,dite_eq_left hs] using (physical S hs).choose_spec
   have assembled := assemble a σ v W signed one rankX apart avoidX valid stage (fun S hs => (physicalRow S hs).1)
     (fun S hs => (physicalRow S hs).2) lowerFresh prior fixedGood sparse
   refine ⟨⟨a,σ,v,W,signed,valid,stage,assembled⟩,?_⟩
   intro S hs
   obtain ⟨sa,sv,sw⟩ := same S hs
-  refine ⟨retain S hs,sa,sw,sv,?_,if_pos hs⟩
+  refine ⟨retain S hs,sa,sw,sv,?_,ite_eq_left hs⟩
   change assembledCopies X a σ S=before.copy S
-  rw [assembledCopies,if_neg (fun hx => Finset.disjoint_left.mp apart hx (kept hs)),saved S hs,retain S hs,sa]
+  rw [assembledCopies,ite_eq_right (fun hx => Finset.disjoint_left.mp apart hx (kept hs)),saved S hs,retain S hs,sa]
 
 
 /-- Calibration shared by initialization and every subsequent copy repair.

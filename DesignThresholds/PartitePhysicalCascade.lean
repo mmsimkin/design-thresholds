@@ -1,6 +1,10 @@
-import DesignThresholds.ClosingOverload
-import DesignThresholds.ClosingConstants
-import DesignThresholds.PartiteEmptyBudget
+module
+
+public import DesignThresholds.ClosingOverload
+public import DesignThresholds.ClosingConstants
+public import DesignThresholds.PartiteEmptyBudget
+
+@[expose] public section
 
 /-! Exclusion of an empty deletion on the actual role history and surviving
 reserve, including an archive which has not yet been published as a repair. -/

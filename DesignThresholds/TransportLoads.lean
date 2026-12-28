@@ -1,5 +1,9 @@
-import DesignThresholds.TemplateTransport
-import DesignThresholds.TemplateUpdates
+module
+
+public import DesignThresholds.TemplateTransport
+public import DesignThresholds.TemplateUpdates
+
+@[expose] public section
 
 /-! Physical incidence counts in the two fixed states of each current absorber. -/
 namespace DesignThresholds.Template.PieceStates

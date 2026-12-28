@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteBulkHost
+module
+
+public import DesignThresholds.PartiteBulkHost
+
+@[expose] public section
 
 /-! The law and first moments of the §2 partite construction, using
 physical permitted q-blocks as coordinates and the actual labelled alternatives. -/
@@ -24,7 +28,7 @@ theorem draw {n q r lam : ℕ} (m : Face q n → ℕ) (Y Z : Finset (Face q n))
     (cap : ∀ f,m f ≤ lam) (w : Face q n → ℝ) (wn : ∀ t,0≤w t)
     (off : ∀ t,t ∉ blocks r m Y Z → w t=0)
     {err : ℝ} (rows : ∀ f∈partite q n r, |(Fractional.residual m Y f:ℝ) - ∑ t∈star (partite q n q) f,w t| ≤ err)
-    {p pAux scale P : ℝ} (hp : 0≤p ∧ p≤1) (ha : 0≤pAux ∧ pAux≤1) (hs : 0≤scale) (pp : 0≤P)
+    {p pAux scale P : ℝ} (hp : 0≤p ∧ p≤1) (ha : 0≤pAux ∧ pAux≤1) (hs : 0 ≤ scale) (pp : 0≤P)
     (budget : ∀ i : host q Z, scale*w i.val+(q.choose r*lam:ℕ)*P ≤ pAux) :
     ∃ W : ActionWeights (Alt (q := q) r m Y Z), MomentData m Y Z W lam p pAux scale P err := by
   classical

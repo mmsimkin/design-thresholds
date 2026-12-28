@@ -1,4 +1,8 @@
-import DesignThresholds.BulkBalls
+module
+
+public import DesignThresholds.BulkBalls
+
+@[expose] public section
 
 /-! Sum failure probabilities over realized histories, paying a uniform
 conditional error only once. -/

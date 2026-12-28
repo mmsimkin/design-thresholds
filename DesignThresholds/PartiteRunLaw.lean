@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteRunTrace
+module
+
+public import DesignThresholds.PartiteRunTrace
+
+@[expose] public section
 
 /-! Physical all-rank partite completion on the pre-generated arm lists. -/
 noncomputable section

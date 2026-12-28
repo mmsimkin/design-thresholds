@@ -1,6 +1,10 @@
-import DesignThresholds.ReservePattern
-import DesignThresholds.RootedRate
-import DesignThresholds.PatternAssignments
+module
+
+public import DesignThresholds.ReservePattern
+public import DesignThresholds.RootedRate
+public import DesignThresholds.PatternAssignments
+
+@[expose] public section
 
 /-! Rooted reserve counts for the physical depth-two pattern of §7. -/
 noncomputable section
@@ -140,7 +144,7 @@ theorem rooted_estimate_on [Fintype V] (a : ↥(fixed root) ↪ V) (alphabet : �
       (fun T => (coordinates (fixed root) T).image a) (coordinates (free root r)) pos rank inside
       (fun f hf => rootedFaces_card root r hf hr) hp hp' ht
       (by simpa only [Fintype.card_coe,card_free,card_required] using tilt)
-    simpa only [Fintype.card_coe,card_free,card_required] using h
+    simpa only [Fintype.card_coe,card_free,card_required] using! h
 
 
 /-- All ambient vertices are available at each free ordinary position. -/

@@ -1,7 +1,11 @@
-import DesignThresholds.PartiteExchange
-import DesignThresholds.Switch
-import DesignThresholds.BalancedReserve
-import DesignThresholds.BulkGadgets
+module
+
+public import DesignThresholds.PartiteExchange
+public import DesignThresholds.Switch
+public import DesignThresholds.BalancedReserve
+public import DesignThresholds.BulkGadgets
+
+@[expose] public section
 
 /-! Physical restricted-word marginals, including the exact denominator of a
 ridge projection and the error in the residual demand after thinning. -/
@@ -99,7 +103,7 @@ theorem residual_projection (m : Finset (Fin q×Fin n)→ℕ) (Y : Finset (Finse
   let P := typedPool J e
   have eq (f) : (Fractional.residual m Y f:ℝ)=(m f:ℝ)-(if f∈Y then 1 else 0:ℝ) := by
     by_cases h : f∈Y
-    · simp only [Fractional.residual,h,if_pos,Nat.cast_sub (show 1 ≤ m f from positive f h),Nat.cast_one]
+    · simp only [Fractional.residual,h,ite_eq_left,Nat.cast_sub (show 1 ≤ m f from positive f h),Nat.cast_one]
     · simp [Fractional.residual,h]
   simp only [eq,sum_sub_distrib,Robust.projection,Nat.cast_sum,typedPool,ReserveThinning.faceProjection,
     ReserveThinning.intersectionCount]

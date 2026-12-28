@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteListMove
-import DesignThresholds.PartiteListEmbed
+module
+
+public import DesignThresholds.PartiteListMove
+public import DesignThresholds.PartiteListEmbed
+
+@[expose] public section
 
 /-! Accounting for the two physical blocks appended per link occurrence.
 Ridges and faces meeting the moving part see only their own current link
@@ -32,10 +36,10 @@ private theorem parent_assemble {R : Type*} [AddCommMonoid R] (i : ι) (p : V �
          apply Fintype.sum_equiv split
          intro y
          by_cases h : p (y i)=v i ∧ rest y=rest v
-         · rw [if_pos ((test y).mpr h)]
-           exact (if_pos h).symm
-         · rw [if_neg ((test y).not.mpr h)]
-           exact (if_neg h).symm
+         · rw [ite_eq_left ((test y).mpr h)]
+           exact (ite_eq_left h).symm
+         · rw [ite_eq_right ((test y).not.mpr h)]
+           exact (ite_eq_right h).symm
        _ = _ := by
          rw [Fintype.sum_prod_type]
          simp only [F,ite_and]
@@ -72,15 +76,15 @@ theorem off_assemble {R : Type*} [AddCommMonoid R] (i : ι) (L : V → (Other i 
          apply Fintype.sum_equiv (Equiv.funSplitAt i V)
          intro v
          by_cases h : (fun j : S => v j.val.val)=offAssign i S u
-         · rw [if_pos ((equiv v).mpr h)];exact (if_pos h).symm
-         · rw [if_neg ((equiv v).not.mpr h)];exact (if_neg h).symm
+         · rw [ite_eq_left ((equiv v).mpr h)];exact (ite_eq_left h).symm
+         · rw [ite_eq_right ((equiv v).not.mpr h)];exact (ite_eq_right h).symm
        _ = _ := by
          rw [Fintype.sum_prod_type]
          apply sum_congr rfl
          intro v _
          apply sum_congr (by ext; simp)
          intro z _
-         by_cases h : (fun j : S => z j.val)=offAssign i S u <;> simp only [G,h,if_true,if_false]
+         by_cases h : (fun j : S => z j.val)=offAssign i S u <;> simp only [G,h,ite_true,ite_false]
 
 /-- Exact load on a prescription containing the moving part. -/
 theorem on_move (i : ι) (p : V → V) (L : V → (Other i → V) → ℕ)

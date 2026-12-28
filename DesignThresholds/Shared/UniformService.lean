@@ -1,4 +1,8 @@
-import DesignThresholds.Shared.FixedCoverEntropy
+module
+
+public import DesignThresholds.Shared.FixedCoverEntropy
+
+@[expose] public section
 
 /-! The deterministic adaptive service conclusion of Proposition 7. -/
 noncomputable section

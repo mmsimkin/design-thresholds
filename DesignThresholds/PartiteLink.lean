@@ -1,5 +1,9 @@
-import DesignThresholds.OrdinaryLink
-import DesignThresholds.PartiteGround
+module
+
+public import DesignThresholds.OrdinaryLink
+public import DesignThresholds.PartiteGround
+
+@[expose] public section
 
 /-! Links at a transversal pivot keep all n labels in each unused part. The
 fixed-root bijection transfers conditional projections between physical types. -/

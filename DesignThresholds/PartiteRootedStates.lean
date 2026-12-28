@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteAbsorberColors
-import DesignThresholds.PartiteMultiBalance
+module
+
+public import DesignThresholds.PartiteAbsorberColors
+public import DesignThresholds.PartiteMultiBalance
+
+@[expose] public section
 
 /-! The two physical states and the rooted old-subset condition on the
 coloured anti-clique construction. The size bound counts occurrences in the

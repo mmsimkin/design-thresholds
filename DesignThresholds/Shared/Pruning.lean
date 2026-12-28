@@ -1,6 +1,10 @@
-import DesignThresholds.Shared.Extraction
-import DesignThresholds.Shared.Cost
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import DesignThresholds.Shared.Extraction
+public import DesignThresholds.Shared.Cost
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-! Deterministic family restrictions for Proposition 7 (§5.1). -/
 
@@ -36,7 +40,7 @@ theorem prune (t : ℝ) (ht : 0 < t) (ht' : t ≤ 1/2) (A : Finset (Finset E)) (
   by_cases h : Stable t A
   · exact ⟨A, Finset.Subset.rfl, hA, h, by simp⟩
   unfold Stable at h
-  push_neg at h
+  push Not at h
   obtain ⟨e, he, hrare⟩ := h
   let C := A.filter (e ∉ ·)
   have sub : C ⊆ A := Finset.filter_subset ..

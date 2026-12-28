@@ -1,5 +1,9 @@
-import DesignThresholds.PivotStage
-import DesignThresholds.TerminalPivot
+module
+
+public import DesignThresholds.PivotStage
+public import DesignThresholds.TerminalPivot
+
+@[expose] public section
 
 /-! The ordinary terminal star retains its sharp factorial coefficient after
 all physical precover exclusions. -/

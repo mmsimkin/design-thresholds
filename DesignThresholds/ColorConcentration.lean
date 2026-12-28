@@ -1,6 +1,10 @@
-import DesignThresholds.BulkProduct
-import Mathlib.Logic.Function.Basic
-import Mathlib.Data.Fintype.Prod
+module
+
+public import DesignThresholds.BulkProduct
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Data.Fintype.Prod
+
+@[expose] public section
 
 /-! Bounded differences for the independent categorical outcomes at physical
 faces in §6. Arbitrary changes of a colour count as one coordinate change. -/

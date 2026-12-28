@@ -1,6 +1,10 @@
-import DesignThresholds.HistoryFinish
-import DesignThresholds.BandRates
-import DesignThresholds.CoreBudget
+module
+
+public import DesignThresholds.HistoryFinish
+public import DesignThresholds.BandRates
+public import DesignThresholds.CoreBudget
+
+@[expose] public section
 
 /-! The main-law hypotheses of Proposition 16 on an actual low-face history. -/
 noncomputable section

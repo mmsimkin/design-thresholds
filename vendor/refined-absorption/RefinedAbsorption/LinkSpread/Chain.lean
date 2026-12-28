@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: rewrite membership in nested filters before unfolding the lifted ends.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.LinkSpread.Flat
 public import RefinedAbsorption.Placement.ChainLevelsE
@@ -76,8 +77,10 @@ theorem mdeg_liftEnds_eq_sum (X : Finset E) (S : Finset (Fin n)) :
   rw [card_eq_sum_card_fiberwise (f := tg) (t := X.image tg)
     (by intro x hx; exact mem_image_of_mem _ (mem_filter.1 hx).1)]
   refine sum_congr rfl fun T _ => congrArg card ?_
-  ext x
-  simp only [mem_filter, fibre, liftEnds]
+  apply Finset.ext
+  intro x
+  rw [mem_filter, mem_filter, mem_filter, fibre, mem_filter]
+  simp only [liftEnds]
   constructor
   · rintro ⟨⟨hx, hS⟩, rfl⟩; exact ⟨⟨hx, rfl⟩, hS⟩
   · rintro ⟨⟨hx, rfl⟩, hS⟩; exact ⟨⟨hx, hS⟩, rfl⟩

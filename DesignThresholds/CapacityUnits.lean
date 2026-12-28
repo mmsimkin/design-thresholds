@@ -1,5 +1,9 @@
-import DesignThresholds.FillingList
-import DesignThresholds.PeakPlacement
+module
+
+public import DesignThresholds.FillingList
+public import DesignThresholds.PeakPlacement
+
+@[expose] public section
 
 /-! Capacity units give a fixed index set with independently selectable
 signs for every bounded integer target. -/

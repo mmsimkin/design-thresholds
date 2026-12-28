@@ -1,5 +1,9 @@
-import DesignThresholds.DamageHistory
-import DesignThresholds.ReserveCounts
+module
+
+public import DesignThresholds.DamageHistory
+public import DesignThresholds.ReserveCounts
+
+@[expose] public section
 
 /-! Root-ordered physical assignments and the fixed-type historical damage bound of §7. -/
 noncomputable section

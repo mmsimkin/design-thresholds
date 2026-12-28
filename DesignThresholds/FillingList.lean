@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteFilling
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Fintype.Pi
+module
+
+public import DesignThresholds.PartiteFilling
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Data.Fintype.Pi
+
+@[expose] public section
 
 /-! Filling lists on equal parts. Multiplicities index actual repeated
 occurrences. An integer block coefficient of modulus at most its multiplicity

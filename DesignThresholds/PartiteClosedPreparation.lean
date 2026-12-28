@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteClosingDamage
-import DesignThresholds.ClosedPreparation
-import DesignThresholds.PartiteInstalled
+module
+
+public import DesignThresholds.PartiteClosingDamage
+public import DesignThresholds.ClosedPreparation
+public import DesignThresholds.PartiteInstalled
+
+@[expose] public section
 
 /-! Terminal deletion geometry and the subreserve in the partite installation. -/
 noncomputable section

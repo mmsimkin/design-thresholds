@@ -1,5 +1,9 @@
-import DesignThresholds.BalancedReserve
-import DesignThresholds.NamedThinning
+module
+
+public import DesignThresholds.BalancedReserve
+public import DesignThresholds.NamedThinning
+
+@[expose] public section
 
 /-! The final subreserve tested against the named extension pattern of §7. -/
 noncomputable section

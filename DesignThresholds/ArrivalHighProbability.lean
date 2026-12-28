@@ -1,4 +1,8 @@
-import DesignThresholds.PhysicalArrival
+module
+
+public import DesignThresholds.PhysicalArrival
+
+@[expose] public section
 
 /-! All four exceptional events have vanishing total mass at the stated
 early and late levels, uniformly in the joint per-block outcomes. -/

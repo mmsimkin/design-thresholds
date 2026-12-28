@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteProjection
-import DesignThresholds.PartiteCorrection
-import DesignThresholds.PartiteStrong
+module
+
+public import DesignThresholds.PartiteProjection
+public import DesignThresholds.PartiteCorrection
+public import DesignThresholds.PartiteStrong
+
+@[expose] public section
 
 /-! Positive starting weights on the physical partite block host. The minimum
 of the boundary demands agrees with the root demand on every strong completion. -/
@@ -30,7 +34,7 @@ theorem initial_strong {O : Set (Face q n)} {m : Face q n→ℕ} {Y Z : Finset (
     initialWeight r lam (Fractional.residual m Y) Z B=Fractional.residual m Y e := by
   obtain ⟨_,sub,allow,clean⟩ := mem_filter.mp strong
   apply le_antisymm (initial_face _ Z (mem_powersetCard.mpr ⟨sub,size⟩))
-  rw [initialWeight,if_neg allow]
+  rw [initialWeight,ite_eq_right allow]
   apply le_min'
   intro z hz
   have bound : Fractional.residual m Y e≤lam := (Nat.sub_le ..).trans (bounded e)
@@ -39,7 +43,7 @@ theorem initial_strong {O : Set (Face q n)} {m : Face q n→ℕ} {Y Z : Finset (
   · obtain ⟨f,hf,rfl⟩ := mem_image.mp im
     rcases clean f hf with rfl|⟨_,mass,off⟩
     · exact le_rfl
-    · simpa only [Fractional.residual,if_neg off,Nat.sub_zero,mass] using bound
+    · simpa only [Fractional.residual,ite_eq_right off,Nat.sub_zero,mass] using bound
 
 theorem typedPool_full (e : Face q n) : typedPool univ e=star (partite q n q) e := by
   unfold typedPool

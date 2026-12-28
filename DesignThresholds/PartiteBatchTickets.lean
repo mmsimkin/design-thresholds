@@ -1,7 +1,11 @@
-import DesignThresholds.PartiteGenerations
-import DesignThresholds.PartiteCurrent
-import DesignThresholds.PartiteBatchRepair
-import DesignThresholds.PartiteClosureRepair
+module
+
+public import DesignThresholds.PartiteGenerations
+public import DesignThresholds.PartiteCurrent
+public import DesignThresholds.PartiteBatchRepair
+public import DesignThresholds.PartiteClosureRepair
+
+@[expose] public section
 
 /-! One physical repair batch with chronologically tagged tickets. The
 updated records and the next closed host use the same deletion and retirement sets. -/

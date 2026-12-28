@@ -1,7 +1,11 @@
-import DesignThresholds.Shared.GreedyDrift
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.List.Permutation
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import DesignThresholds.Shared.GreedyDrift
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.List.Permutation
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-! The ordered greedy matching experiment in §5 counts unordered matchings.
 The experiment stops on an empty live set or after the requested number of picks. -/
@@ -48,12 +52,12 @@ theorem sum_historyWeight (H : Finset E) (u : ℕ) :
   | zero => simp [histories, historyWeight]
   | succ u ih =>
     by_cases live : H.Nonempty
-    · rw [histories, if_pos live, Finset.sum_biUnion]
+    · rw [histories, ite_eq_left live, Finset.sum_biUnion]
       · have group (e : E) (he : e ∈ H) :
             ∑ l ∈ (histories bd (afterPick bd H e) u).image (List.cons e), historyWeight bd H l =
               (H.card : ℝ)⁻¹ := by
           rw [Finset.sum_image (fun _ _ _ _ h => (List.cons.inj h).2)]
-          simp only [historyWeight, if_pos he, ← Finset.mul_sum, ih, mul_one]
+          simp only [historyWeight, ite_eq_left he, ← Finset.mul_sum, ih, mul_one]
         rw [Finset.sum_congr rfl group]
         simp [nsmul_eq_mul, live.card_pos.ne']
       · intro e _ f _ hef
@@ -73,7 +77,7 @@ theorem legal_of_mem {H : Finset E} {u : ℕ} {l : List E} (h : l ∈ histories 
     trivial
   | succ u ih =>
     by_cases live : H.Nonempty
-    · rw [histories, if_pos live] at h
+    · rw [histories, ite_eq_left live] at h
       obtain ⟨e, he, hl⟩ := Finset.mem_biUnion.mp h
       obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hl
       exact ⟨he, ih ha⟩
@@ -121,7 +125,7 @@ theorem weight_mul_branching {H : Finset E} {l : List E} (h : legal bd H l) (b :
     have ratio : (H.card : ℝ)⁻¹ * b 0 ≤ 1 := by
       rw [mul_comm, ← div_eq_mul_inv, div_le_one hc]
       exact h0
-    rw [List.length_cons, Finset.prod_range_succ', historyWeight, if_pos he]
+    rw [List.length_cons, Finset.prod_range_succ', historyWeight, ite_eq_left he]
     calc
       _ = ((H.card : ℝ)⁻¹ * b 0) * (historyWeight bd (afterPick bd H e) l *
         (∏ j ∈ Finset.range l.length, b (j+1))) := by ac_rfl

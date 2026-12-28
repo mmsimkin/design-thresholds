@@ -1,5 +1,14 @@
 # Hitting times and sharp thresholds for partite and ordinary designs
 
+## Palomar preparation · Lean 4.37.1 · unreleased
+
+This branch carries the two design theorems and their limiting laws forward from [version 0.1.0](https://github.com/mmsimkin/design-thresholds/tree/dccb2dd7f1af21475c385099757abf8ca9fa4429). It preserves the manuscript, its absence of a byline and the existing licenses and third-party notices.
+
+- [Challenge](Challenge.lean) states eight results with Mathlib alone. [Solution](Solution.lean) proves them from the original development. The partite case includes Latin squares. Kang, Kim, Lee and Methuku established the ordinary result first.
+- [Metadata](formalization.yaml) records the joint source-based comparison, mathematical sources, adapted formalizations, AI involvement and human project direction.
+- The port uses Lean modules, Mathlib v4.37.1 and its pinned dependencies. The [input records](docs/EXTERNAL_INPUTS.md) document the compatibility changes and upstream credits.
+- The [verification guide](docs/VERIFICATION.md) covers the audit, all eight comparisons, separate kernel checks and the GitHub preflight. The original Lean license extends to the new Challenge and Solution. The local export helper also carries the Apache-2.0 identifier.
+
 ## Version 0.1.0 · Lean 4.28.0
 
 Fix integers $q > r \ge 1$ and $\lambda \ge 1$. Take $q$ parts of size $n$. Expose the transversal $q$-blocks in a uniformly random order. With probability tending to one, the first prefix covering every transversal $r$-face at least $\lambda$ times already contains a set of distinct blocks covering each such face exactly $\lambda$ times.

@@ -1,4 +1,8 @@
-import DesignThresholds.CriticalWindow
+module
+
+public import DesignThresholds.CriticalWindow
+
+@[expose] public section
 
 /-! The number of physically deficient faces in each critical window
 converges to the Poisson law, at every fixed nonnegative integer. -/
@@ -31,6 +35,7 @@ private theorem degree_count_window {V : ℕ→Type} [∀n,DecidableEq (V n)] {r
     simp only [mem_inter,star,mem_filter]
     exact ⟨fun h=>⟨h.1,h.2.2⟩,fun h=>⟨h.1,sub h.1,h.2⟩⟩
   simp_rw [eq,degree]
+  rfl
 
 theorem ordinary_deficient_count {q r lam : ℕ} (hr : 1≤r) (rq : r<q) (lp : 1≤lam) (x : ℝ) (t : ℕ) :
     let μ := (1/(r.factorial:ℝ))*(Real.exp (-x)*(r:ℝ)^(lam-1)/(lam-1).factorial)

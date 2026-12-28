@@ -1,5 +1,9 @@
-import DesignThresholds.CutVariation
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+module
+
+public import DesignThresholds.CutVariation
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+
+@[expose] public section
 
 /-! The counting-norm inequality on each graph in Appendix A. -/
 noncomputable section
@@ -11,7 +15,7 @@ variable {V E : Type*} [Fintype V] [Fintype E]
 private theorem cross_pairs (S : Finset V) :
     (cut (id : V×V→V×V) S).card=2*S.card*(univ\S).card := by
   let T := univ\S
-  have same : cut (id : V×V→V×V) S=(S×ˢT)∪(T×ˢS) := by ext ⟨u,v⟩;simp [cut,cross,T]
+  have same : cut (id : V×V→V×V) S=(S×ˢT)∪(T×ˢS) := by ext ⟨u,v⟩;rw [cut,mem_filter]; simp [cross,T]
   have disj : Disjoint (S×ˢT) (T×ˢS) := disjoint_left.mpr (fun _ h t =>
     (mem_sdiff.mp (mem_product.mp t).1).2 (mem_product.mp h).1)
   rw [same,card_union_of_disjoint disj,card_product,card_product]
@@ -37,7 +41,7 @@ theorem poincare [Nonempty V] (ends : E→V×V) {a : ℝ} (ap : 0<a)
     · have paid := expands S half
       nlinarith only [mul_le_mul_of_nonneg_left paid np.le,mul_le_mul_of_nonneg_left ts (mul_nonneg ap.le (Nat.cast_nonneg S.card))]
     · have same : cut ends T=cut ends S := by
-        ext e; simp only [cut,mem_filter,mem_univ,true_and,cross,T,mem_sdiff,not_not]; tauto
+        ext e; rw [cut, cut, mem_filter, mem_filter]; simp only [mem_univ,true_and,cross,T,mem_sdiff,not_not]; tauto
       have paid := expands T (by omega)
       rw [same] at paid
       nlinarith only [mul_le_mul_of_nonneg_left paid np.le,

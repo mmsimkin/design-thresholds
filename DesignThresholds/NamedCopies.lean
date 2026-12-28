@@ -1,4 +1,8 @@
-import DesignThresholds.CopyPattern
+module
+
+public import DesignThresholds.CopyPattern
+
+@[expose] public section
 
 /-! Signed top-rank fillings turned into disjoint private-copy patterns. -/
 noncomputable section
@@ -50,13 +54,13 @@ theorem relocated_tokens (D : Finset V) (r : ℕ) (z : Weights V) (f : V→V)
   rw [signed_tokens D r z (fun B => indicator {B.image f} T)]
   by_cases inside : T∈(D.image f).powersetCard r
   · obtain ⟨B,hB,rfl⟩ := Finset.mem_image.mp (powerset_relabel inj r ▸ inside)
-    rw [trim,if_pos inside,relabel_image f z inj (Finset.mem_powersetCard.mp hB).1,
+    rw [trim,ite_eq_left inside,relabel_image f z inj (Finset.mem_powersetCard.mp hB).1,
       Finset.sum_eq_single_of_mem B hB]
     · simp [indicator]
     · intro E hE ne
       have notEq : B.image f ≠ E.image f := fun eq => ne (localInjective inj r hB hE eq).symm
       simp [indicator,notEq]
-  · rw [trim,if_neg inside]
+  · rw [trim,ite_eq_right inside]
     apply Finset.sum_eq_zero
     intro B hB
     have notEq : T ≠ B.image f := fun eq => inside (eq ▸ (powerset_relabel inj r ▸ Finset.mem_image_of_mem _ hB))
@@ -109,7 +113,7 @@ def signedPattern (dis : Disjoint O W) (rank : root∈ordinary q r) :
 
 theorem signedPattern_bound (dis : Disjoint O W) (rank : root∈ordinary q r) :
     (signedPattern O W z root dis rank).card ≤ mass (O∪W) r z*(q.choose r)^2 := by
-  simpa only [Finset.card_univ,Fintype.card_coe,card_occurrences] using
+  simpa only [Finset.card_univ,Fintype.card_coe,card_occurrences] using!
     Named.pattern_bound root (tokenRow O W z) (rootEquiv O W z root dis rank)
       (Function.Embedding.subtype _) Finset.univ (tokenPos O W z) rank
 
@@ -152,7 +156,7 @@ private theorem realized_row {I : Type*} (B : Finset V) (sub : B⊆O∪W) (dis :
   constructor
   · intro hx
     obtain ⟨o|w,hw,rfl⟩ := Finset.mem_map.mp hx
-    · exact Finset.mem_union_left _ (Finset.mem_inter.mpr ⟨by simpa [rawRow] using hw,o.property⟩)
+    · exact Finset.mem_union_left _ (Finset.mem_inter.mpr ⟨by simpa [rawRow] using! hw,o.property⟩)
     · apply Finset.mem_union_right
       exact Finset.mem_image.mpr ⟨w,by simpa [rawRow,namedSupport] using hw,rfl⟩
   · intro hx

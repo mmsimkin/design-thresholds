@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteTerminal
+module
+
+public import DesignThresholds.PartiteTerminal
+
+@[expose] public section
 
 /-! A single density and success bound work for all partite pivot ranks,
 under the stated lower-rank induction hypothesis only. -/

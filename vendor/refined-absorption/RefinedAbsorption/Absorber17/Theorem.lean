@@ -1,4 +1,5 @@
 module
+-- MODIFIED for DesignThresholds via TriangleHT (Lean 4.37.1): reduce the enumeration embedding explicitly.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.Absorber17.Construction
 public import RefinedAbsorption.GJW.Main
@@ -55,11 +56,12 @@ noncomputable def enumEmb {W : Type} [DecidableEq W] {q : ℕ} (Q : Finset W) (h
 theorem map_enumEmb {W : Type} [DecidableEq W] {q : ℕ} (Q : Finset W) (h : Q.card = q) :
     univ.map (enumEmb Q h) = Q := by
   ext x
-  simp only [mem_map, mem_univ, true_and, enumEmb, Function.Embedding.coeFn_mk]
+  simp only [mem_map, mem_univ, true_and]
   constructor
   · rintro ⟨s, rfl⟩; exact (Q.equivFin.symm _).2
   · intro hx
     refine ⟨Fin.cast h (Q.equivFin ⟨x, hx⟩), ?_⟩
+    change (Q.equivFin.symm (Fin.cast h.symm (Fin.cast h (Q.equivFin ⟨x, hx⟩))) : W) = x
     simp
 
 /-- The indexed presentation of a multi-absorber. -/

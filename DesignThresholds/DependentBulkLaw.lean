@@ -1,5 +1,9 @@
-import DesignThresholds.DependentExposure
-import DesignThresholds.BulkCountRates
+module
+
+public import DesignThresholds.DependentExposure
+public import DesignThresholds.BulkCountRates
+
+@[expose] public section
 
 /-! Conditional joint moments on physical main blocks and independent
 categorical auxiliary actions. Zero-mass main histories are included. -/
@@ -54,7 +58,7 @@ theorem joint_union_moment {w : X→ℝ} {U : Finset X} (nn : ∀x∈U,0≤w x) 
   rw [joint_rect,prob_cylinder,←mul_assoc]
   have cn : 0≤cylinderMass L (J\S) aux := prod_nonneg fun i _=>sum_nonneg fun j _=>L.nonneg i j
   have cb : cylinderMass L (J\S) aux ≤ t^(J.card-S.card) := by
-    calc _ ≤ ∏_i∈J\S,t := Finset.prod_le_prod (fun i _=>sum_nonneg fun j _=>L.nonneg i j) (fun i _=>small i)
+    calc _ ≤ ∏_i∈J\S,t := Finset.prod_le_prod₀ (fun i _=>sum_nonneg fun j _=>L.nonneg i j) (fun i _=>small i)
          _ = _ := by simp [card_sdiff_of_subset sub]
   convert mul_le_mul (upper S (sub.trans inc)) cb cn (mul_nonneg (mass_nonneg nn) (pow_nonneg pp _)) using 3
   ext x

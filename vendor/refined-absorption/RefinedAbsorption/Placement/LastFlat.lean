@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: take the underlying index of the equality of finite indices.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.Placement.PlacedFlat
 public import RefinedAbsorption.Placement.Balance
@@ -78,7 +79,7 @@ theorem lfX_injOn (e₀ : E) (T : Finset (Fin n)) :
   unfold lfX at h
   rw [dif_pos hi, dif_pos hj] at h
   have := (lnk ends Z X T).equivFin.symm.injective (Subtype.ext h)
-  simpa using this
+  exact congrArg Fin.val this
 
 theorem image_lfX (e₀ : E) (T : Finset (Fin n)) :
     (range (lfM ends Z X T)).image (lfX ends Z X e₀ T) = lnk ends Z X T := by

@@ -1,4 +1,8 @@
-import DesignThresholds.RankOneTrace
+module
+
+public import DesignThresholds.RankOneTrace
+
+@[expose] public section
 
 /-! The finite terminal service certificate on the actual pre-generated arm bits. -/
 noncomputable section

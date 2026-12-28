@@ -1,4 +1,8 @@
-import DesignThresholds.BundleSampling
+module
+
+public import DesignThresholds.BundleSampling
+
+@[expose] public section
 
 /-! The per-face counters and states of the physical §6 installation
 procedure. All lists are drawn once. Only current bundles reach the update. -/
@@ -53,7 +57,7 @@ theorem unread_spend (M L : ℕ) (s : S) (u : I → ℕ) :
   refine Finset.mem_sdiff.mpr ⟨D.mem_unread.mpr ⟨hl,he,before.trans after,top⟩,?_⟩
   intro read
   obtain ⟨_,hroot,rfl⟩ := mem_batch.mp read
-  rw [spend,if_pos (Finset.mem_filter.mp hroot).2] at after
+  rw [spend,ite_eq_left (Finset.mem_filter.mp hroot).2] at after
   omega
 
 /-- One attempted installation. The winner belongs to the available family
@@ -131,7 +135,7 @@ theorem remaining_spend {M : ℕ} {s : S} {u : I → ℕ} (live : D.enabled M s 
     split <;> omega
   · refine ⟨i,live.2.1 hi,?_⟩
     have avail := live.2.2 i hi
-    rw [spend,if_pos hi]
+    rw [spend,ite_eq_left hi]
     omega
 
 /-- State reached under a fixed pre-generated sample after k padded steps. -/
@@ -153,7 +157,7 @@ theorem stopped {M L : ℕ} (k : ℕ) (s : S) (u : I → ℕ) (H : Finset (Bit I
   | succ k ih =>
     by_cases h : D.enabled M s u
     · have cap := D.remaining_spend h
-      simp only [run,exposure,if_pos h]
+      simp only [run,exposure,ite_eq_left h]
       exact ih _ _ _ (by omega)
     · have unchanged (j : ℕ) (F : Finset (Bit I B)) : D.run M L j (s,u) F = (s,u) := by
         induction j generalizing F with

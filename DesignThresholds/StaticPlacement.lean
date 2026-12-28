@@ -1,5 +1,9 @@
-import DesignThresholds.PlacementBounds
-import DesignThresholds.Basic
+module
+
+public import DesignThresholds.PlacementBounds
+public import DesignThresholds.Basic
+
+@[expose] public section
 
 /-! Repeated sparse placements with prescribed roots. A charged site costs
 at most its width. An uncharged site can increase a test only while its
@@ -42,9 +46,9 @@ theorem sparse_placements (sites : Finset S) (width : ℕ) (tests : Set Face) (c
       let W := D.biUnion J
       obtain ⟨next,yes,nGood,small,sep,peak⟩ := place s ((insert_subset_iff.mp sub).1) W good (fun C h => (before C h).trans (within D part C h))
       let F (i : S) := if i=s then next else J i
-      have old (i) (hi : i∈D) : F i=J i := if_neg (show i≠s from fun h => fresh (h ▸ hi))
+      have old (i) (hi : i∈D) : F i=J i := ite_eq_right (show i≠s from fun h => fresh (h ▸ hi))
       have batch : (insert s D).biUnion F=next∪W := by
-        rw [biUnion_insert];simp only [F,if_pos rfl]
+        rw [biUnion_insert];simp only [F,ite_eq_left rfl]
         congr 1;apply biUnion_congr rfl old
       refine ⟨F,?_,?_,?_,?_⟩
       · intro i hi;rcases mem_insert.mp hi with rfl|hi
@@ -56,13 +60,13 @@ theorem sparse_placements (sites : Finset S) (width : ℕ) (tests : Set Face) (c
         · subst i
           have out := (mem_insert.mp hj).resolve_left ne.symm
           change Disjoint (F s) (F j)
-          rw [old j out,show F s=next from if_pos rfl]
+          rw [old j out,show F s=next from ite_eq_left rfl]
           exact sep.mono_right (subset_biUnion_of_mem J out)
         · have ino := (mem_insert.mp hi).resolve_left is
           by_cases js : j=s
           · subst j
             change Disjoint (F i) (F s)
-            rw [old i ino,show F s=next from if_pos rfl]
+            rw [old i ino,show F s=next from ite_eq_left rfl]
             exact sep.symm.mono_left (subset_biUnion_of_mem J ino)
           · have jno := (mem_insert.mp hj).resolve_left js
             change Disjoint (F i) (F j);rw [old i ino,old j jno];exact apart ino jno ne

@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteClosingArchive
-import DesignThresholds.PartiteLowerService
-import DesignThresholds.PartiteClosedPreparation
+module
+
+public import DesignThresholds.PartiteClosingArchive
+public import DesignThresholds.PartiteLowerService
+public import DesignThresholds.PartiteClosedPreparation
+
+@[expose] public section
 
 /-! Lower-host inputs for a physical partite repair. The available
 one-extension budget is taken in each missing part, including the empty
@@ -71,7 +75,9 @@ theorem initial_remaining (host : Robust.Instance (partite q n) (Robust.partClas
 theorem remaining_union (drops retired : Finset (Physical q n)) :
     (D.remaining R T).filter (fun f=>Survives drops f ∧ f∉retired)=D.remaining (R∪drops) (T∪retired) := by
   ext f
-  simp only [remaining,Damage.survivingReserve,mem_filter,Survives,forall_mem_union]
+  rw [mem_filter]
+  simp only [remaining,Damage.survivingReserve,mem_filter]
+  simp only [Survives,forall_mem_union]
   simp only [mem_union,not_or]
   tauto
 

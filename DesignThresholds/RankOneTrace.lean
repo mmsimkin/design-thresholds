@@ -1,4 +1,8 @@
-import DesignThresholds.RankOneArmMachine
+module
+
+public import DesignThresholds.RankOneArmMachine
+
+@[expose] public section
 
 /-! Realized arm histories. Every successful physical root keeps its
 part-respecting visit and its arms in the one pre-generated sample. The
@@ -17,7 +21,7 @@ def Saved (v : Visit q A n (Vertex q n)) (Q : Face q n) (F : Bits q n) (e : ArmD
 
 structure Trace (s : ArmState e B M initial X fixed) (u : Face q n→ℕ) (F : Bits q n) (auxiliary : ℕ) : Prop where
   cursor : ∀f∈partite q n 1,u f=degree s.ledger.tried f
-  visits : s.history.visits.length≤s.ledger.tried.card
+  visits : s.history.visits.length ≤ s.ledger.tried.card
   mask : ∀v∈s.history.visits,v.faces 1⊆Mask.Partite.vertices e.full e.x
   saved : ∀Q∈s.ledger.tried \ s.ledger.failed, ∃v∈s.history.visits,Saved v Q F e
   aux : s.ledger.snap.aux.card=auxiliary
@@ -43,13 +47,13 @@ private theorem cursor_next (old : Trace s u F auxiliary) (b : Bool) :
   have fresh := (mem_sdiff.mp c.pending).2
   simp only [bump,degree,filter_insert,mem_powersetCard,size,and_true,old.cursor f hf]
   by_cases inc : f⊆c.Q
-  · rw [if_pos inc,if_pos inc,card_insert_of_notMem (fun h=>fresh (mem_filter.mp h).1)]
-  · rw [if_neg inc,if_neg inc]
+  · rw [ite_eq_left inc,ite_eq_left inc,card_insert_of_notMem (fun h=>fresh (mem_filter.mp h).1)]
+  · rw [ite_eq_right inc,ite_eq_right inc]
 
 theorem trace_none (old : Trace s u F auxiliary) : Trace (c.next none) (c.bump u) F auxiliary ∧
     (c.next none).ledger.failed.card=s.ledger.failed.card+1 := by
   obtain ⟨tried,failed,aux⟩ := c.ledger_spec false
-  simp only [Bool.false_eq_true,if_false] at failed
+  simp only [Bool.false_eq_true,ite_false] at failed
   have fresh := (mem_sdiff.mp c.pending).2
   have freshF : c.Q∉s.ledger.failed := fun h=>fresh (s.ledger.sub h)
   change Trace ⟨c.nextLedger false,s.history⟩ (c.bump u) F auxiliary ∧ (c.nextLedger false).failed.card=_
@@ -77,10 +81,10 @@ theorem trace_some (old : Trace s u F auxiliary) {l f} (yes : f∈c.options)
     intro a
     obtain ⟨code,allow⟩ := arms a
     exact mem_sdiff.mpr ⟨mem_image.mpr ⟨_,bits (mem_map_of_mem (stamp u l) code),rfl⟩,allow⟩
-  simp only [Choice.next,yes,dif_pos]
+  simp only [Choice.next,yes,dite_eq_left]
   change Trace ⟨c.nextLedger true,t⟩ (c.bump u) F auxiliary ∧ (c.nextLedger true).failed.card=_
   obtain ⟨tried,failed,aux⟩ := c.ledger_spec true
-  simp only [if_true] at failed
+  simp only [ite_true] at failed
   have fresh := (mem_sdiff.mp c.pending).2
   refine ⟨⟨c.cursor_next old true,?_,?_,?_,aux.trans old.aux⟩,congrArg card failed⟩
   · change t.visits.length≤(c.nextLedger true).tried.card

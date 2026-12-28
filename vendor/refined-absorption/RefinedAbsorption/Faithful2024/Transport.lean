@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: rewrite filters through maps explicitly and use the equivalence inverse law.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.Faithful2024.Defs
 
@@ -260,8 +261,8 @@ theorem isRefiner_map {q r : ℕ} {X R : HGraph α} {𝓗 : Finset (Finset (Fins
     exact map_subset_map.2 hs
   · intro H hH
     obtain ⟨H', hH', rfl⟩ := mem_map.1 hH
-    simp only [mf2_apply, HGraph.map_edges, filter_map]
-    rw [card_map]
+    simp only [mf2_apply, HGraph.map_edges]
+    erw [filter_map, card_map]
     refine le_trans (le_of_eq ?_) (h.oneX H' hH')
     congr 1
     apply filter_congr
@@ -324,7 +325,7 @@ theorem refDegree_map (r : ℕ) (R : HGraph α) (𝓗 : Finset (Finset (Finset �
   congr 1
   funext S
   simp only [Function.comp, mf_apply]
-  rw [filter_map, card_map]
+  erw [filter_map, card_map]
   congr 1
   apply filter_congr
   intro H _
@@ -349,7 +350,8 @@ theorem univ_map_finEmb (s : Finset α) : (univ : Finset (Fin s.card)).map (finE
   constructor
   · rintro ⟨i, rfl⟩; exact (s.equivFin.symm i).2
   · intro ha
-    exact ⟨s.equivFin ⟨a, ha⟩, by simp [finEmb]⟩
+    exact ⟨s.equivFin ⟨a, ha⟩,
+      congrArg Subtype.val (s.equivFin.symm_apply_apply ⟨a, ha⟩)⟩
 
 /-- The hypergraph on `Fin |s|` whose image under `finEmb s` is `G` (when `V(G) = s`). -/
 noncomputable def pullback (s : Finset α) (G : HGraph α) : HGraph (Fin s.card) :=

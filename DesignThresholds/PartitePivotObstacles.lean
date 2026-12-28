@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteCleanLink
-import DesignThresholds.ReplacementLoads
+module
+
+public import DesignThresholds.PartiteCleanLink
+public import DesignThresholds.ReplacementLoads
+
+@[expose] public section
 
 /-! Counts of actual physical extensions lost to a sparse family of obstacles
 or to the saturation rule. -/
@@ -102,7 +106,8 @@ theorem sparse_obstruction {k : ℕ} (E : Row q n) (F : Finset (Row q n)) (qp : 
   intro R sz
   have eq : (F.filter (fun Z=>Z.card=j)).filter (R⊆·) = F.filter (fun Z=>Z.card=R.card+1 ∧ R⊆Z) := by
     ext t;simp [sz,and_assoc]
-  simpa only [degree,eq] using ridge R
+  rw [degree,eq]
+  exact ridge R
 
 /-- Saturated lower sets, with precisely the manuscript's half-budget. -/
 def saturated (r : ℕ) (γ : ℝ) (A : Finset (Row q n)) :=

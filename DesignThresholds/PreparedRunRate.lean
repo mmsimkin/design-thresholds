@@ -1,6 +1,10 @@
-import DesignThresholds.ServicedRun
-import DesignThresholds.MachineSafety
-import DesignThresholds.ClosedSwitchSupply
+module
+
+public import DesignThresholds.ServicedRun
+public import DesignThresholds.MachineSafety
+public import DesignThresholds.ClosedSwitchSupply
+
+@[expose] public section
 
 /-! Conditional arm failure estimate on each physically prepared role draw. -/
 noncomputable section
@@ -70,7 +74,7 @@ theorem prepared_run_bound (h s M : ℕ) (hs : 0<s) (mp : 0<M) {ρ ζ γ α φ :
   apply Bernoulli.prob_mono_event lo hi
   intro F hF bad
   by_contra no
-  push_neg at no
+  push Not at no
   have normal : (z.finalState e large pos small scale snap R mp (ArmLists.listCount n) F).refused=none :=
     no _ le_rfl
   exact bad.2 (complete D z e density mult host full rank defects initial banned recordRoom damageNN damageRoom

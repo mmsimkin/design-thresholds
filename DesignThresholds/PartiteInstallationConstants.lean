@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteTicketPrices
-import DesignThresholds.ClosingConstants
-import DesignThresholds.ClosedPreparation
+module
+
+public import DesignThresholds.PartiteTicketPrices
+public import DesignThresholds.ClosingConstants
+public import DesignThresholds.ClosedPreparation
+
+@[expose] public section
 
 /-! Uniform constants for the physical partite cascade. The reserve density
 is chosen after the static template returns its input threshold. -/

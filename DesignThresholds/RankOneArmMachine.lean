@@ -1,6 +1,10 @@
-import DesignThresholds.RankOneLedger
-import DesignThresholds.PartiteSwitchHistory
-import DesignThresholds.ArmBudget
+module
+
+public import DesignThresholds.RankOneLedger
+public import DesignThresholds.PartiteSwitchHistory
+public import DesignThresholds.ArmBudget
+
+@[expose] public section
 
 /-! The finite adaptive rank-one process. A choice is made before querying
 a bundle. Its eligibility tests the current reserve, prospective repair
@@ -140,7 +144,7 @@ theorem supply (e : ArmData q n A) {α : ℝ} (ap : 0<α) :
       have raw := (mem_filter.mp (mem_filter.mp pool).1)
       have good := ((mem_uncoloured ..).mp raw.1).1
       have inside := Switch.Partite.code_in_pool e.sw c.g f good raw.2
-      simpa only [Installation.localPool,machine,eq,Option.elim_some,Switch.Partite.listPool,c.order_eq] using inside
+      simpa only [Installation.localPool,machine,eq,Option.elim_some,Switch.Partite.listPool,c.order_eq] using! inside
   · intro st u _ enabled
     cases eq : st.choose σ with
     | none =>
@@ -152,7 +156,7 @@ theorem supply (e : ArmData q n A) {α : ℝ} (ap : 0<α) :
         large np (base c.g (c.order_eq ▸ c.regular)) ranks.1 (by
           intro S _ small
           obtain rfl := card_eq_zero.mp (by omega : S.card=0)
-          simpa only [degree,empty_subset,filter_true,card_empty,Nat.sub_zero,pow_one] using c.short)
+          simpa only [degree,empty_subset,filter_true,card_empty,Nat.sub_zero,pow_one] using! c.short)
       simpa only [Installation.localPool,machine,eq,Option.elim_some,Switch.Partite.listPool,c.order_eq,Choice.options,Choice.code] using low
 
 end ArmState

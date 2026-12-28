@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteFlatTransport
-import DesignThresholds.PartiteLocalState
+module
+
+public import DesignThresholds.PartiteFlatTransport
+public import DesignThresholds.PartiteLocalState
+
+@[expose] public section
 
 /-! The current partite template on its actual subset of the initial
 reserve. Its auxiliary and ticket incidence estimates follow from the
@@ -18,7 +22,7 @@ theorem StaticGeometry.packing (geo : StaticGeometry q h n mult original Y block
   refine ⟨fun _ hf=>(mem_partite.mp (geo.originalRank hf)).1,geo.disjoint,geo.boundaries,?_,serve⟩
   intro f hf
   have rank := union_subset geo.originalRank geo.extraRank hf
-  simpa only [mem_powersetCard,(mem_partite.mp rank).1,and_true] using geo.sharing f rank
+  simpa only [mem_powersetCard,(mem_partite.mp rank).1,and_true] using! geo.sharing f rank
 
 namespace LocalState
 variable (s : LocalState p original Y blocks live ban G ε)

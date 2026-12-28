@@ -1,5 +1,9 @@
-import DesignThresholds.DependentBulkTails
-import DesignThresholds.DependentBulkBalls
+module
+
+public import DesignThresholds.DependentBulkTails
+public import DesignThresholds.DependentBulkBalls
+
+@[expose] public section
 
 /-! Main-degree control on the untouched domain, uniformly on exposure fibres.
 All subsequent auxiliary outcomes keep their original law. -/

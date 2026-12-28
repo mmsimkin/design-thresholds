@@ -1,6 +1,10 @@
-import DesignThresholds.PartiteCommonMask
-import DesignThresholds.RoleScale
-import DesignThresholds.SwitchAvailability
+module
+
+public import DesignThresholds.PartiteCommonMask
+public import DesignThresholds.RoleScale
+public import DesignThresholds.SwitchAvailability
+
+@[expose] public section
 
 /-! Actual physical service samples and role edges in the partite rainbow host. -/
 noncomputable section
@@ -59,7 +63,7 @@ theorem role_in_host (sw : Switch.Pattern q r A) (hr : 0<r) (g : Fin q→Fin n)
         rw [(pass I).2,(pass J).2] at eq
         rw [Option.some.inj (Option.some.inj eq)]
     · change (B.powersetCard r).card=(univ : Finset (Palette q r)).card
-      simp [card_powersetCard,size,Palette,ordinary]
+      rw [card_powersetCard,size,card_univ,Fintype.card_coe,card_ordinary]
 
 /-- In positive rank a physical q-block is determined by its r-boundary. -/
 private theorem simple_boundaries {V : Type*} [DecidableEq V] (pool : Finset (Finset V))
@@ -68,7 +72,7 @@ private theorem simple_boundaries {V : Type*} [DecidableEq V] (pool : Finset (Fi
   have inc (U W : Finset V) (size : U.card=q) (sub : U.powersetCard r⊆W.powersetCard r) : U⊆W := by
     intro v hv
     obtain ⟨F,vF,Fu,sz⟩ := exists_subsuperset_card_eq (singleton_subset_iff.mpr hv)
-      (by simpa only [card_singleton] using hr) (rq.trans_eq size.symm)
+      (by rw [card_singleton]; exact hr) (rq.trans_eq size.symm)
     exact (mem_powersetCard.mp (sub (mem_powersetCard.mpr ⟨Fu,sz⟩))).1 (vF (mem_singleton_self _))
   exact Subset.antisymm (inc B T (rank B hB) (fun _ h => eq ▸ h)) (inc T B (rank T hT) (fun _ h => eq.symm ▸ h))
 

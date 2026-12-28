@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteSuccessorAt
+module
+
+public import DesignThresholds.PartiteSuccessorAt
+
+@[expose] public section
 
 /-! Simultaneous sparse placement at a partite lower rank. The retained
 records and their exact private ground stay fixed throughout the refill. -/

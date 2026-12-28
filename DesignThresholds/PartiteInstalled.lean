@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteFinish
+module
+
+public import DesignThresholds.PartiteFinish
+
+@[expose] public section
 
 /-! The physical preparation assumptions before subtracting the installed
 absorber. Its response to the empty leftover certifies partite balance
@@ -118,7 +122,6 @@ theorem special_eq (original : Robust.Instance (partite q n) (Robust.partClasses
     (I.data original div tol).special=I.Y := by
   ext e
   simp [Data.special,data]
-  tauto
 
 theorem preparation (original : Robust.Instance (partite q n) (Robust.partClasses q n) q r lam n ζ O m Z)
     (div : Robust.Balanced q r n m) (tol : ζ≤γ) :

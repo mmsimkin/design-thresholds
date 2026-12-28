@@ -1,4 +1,8 @@
-import DesignThresholds.LowHistory
+module
+
+public import DesignThresholds.LowHistory
+
+@[expose] public section
 
 /-! A repair fixed on a revealed low-star history simultaneously works
 for all compatible core samples and all later physical prefixes. -/

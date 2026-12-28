@@ -1,5 +1,9 @@
-import DesignThresholds.PatternConcentration
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import DesignThresholds.PatternConcentration
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-! Uniform finite deviation rate in the unrooted two-test estimate of Lemma 9. -/
 noncomputable section

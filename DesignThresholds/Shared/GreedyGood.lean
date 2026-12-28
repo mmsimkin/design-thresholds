@@ -1,6 +1,10 @@
-import DesignThresholds.Shared.GreedyStop
-import DesignThresholds.Shared.GreedyBootstrap
-import DesignThresholds.Shared.GreedyPrefix
+module
+
+public import DesignThresholds.Shared.GreedyStop
+public import DesignThresholds.Shared.GreedyBootstrap
+public import DesignThresholds.Shared.GreedyPrefix
+
+@[expose] public section
 
 /-! Every good outcome of the actual greedy process tracks the predicted degrees. -/
 noncomputable section
@@ -16,7 +20,7 @@ theorem length_le_of_mem_histories {H : Finset E} {l : List E} {u : ℕ}
     simp [h']
   | succ u ih =>
     by_cases live : H.Nonempty
-    · rw [histories, if_pos live] at h
+    · rw [histories, ite_eq_left live] at h
       obtain ⟨e, _, he⟩ := Finset.mem_biUnion.mp h
       obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp he
       exact Nat.succ_le_succ (ih ha)

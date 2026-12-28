@@ -1,5 +1,9 @@
-import DesignThresholds.BoundedFilling
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import DesignThresholds.BoundedFilling
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-! Signed arrays assigned to abstract sets in the ordinary template. -/
 noncomputable section
@@ -52,7 +56,7 @@ theorem record_of_filling (U O W : Finset V) (S : Finset A) (P : Finset A → We
     by_cases sub : I ⊆ O ∪ W
     · rw [filled.1 I (Finset.mem_powersetCard.mpr ⟨sub,(Finset.mem_powersetCard.mp hI).2⟩)]
       by_cases old : I ⊆ O
-      · exact if_pos old
+      · exact ite_eq_left old
       · have zero : subfaceSum P S k I = 0 := by_contra fun nz => old (olds I hI nz)
         simp [extend,old,zero]
     · rw [projection_off sub]
@@ -60,8 +64,8 @@ theorem record_of_filling (U O W : Finset V) (S : Finset A) (P : Finset A → We
   · intro B nonzero
     have bmem : B ∈ (O ∪ W).powersetCard (k+1) := by
       by_contra h
-      exact nonzero (if_neg h)
-    have nz : z B ≠ 0 := by simpa only [v,trim,if_pos bmem] using nonzero
+      exact nonzero (ite_eq_right h)
+    have nz : z B ≠ 0 := by simpa only [v,trim,ite_eq_left bmem] using nonzero
     obtain ⟨I,hI,hZ,subI⟩ := filled.2 B bmem nz
     obtain ⟨T,hT,ht⟩ := Finset.exists_ne_zero_of_sum_ne_zero hZ
     obtain ⟨sub,size⟩ := Finset.mem_powersetCard.mp bmem
@@ -138,7 +142,7 @@ theorem record_pattern_uniform (k M : ℕ) : ∃ L : ℕ, ∀ {V : Type u} [Deci
     intro I hi hI
     have eq : project U k x I = project U k (extend O x) I := Finset.sum_congr rfl fun T ht => by
       by_cases ho : T ⊆ O
-      · exact (if_pos ho).symm
+      · exact (ite_eq_left ho).symm
       · have z : x T = 0 := by_contra fun nz => ho (oldContains T (Finset.mem_filter.mp ht).1 nz)
         simp [extend,ho,z]
     rw [project_extend O U old] at eq

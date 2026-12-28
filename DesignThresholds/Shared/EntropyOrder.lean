@@ -1,4 +1,8 @@
-import DesignThresholds.Shared.EntropyReveal
+module
+
+public import DesignThresholds.Shared.EntropyReveal
+
+@[expose] public section
 
 /-! For any priority assignment, reveal slots in decreasing priority. Relaxing all
 tie constraints leaves the necessary candidate test used in §5. -/

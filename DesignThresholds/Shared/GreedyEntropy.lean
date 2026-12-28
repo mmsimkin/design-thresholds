@@ -1,7 +1,11 @@
-import DesignThresholds.Shared.GreedyCount
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import DesignThresholds.Shared.GreedyCount
+public import Mathlib.Data.Nat.Factorial.BigOperators
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-! Finite branching-product estimate in the initial counting step of Lemma 6. -/
 noncomputable section

@@ -1,5 +1,9 @@
-import DesignThresholds.SwitchHistory
-import DesignThresholds.SwitchRoleHost
+module
+
+public import DesignThresholds.SwitchHistory
+public import DesignThresholds.SwitchRoleHost
+
+@[expose] public section
 
 /-! The overload budgets and available-placement test for the actual role history. -/
 noncomputable section

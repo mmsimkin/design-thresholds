@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteBatchTickets
-import DesignThresholds.PartiteDependencyCosts
+module
+
+public import DesignThresholds.PartiteBatchTickets
+public import DesignThresholds.PartiteDependencyCosts
+
+@[expose] public section
 
 /-! Uniform prices for every new ticket at a repair. Summing the
 lower-dimensional charges requires qn physical vertices, including at

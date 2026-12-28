@@ -1,5 +1,9 @@
-import DesignThresholds.VariableConcentration
-import DesignThresholds.BoundedDifferences
+module
+
+public import DesignThresholds.VariableConcentration
+public import DesignThresholds.BoundedDifferences
+
+@[expose] public section
 
 /-! Erasing tags from independent bits. Distinct roles, lists and bundle
 numbers may all contribute to the same physical block. -/
@@ -46,7 +50,7 @@ theorem expect_physical_union (Q : Finset E) (T : Finset B) (block : E → B)
       simp [new,old,unionRate,Finset.prod_insert hi,ne]
     have update : new b = old b + w i - old b*w i := by
       dsimp [new,old,unionRate,b]
-      rw [Finset.prod_insert hi,if_pos rfl]; ring
+      rw [Finset.prod_insert hi,ite_eq_left rfl]; ring
     rw [expect_insert hi]
     simp_rw [Finset.image_insert]
     rw [ih sub X,ih sub (fun H => X (insert b H))]
@@ -75,7 +79,7 @@ theorem unionRate_bounds (Q : Finset E) (block : E → B) (w : E → ℝ)
     · have update : unionRate (insert i Q) block w b =
           unionRate Q block w b + w i*(1-unionRate Q block w b) := by
         simp [unionRate,Finset.prod_insert fresh,eq]; ring
-      rw [update,Finset.sum_insert fresh,if_pos eq]
+      rw [update,Finset.sum_insert fresh,ite_eq_left eq]
       refine ⟨add_nonneg x (mul_nonneg a (sub_nonneg.mpr y)),?_,?_⟩
       · nlinarith only [mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr y)]
       · nlinarith only [z,mul_nonneg a x]

@@ -1,9 +1,15 @@
-import DesignThresholds.VariableBernoulli
-import DesignThresholds.Demand
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Data.Nat.Choose.Bounds
+
+public import DesignThresholds.VariableBernoulli
+public import DesignThresholds.Demand
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! Final reserve thinning in §7. A central block has one labelled ordering
 of its new vertices and a separately ordered extension at each nonroot face. -/

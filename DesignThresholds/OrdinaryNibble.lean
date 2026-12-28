@@ -1,5 +1,9 @@
-import DesignThresholds.BulkPacking
-import RefinedAbsorption.Pending.Theorem28
+module
+
+public import DesignThresholds.BulkPacking
+public import RefinedAbsorption.Pending.Theorem28
+
+@[expose] public section
 
 /-! Application of Juan Pablo Traverso Gianini's Lean formalization of the
 Delcourt–Postle nibble with reserves. See vendor/refined-absorption/PROVENANCE.md. -/

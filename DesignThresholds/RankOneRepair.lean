@@ -1,6 +1,10 @@
-import DesignThresholds.RankOneTemplate
-import DesignThresholds.PartiteGround
-import RefinedAbsorption.Absorber17.Maps
+module
+
+public import DesignThresholds.RankOneTemplate
+public import DesignThresholds.PartiteGround
+public import RefinedAbsorption.Absorber17.Maps
+
+@[expose] public section
 
 /-! Rank-one templates under retirements. Restricting the flexible set
 cancels every candidate incident to a retired singleton. A part-preserving

@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.RestrictionMass
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import DesignThresholds.Shared.RestrictionMass
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 /-! The exact probability of fewer than two hits and the resulting large-group
 weight estimate for one step of the random restriction in §5. -/
@@ -46,7 +50,7 @@ theorem prob_at_most_one {Q A : Finset E} (p : ℝ) (ha : A ⊆ Q) :
 
 private theorem pow_miss_le_exp {p : ℝ} (hp' : p ≤ 1) (n : ℕ) :
     (1-p)^n ≤ Real.exp (-(p*n)) := by
-  rw [show -(p*(n : ℝ)) = (n : ℝ) * (-p) by ring, Real.exp_nat_mul]
+  rw [show -(p*(n : ℝ)) = (n : ℝ) * (-p) by ring, Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (sub_nonneg.mpr hp') (by linarith only [Real.add_one_le_exp (-p)]) n
 
 /-- Uniform large-group failure estimate at mean size p|A| ≥ h ≥ 1. -/

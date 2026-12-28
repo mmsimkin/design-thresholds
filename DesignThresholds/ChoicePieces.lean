@@ -1,4 +1,8 @@
-import DesignThresholds.ChoiceTerminals
+module
+
+public import DesignThresholds.ChoiceTerminals
+
+@[expose] public section
 
 /-! The potential pieces of one filling list. Each copy has one block
 owner or is an auxiliary/actual terminal. Pair pieces have fixed endpoints

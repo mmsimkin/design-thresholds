@@ -1,4 +1,8 @@
-import DesignThresholds.PrecoverSupport
+module
+
+public import DesignThresholds.PrecoverSupport
+
+@[expose] public section
 
 /-! The ordered ordinary precover on its actual exposed Bernoulli coordinates. -/
 noncomputable section
@@ -30,7 +34,7 @@ def pick (x : Transcript n) (S : Finset (Fin n)) (H : Finset (Finset (Fin n))) :
 theorem pick_spec {x : Transcript n} {S H} (ok : D.success x S H) :
     D.pick x S H⊆H ∧ Batch (x.restrictions D) D.O q r lam γ (residual (x.restrictions D) D.initial)
       D.marked S (D.pick x S H) := by
-  rw [pick,dif_pos ok]
+  rw [pick,dite_eq_left ok]
   exact ok.choose_spec
 
 def trial : PivotTrial (Finset (Fin n)) (Finset (Fin n)) (Transcript n) where
@@ -84,7 +88,7 @@ theorem conditional {a ψ C p : ℝ} (hr : 1≤r) (rq : r<q) (hg : 0<γ) (unit :
     have clean := D.member_clean run.previous pivot no
     let stage := run.stage rq.le hg unit tiny large
     have positive (h : S∈D.marked) : 0<residual (x.restrictions D) D.initial S := by
-      rw [run.marks h,if_neg no]
+      rw [run.marks h,ite_eq_right no]
       exact D.positiveMarked S h
     refine ⟨?_,?_⟩
     · rw [D.actual_pool x pivot]

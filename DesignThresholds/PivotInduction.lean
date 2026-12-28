@@ -1,5 +1,9 @@
-import DesignThresholds.PivotSample
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import DesignThresholds.PivotSample
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 /-! The change of size and failure exponent for an ordinary pivot link. -/
 noncomputable section

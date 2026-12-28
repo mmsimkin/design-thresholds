@@ -1,4 +1,8 @@
-import DesignThresholds.PartitePrecoverTrace
+module
+
+public import DesignThresholds.PartitePrecoverTrace
+
+@[expose] public section
 
 /-! Residual support and marked or protected faces along the entire actual
 partite precover history. -/
@@ -44,7 +48,7 @@ theorem marks (run : Run D x) {e : Row q n} (marked : e∈D.marked) :
     rw [residual_extend fresh b,Transcript.past_extend]
     by_cases eq : S=e
     · subst S
-      simpa only [mem_insert_self,if_true,eq_self,true_and,marked] using b.through e face Subset.rfl
+      simpa only [mem_insert_self,ite_true,eq_self,true_and,marked] using b.through e face Subset.rfl
     · have off : ¬S⊆e := fun sub => eq (D.antichain pivot candidate sub)
       rw [side_missed b ((mem_partite.mp face).1) off (mem_union_left _ marked),Nat.sub_zero,ih]
       simp [Ne.symm eq]
@@ -68,7 +72,7 @@ theorem live (run : Run D x) {e : Row q n} (pos : residual (x.restrictions D) D.
     refine ⟨rank,?_⟩
     by_cases hit : S⊆e
     · have left := b.through e rank hit
-      have both : S=e ∧ S∈D.marked := by by_contra no; exact pos (left.trans (if_neg no))
+      have both : S=e ∧ S∈D.marked := by by_contra no; exact pos (left.trans (ite_eq_right no))
       obtain ⟨rfl,marked⟩ := both
       exact Or.inr ⟨marked,by simp⟩
     · rcases prior with clean|⟨marked,earlier⟩

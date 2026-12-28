@@ -1,5 +1,9 @@
-import DesignThresholds.PartitePivotSample
-import DesignThresholds.PivotClean
+module
+
+public import DesignThresholds.PartitePivotSample
+public import DesignThresholds.PivotClean
+
+@[expose] public section
 
 /-! Link instances for transversal pivots. A missing link face is charged to
 a single lost physical extension or to a defect of the surviving demand. -/

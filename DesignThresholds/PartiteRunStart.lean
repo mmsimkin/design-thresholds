@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteRunClose
+module
+
+public import DesignThresholds.PartiteRunClose
+
+@[expose] public section
 
 /-! Initialize the physical ledger and perform the first closure on the
 same fixed partite mask, prior to querying any arm bundle. -/

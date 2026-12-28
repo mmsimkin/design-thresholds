@@ -1,5 +1,9 @@
-import DesignThresholds.Expectation
-import Mathlib.Combinatorics.SetFamily.FourFunctions
+module
+
+public import DesignThresholds.Expectation
+public import Mathlib.Combinatorics.SetFamily.FourFunctions
+
+@[expose] public section
 
 /-! Positive correlation for the free Bernoulli law on the still-unrevealed
 physical blocks. The tests may depend on the fixed bits of the history. -/
@@ -47,7 +51,7 @@ theorem increasing_correlation (Q : Finset E) {p : ℝ} (hp : 0≤p) (pu : p≤1
     change _≤μ (X∩Y)*μ (X∪Y)
     by_cases x : X⊆Q
     · by_cases y : Y⊆Q
-      · simpa only [μ,if_pos x,if_pos y,if_pos (inter_subset_left.trans x),if_pos (union_subset x y)] using (modular_weight x y p).le
+      · simpa only [μ,ite_eq_left x,ite_eq_left y,ite_eq_left (inter_subset_left.trans x),ite_eq_left (union_subset x y)] using (modular_weight x y p).le
       · simpa [μ,y] using mul_nonneg (pos (X∩Y)) (pos (X∪Y))
     · simpa [μ,x] using mul_nonneg (pos (X∩Y)) (pos (X∪Y))
   have both (H : Finset E) : ind A H*ind B H=ind (fun H=>A H ∧ B H) H := by

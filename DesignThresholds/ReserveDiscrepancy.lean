@@ -1,5 +1,9 @@
-import DesignThresholds.RootedReserve
-import DesignThresholds.UnrootedReserve
+module
+
+public import DesignThresholds.RootedReserve
+public import DesignThresholds.UnrootedReserve
+
+@[expose] public section
 
 /-! The unrooted two-test estimate for the actual depth-two extension pattern. -/
 noncomputable section

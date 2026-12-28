@@ -1,5 +1,9 @@
-import DesignThresholds.StockPlacement
-import DesignThresholds.TypeResidual
+module
+
+public import DesignThresholds.StockPlacement
+public import DesignThresholds.TypeResidual
+
+@[expose] public section
 
 /-! Unsigned loads of a stock with fixed complementary labels. The mixed
 type bounds follow from genuine line capacities on the current type. -/

@@ -1,4 +1,8 @@
-import DesignThresholds.PartiteLocalState
+module
+
+public import DesignThresholds.PartiteLocalState
+
+@[expose] public section
 
 /-! Initialize the physical records and all degree budgets from a single
 sparse partite static geometry. -/
@@ -34,7 +38,7 @@ theorem PlacementPlan.start (p : PlacementPlan q h m) (original Y blocks forbidd
     (scale : 1≤ε*n) (ds : δ≤p.δ) (es : ε≤p.ε) (host : LowerHost q (h+1) n δ G) (good : ∀S∈original,Robust.GoodFace G S)
     (ban : ∀T∈G,T.card=h → (degree forbidden T:ℝ)≤δ*n) : Nonempty (LocalState p original Y blocks original forbidden G ε) := by
   obtain ⟨P,F,low⟩ := p.lower.start (p.large.1.trans large) (ds.trans p.lowerSmall) G host
-  have ext := fun T ht=>show ((star Y T).card:ℝ)≤1*ε*n by simpa only [one_mul] using geo.ridgeY T ht
+  have ext := fun T ht=>show ((star Y T).card:ℝ)≤1*ε*n by simpa only [one_mul] using! geo.ridgeY T ht
   have absPos := (p.absorbers.placement.positive h).le
   have cBan := union_ridge G forbidden original δ (1+p.absL h) ε ban (fun T _ sz=>by
     have hit := face_ridge geo.originalRank (mul_nonneg ep.le (Nat.cast_nonneg n)) geo.ridgeX T sz

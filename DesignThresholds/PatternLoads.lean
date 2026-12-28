@@ -1,8 +1,12 @@
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Nat.Choose.Bounds
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-! Finite positional loads for the named-variable assignments in §7, Lemma 9. -/
 namespace DesignThresholds.Pattern

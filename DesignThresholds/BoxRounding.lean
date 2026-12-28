@@ -1,4 +1,8 @@
-import RefinedAbsorption.BeckFiala
+module
+
+public import RefinedAbsorption.BeckFiala
+
+@[expose] public section
 
 /-! Weighted integral rounding of the sparse relations in Appendix A.
 The unweighted simultaneous rounding theorem is Traverso Gianini's

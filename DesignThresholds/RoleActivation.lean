@@ -1,5 +1,9 @@
-import DesignThresholds.RolePreparation
-import DesignThresholds.Shared.RoleAssembly
+module
+
+public import DesignThresholds.RolePreparation
+public import DesignThresholds.Shared.RoleAssembly
+
+@[expose] public section
 
 /-! Replace labelled roles of a directly placed matching by retained requests,
 using a single common service witness for each role. -/

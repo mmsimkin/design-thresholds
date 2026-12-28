@@ -1,4 +1,8 @@
-import DesignThresholds.PartitePrepared
+module
+
+public import DesignThresholds.PartitePrepared
+
+@[expose] public section
 
 /-! The two final independent physical draws after any successful preparation.
 The main sample is shared between the partite precover and bulk lemma. -/
@@ -33,7 +37,7 @@ theorem Preparation.split_failure {D : Data q r lam n γ} {m : Row q n→ℕ}
   have each (H) (_ : H⊆D.exposed) :
       Bernoulli.expect fresh p (fun K => fail (H∪K))≤(if ¬D.Packs H then 1 else 0)+e₂ := by
     by_cases ok : D.Packs H
-    · rw [if_neg (not_not_intro ok),zero_add]
+    · rw [ite_eq_right (not_not_intro ok),zero_add]
       obtain ⟨P,chosen,pack⟩ := ok
       have transfer := Bulk.Partite.failure_on_fresh (D.remainder P) D.special (D.forbidden∪P) fresh Q
         (D.untouched_main rq pack) sdiff_subset hp hp' ha ha'
@@ -43,7 +47,7 @@ theorem Preparation.split_failure {D : Data q r lam n γ} {m : Row q n→ℕ}
       apply Bernoulli.prob_mono_event ha ha'
       intro A _ no useful
       exact no (prep.finish chosen pack useful)
-    · rw [if_pos ok]
+    · rw [ite_eq_left ok]
       apply le_trans _ (le_add_of_nonneg_right eb)
       rw [←Bernoulli.expect_const fresh p 1]
       apply Bernoulli.expect_mono _ hp hp'

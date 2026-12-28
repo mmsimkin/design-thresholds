@@ -1,7 +1,11 @@
-import DesignThresholds.ClosureCharges
-import DesignThresholds.UniformDamage
-import DesignThresholds.NamedBalancedReserve
-import DesignThresholds.PartiteGround
+module
+
+public import DesignThresholds.ClosureCharges
+public import DesignThresholds.UniformDamage
+public import DesignThresholds.NamedBalancedReserve
+public import DesignThresholds.PartiteGround
+
+@[expose] public section
 
 /-! The damage rule evaluated on the actual current reserve, with the physical
 ordering of each face fixed before any closure or installation. -/
@@ -32,7 +36,7 @@ def poolCount (R T : Finset (Finset (Fin q × Fin n))) (e : (Finset (Fin q × Fi
 
 /-- The terminal complex consists of the surviving transversal lower sets. -/
 def terminalGood {q n : ℕ} (r : ℕ) (R : Finset (Finset (Fin q × Fin n))) : Set (Finset (Fin q × Fin n)) :=
-  fun S => S.card<r ∧ S∈partite q n S.card ∧ Survives R S
+  {S | S.card<r ∧ S∈partite q n S.card ∧ Survives R S}
 
 /-- A rank-r face is eligible for damage even when it is not in the
 reserve, as long as its proper subsets remain good. -/
@@ -122,8 +126,8 @@ theorem few_ridges (obs : List (D.Observation κ χ η)) (finalR : Finset (Finse
   let hist (j : ℕ) := if h : j<obs.length then obs[j].records else finalR
   let ret (j : ℕ) := if h : j<obs.length then obs[j].retired else ∅
   have idx (i : Fin ridges.length) : i.val<obs.length := by simpa [ridges] using i.isLt
-  have atR (i : Fin ridges.length) : hist i.val=(get i).records := dif_pos (idx i)
-  have atT (i : Fin ridges.length) : ret i.val=(get i).retired := dif_pos (idx i)
+  have atR (i : Fin ridges.length) : hist i.val=(get i).records := dite_eq_left (idx i)
+  have atT (i : Fin ridges.length) : ret i.val=(get i).retired := dite_eq_left (idx i)
   have atF (i : Fin ridges.length) : ridges.get i=(get i).ridge := by simp [ridges,get,List.get_eq_getElem]
   have last : hist ridges.length=finalR := by simp [hist,ridges]
   let bad (i : Fin ridges.length) := star (D.damaged (hist i.val) (ret i.val)) (ridges.get i)
@@ -137,14 +141,14 @@ theorem few_ridges (obs : List (D.Observation κ χ η)) (finalR : Finset (Finse
         intro i j ij
         by_cases hj : j<obs.length
         · have hi : i<obs.length := ij.trans_lt hj
-          simp only [hist,dif_pos hi,dif_pos hj]
+          simp only [hist,dite_eq_left hi,dite_eq_left hj]
           rcases Nat.eq_or_lt_of_le ij with rfl|lt
           · rfl
           exact order.rel_get_of_lt (a:=⟨i,hi⟩) (b:=⟨j,hj⟩) lt
-        · rw [show hist j=finalR from dif_neg hj]
+        · rw [show hist j=finalR from dite_eq_right hj]
           by_cases hi : i<obs.length
-          · rw [show hist i=obs[i].records from dif_pos hi]; exact le _ (List.getElem_mem hi)
-          rw [show hist i=finalR from dif_neg hi]
+          · rw [show hist i=obs[i].records from dite_eq_left hi]; exact le _ (List.getElem_mem hi)
+          rw [show hist i=finalR from dite_eq_right hi]
       lower := last ▸ ranks
       rank := by intro S hs; obtain ⟨i,_,rfl⟩ := List.mem_map.mp hs; exact i.rank
       live := fun i => (atR i).symm ▸ (atF i).symm ▸ (get i).live

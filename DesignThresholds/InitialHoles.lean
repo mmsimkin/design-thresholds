@@ -1,5 +1,9 @@
-import DesignThresholds.DeletedExtensions
-import DesignThresholds.Robust
+module
+
+public import DesignThresholds.DeletedExtensions
+public import DesignThresholds.Robust
+
+@[expose] public section
 
 /-! Initial minimal holes and the persistent one-step degree bound in §8. -/
 noncomputable section
@@ -39,7 +43,7 @@ theorem initial_hole_load {ambient : ℕ → Finset (Finset V)} {classes : Finse
   by_cases empty : targets = ∅
   · change (targets.card:ℝ) ≤ _
     rw [empty]; simp; positivity
-  obtain ⟨R,hR⟩ := Finset.nonempty_iff_ne_empty.mpr empty
+  obtain ⟨R,hR⟩ := Finset.ne_empty_iff_nonempty.mp empty
   obtain ⟨hR,hc,sR⟩ := Finset.mem_filter.mp hR
   obtain ⟨hr,_,_,good⟩ := (Finset.mem_filter.mp hR).2
   have sGood : S ∈ O := good S (Finset.ssubset_iff_subset_ne.mpr ⟨sR,by intro eq; rw [eq] at hc; omega⟩)
@@ -90,7 +94,7 @@ theorem LowerRecordRun.load_bound {initial records : Finset (Finset V)} {cap : �
     by_cases hit : S.card = T.card+1 ∧ T ⊆ S
     · have hs := test T hit.2 hit.1.symm
       unfold extensionLoad at *
-      rw [Finset.filter_insert,if_pos hit]
+      rw [Finset.filter_insert,ite_eq_left hit]
       exact (show ((insert S (R.filter (fun X => X.card=T.card+1 ∧ T ⊆ X))).card:ℝ) ≤
         (R.filter (fun X => X.card=T.card+1 ∧ T ⊆ X)).card+1 by
           exact_mod_cast (Finset.card_insert_le ..)).trans (by linarith only [hs])

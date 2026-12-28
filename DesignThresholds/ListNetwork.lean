@@ -1,6 +1,10 @@
-import DesignThresholds.PhysicalAtoms
-import DesignThresholds.ListSiteBounds
-import DesignThresholds.PredicateTransport
+module
+
+public import DesignThresholds.PhysicalAtoms
+public import DesignThresholds.ListSiteBounds
+public import DesignThresholds.PredicateTransport
+
+@[expose] public section
 
 /-! Uniform source charges and simultaneous piece choices on a physical
 filling list, including faces with no terminals. -/

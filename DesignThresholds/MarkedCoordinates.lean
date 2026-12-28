@@ -1,6 +1,10 @@
-import DesignThresholds.ArrivalBands
-import DesignThresholds.BulkProduct
-import DesignThresholds.Bernoulli
+module
+
+public import DesignThresholds.ArrivalBands
+public import DesignThresholds.BulkProduct
+public import DesignThresholds.Bernoulli
+
+@[expose] public section
 
 /-! Exact core and auxiliary point probabilities off a completely revealed history. -/
 noncomputable section
@@ -85,7 +89,7 @@ theorem history_point (H C A : Finset E) (cs : C⊆Q\H) (asub : A⊆Q\H) (y : Q�
   have rhs : (∏ i∈observed Q D,∑v∈allow i,law.p i v)=
       (∏i∈observed Q D,bitMass c (decide (i.val∈C)))*(∏i∈observed Q D,bitMass a (decide (i.val∈A))) := by
     rw [←prod_mul_distrib];apply prod_congr rfl;intro i hi
-    simpa only [allow,if_neg (mem_sdiff.mp (mem_filter.mp hi).2).2,law] using bit_atoms c a m l (decide (i.val∈C)) (decide (i.val∈A))
+    simpa only [allow,ite_eq_right (mem_sdiff.mp (mem_filter.mp hi).2).2,law] using bit_atoms c a m l (decide (i.val∈C)) (decide (i.val∈A))
   rw [rhs,prod_bits D C sdiff_subset cs,prod_bits D A sdiff_subset asub,mul_assoc]
 
 end DesignThresholds.Process.Arrival

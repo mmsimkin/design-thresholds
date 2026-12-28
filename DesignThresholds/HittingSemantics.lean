@@ -1,5 +1,9 @@
-import DesignThresholds.Process
-import DesignThresholds.PartiteStars
+module
+
+public import DesignThresholds.Process
+public import DesignThresholds.PartiteStars
+
+@[expose] public section
 
 /-! Endpoint and first-time semantics for the random ordering in Appendix B. -/
 namespace DesignThresholds.Process

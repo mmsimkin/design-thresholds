@@ -1,5 +1,11 @@
-import DesignThresholds.GabberTower
-import DesignThresholds.ExpanderPairing
+module
+
+public import DesignThresholds.GabberTower
+public import DesignThresholds.ExpanderPairing
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 /-! The auxiliary directed arcs used for routing have bounded multiplicity
 at each endpoint. All counts include loops and parallel indexed edges. -/

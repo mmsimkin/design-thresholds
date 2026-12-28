@@ -1,6 +1,10 @@
-import DesignThresholds.SwitchSupply
-import DesignThresholds.ClosureRepair
-import DesignThresholds.ClosingOverload
+module
+
+public import DesignThresholds.SwitchSupply
+public import DesignThresholds.ClosureRepair
+public import DesignThresholds.ClosingOverload
+
+@[expose] public section
 
 /-! Eligibility of physical tickets in a closed live complex. -/
 noncomputable section

@@ -1,5 +1,9 @@
-import DesignThresholds.PartiteInstalled
-import DesignThresholds.InstalledComparison
+module
+
+public import DesignThresholds.PartiteInstalled
+public import DesignThresholds.InstalledComparison
+
+@[expose] public section
 
 /-! The tagged preliminary experiments and comparison with the partite physical
 block draw. Role and arm copies of a block count once in the final set. -/

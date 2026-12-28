@@ -1,5 +1,9 @@
-import DesignThresholds.DependentReadiness
-import DesignThresholds.PivotSample
+module
+
+public import DesignThresholds.DependentReadiness
+public import DesignThresholds.PivotSample
+
+@[expose] public section
 
 /-! Forget the independent categorical labels and retain the actual
 Bernoulli auxiliary sample on the entire physical host. -/

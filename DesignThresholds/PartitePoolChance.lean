@@ -1,5 +1,9 @@
-import DesignThresholds.RankOneCore
-import DesignThresholds.BulkProduct
+module
+
+public import DesignThresholds.RankOneCore
+public import DesignThresholds.BulkProduct
+
+@[expose] public section
 
 /-! Relabelling private alphabets in Appendix A.3. Pad the identified private
 labels inside a common pool, then draw independent uniform permutations of the
@@ -67,21 +71,21 @@ theorem chance [Nonempty V] (t : Test ι O V) (b : ι → O ⊕ V) :
     ∑ s : Draw ι V, (if fits t (relabel s b) then weight ι V s else 0) ≤
       if agrees t b then (Fintype.card V : ℝ)⁻¹^(fresh t).card else 0 := by
   by_cases yes : agrees t b
-  · rw [if_pos yes]
+  · rw [ite_eq_left yes]
     have expand (s : Draw ι V) : (if fits t (relabel s b) then weight ι V s else 0) =
         ∏ i, if accepts (t i) ((b i).map id (s i)) then partWeight V else 0 := by
       rw [Fintype.prod_ite_zero]
       by_cases h : fits t (relabel s b)
-      · exact (if_pos h).trans (if_pos h).symm
-      · exact (if_neg h).trans (if_neg h).symm
+      · exact (ite_eq_left h).trans (ite_eq_left h).symm
+      · exact (ite_eq_right h).trans (ite_eq_right h).symm
     simp_rw [expand]
     rw [← Fintype.prod_sum (fun i (p : Equiv.Perm V) => if accepts (t i) ((b i).map id p) then partWeight V else 0)]
     have non (i : ι) : 0 ≤ ∑ p : Equiv.Perm V,
         (if accepts (t i) ((b i).map id p) then partWeight V else 0) :=
       sum_nonneg fun _ _ => by split <;> simp [partWeight]
-    refine (prod_le_prod (fun i _ => non i) (fun i _ => factor (t i) (b i))).trans_eq ?_
+    refine (prod_le_prod₀ (fun i _ => non i) (fun i _ => factor (t i) (b i))).trans_eq ?_
     simp [Finset.prod_ite,fresh]
-  · rw [if_neg yes]
+  · rw [ite_eq_right yes]
     have miss (s : Draw ι V) : ¬ fits t (relabel s b) := by
       intro h
       apply yes

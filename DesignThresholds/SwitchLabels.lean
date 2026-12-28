@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finset.Powerset
+module
+
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Finset.Powerset
+
+@[expose] public section
 
 /-! Simultaneous separation of the polynomial arms in Lemma 8. -/
 noncomputable section
@@ -79,7 +83,7 @@ private theorem root_form_nonzero {q : ℕ} (x : Fin q → F) {I : Finset (Fin q
     (hj : j ∉ I) : ∃ z, (armEval x I j - (LinearMap.proj j : (Fin q → F) →ₗ[F] F)) z ≠ 0 := by
   refine ⟨Pi.single j 1, ?_⟩
   change (Lagrange.interpolate I x _).eval (x j) - (Pi.single j (1:F) : Fin q → F) j ≠ 0
-  rw [interpolate_spike, if_neg hj]
+  rw [interpolate_spike, ite_eq_right hj]
   simp
 
 private theorem pair_form_nonzero {q : ℕ} (x : Fin q → F) (hx : Function.Injective x)
@@ -89,7 +93,7 @@ private theorem pair_form_nonzero {q : ℕ} (x : Fin q → F) (hx : Function.Inj
   obtain ⟨i,hi,hi'⟩ := Finset.not_subset.mp hsub
   refine ⟨Pi.single i 1, ?_⟩
   change (Lagrange.interpolate I x _).eval (x j) - (Lagrange.interpolate I' x _).eval (x j) ≠ 0
-  rw [interpolate_spike,interpolate_spike,if_pos hi,if_neg hi',Polynomial.eval_zero,sub_zero]
+  rw [interpolate_spike,interpolate_spike,ite_eq_left hi,ite_eq_right hi',Polynomial.eval_zero,sub_zero]
   exact basis_eval_ne_zero x hx hj
 
 /-- Simultaneously, every interpolant uses fresh labels off its defining

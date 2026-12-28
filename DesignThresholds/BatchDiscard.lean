@@ -1,5 +1,9 @@
-import DesignThresholds.DiscardCharges
-import DesignThresholds.AbsorberRepair
+module
+
+public import DesignThresholds.DiscardCharges
+public import DesignThresholds.AbsorberRepair
+
+@[expose] public section
 
 /-! Batch discards and replacement costs for concrete ordinary template records. -/
 noncomputable section

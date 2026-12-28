@@ -1,8 +1,12 @@
-import DesignThresholds.PlacementBounds
-import DesignThresholds.Isolation
-import DesignThresholds.OrdinaryRecords
-import Mathlib.Data.Finset.Sum
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import DesignThresholds.PlacementBounds
+public import DesignThresholds.Isolation
+public import DesignThresholds.OrdinaryRecords
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Data.Nat.Choose.Bounds
+
+@[expose] public section
 
 /-! Old-source loads for the ordinary filling, face-copy and rooted-absorber stages of §4. -/
 noncomputable section

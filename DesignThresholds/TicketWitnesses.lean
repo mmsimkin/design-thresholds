@@ -1,4 +1,8 @@
-import DesignThresholds.TicketBudget
+module
+
+public import DesignThresholds.TicketBudget
+
+@[expose] public section
 
 /-! Witness provenance in a full physical bundle array. All previously
 successful witness records survive cancellations, with their original arms. -/
@@ -43,7 +47,7 @@ theorem recorded_run (L j : ℕ) (st : State) (u : Site n → ℕ)
       obtain ⟨c,choice⟩ := Option.isSome_iff_exists.mp chosen
       let won := ArmLists.winner u ((D).options st) ((D).code st) L F
       have step : next.1 = P.update large pos small scale st F won := by
-        dsimp only [next,A,ArmLists.Installation.exposure]; rw [if_pos live]; rfl
+        dsimp only [next,A,ArmLists.Installation.exposure]; rw [ite_eq_left live]; rfl
       rw [step]
       intro i hi z w mem
       have update := P.update_log large pos small scale choice F won
@@ -66,7 +70,7 @@ theorem recorded_run (L j : ℕ) (st : State) (u : Site n → ℕ)
       · have ne : i ≠ c.id := fun eq => c.fresh (eq ▸ old)
         rw [Register.old_witness _ _ _ ne] at mem
         exact initial i old z w mem
-    · have eq : next=(st,u) := by dsimp only [next,A,ArmLists.Installation.exposure]; rw [if_neg live]
+    · have eq : next=(st,u) := by dsimp only [next,A,ArmLists.Installation.exposure]; rw [ite_eq_right live]
       rw [eq]
       exact initial
 

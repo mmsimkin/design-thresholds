@@ -1,5 +1,9 @@
-import DesignThresholds.PartitePrecoverSupport
-import DesignThresholds.PartitePivotUniform
+module
+
+public import DesignThresholds.PartitePrecoverSupport
+public import DesignThresholds.PartitePivotUniform
+
+@[expose] public section
 
 /-! The ordered partite precover on its actual exposed Bernoulli coordinates. -/
 noncomputable section
@@ -31,7 +35,7 @@ def pick (x : Transcript q n) (S : Row q n) (H : Finset (Row q n)) :=
 theorem pick_spec {x : Transcript q n} {S H} (ok : D.success x S H) :
     D.pick x S H⊆H ∧ Batch (x.restrictions D) D.O r lam γ (residual (x.restrictions D) D.initial)
       D.marked S (D.pick x S H) := by
-  rw [pick,dif_pos ok]
+  rw [pick,dite_eq_left ok]
   exact ok.choose_spec
 
 def trial : PivotTrial (Row q n) (Row q n) (Transcript q n) where
@@ -85,7 +89,7 @@ theorem conditional {a ψ C p : ℝ} (hr : 1≤r) (rq : r<q) (np : 0<n) (hg : 0<
     have clean := D.member_clean run.previous pivot no
     let stage := run.stage hr rq.le np hg unit small tiny large
     have positive (h : S∈D.marked) : 0<residual (x.restrictions D) D.initial S := by
-      rw [run.marks h,if_neg no]
+      rw [run.marks h,ite_eq_right no]
       exact D.positiveMarked S h
     refine ⟨?_,?_⟩
     · rw [D.actual_pool x pivot]
@@ -170,7 +174,7 @@ theorem pivot_failures {q n r : ℕ} {E S : Type*} [DecidableEq E] (hn : 1≤n)
     have cap : (F.card:ℝ)≤(2:ℝ)^q*(n:ℝ)^j := by exact_mod_cast size'
     apply (mul_le_mul_of_nonneg_right cap (mul_nonneg hc (Real.exp_pos _).le)).trans_eq
     rw [show -(d+(j:ℝ))*Real.log n= -d*Real.log n - (j:ℝ)*Real.log n by ring,
-      Real.exp_sub,Real.exp_nat_mul,Real.exp_log pos]
+      Real.exp_sub,Real.exp_natCast_mul,Real.exp_log pos]
     field_simp
   apply total.trans (le_trans (sum_le_sum (fun j _ => each j)) ?_)
   simp [mul_assoc]

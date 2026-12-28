@@ -1,4 +1,5 @@
 module
+-- Modified for Lean 4.37.1: give the non-containment proof explicitly when reducing the conditional.
 -- Local port for DesignThresholds. Upstream source and modifications are recorded in PROVENANCE.md and FILES.tsv.
 public import RefinedAbsorption.HyperPlan.Stage
 public import RefinedAbsorption.OddGrid.PlanDecomp
@@ -227,9 +228,8 @@ lemma plan_stResR (hok : PlanOKR q r L sp X) {t : ℕ} (ht : t < sp.length)
     · simp [pwR, hSe]
     · intro e' he'' hne
       simp only [pwR]
-      rw [if_neg]
-      intro hS'
-      exact hne (hlone e' (by rw [← outs_inpR (K := K) q r t]; exact he'') hS')
+      exact if_neg (show ¬ S ⊆ e' from fun hS' =>
+        hne (hlone e' (by rw [← outs_inpR (K := K) q r t]; exact he'') hS'))
     · intro h; exact absurd he h
   rwa [hcl] at h1
 

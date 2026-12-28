@@ -1,5 +1,9 @@
-import DesignThresholds.Shared.EntropyJensen
-import DesignThresholds.Shared.EntropyAverage
+module
+
+public import DesignThresholds.Shared.EntropyJensen
+public import DesignThresholds.Shared.EntropyAverage
+
+@[expose] public section
 
 /-! Finite priority-grid entropy bound with the exceptional-candidate contribution
 normalized by the exact number of priority assignments, slots and matchings. -/

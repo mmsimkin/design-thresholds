@@ -1,4 +1,8 @@
-import DesignThresholds.SignedProjection
+module
+
+public import DesignThresholds.SignedProjection
+
+@[expose] public section
 
 /-! Elimination on old vertex subsets for ordinary integer fillings in §4. -/
 namespace DesignThresholds.Template.Signed
@@ -103,12 +107,12 @@ private theorem lift_off (O W C : Finset V) (a : ℕ) (z : Weights V)
   apply Finset.sum_eq_zero
   intro B hB
   have inkl : T ∩ O ⊆ B ∩ O := Finset.inter_subset_inter_right (Finset.mem_filter.mp hB).2
-  exact if_neg (fun eq : B ∩ O = C => off (eq ▸ inkl))
+  exact ite_eq_right (fun eq : B ∩ O = C => off (eq ▸ inkl))
 
 private theorem lift_fiber (O W C J : Finset V) (a : ℕ) (z : Weights V) (dis : Disjoint O W)
     (hc : C ⊆ O) (hj : J ⊆ W) (ca : C.card ≤ a) :
     project (O ∪ W) a (lift O C z) (C ∪ J) = project W (a-C.card) z J := by
-  rw [project_fiber O W C J a (lift O C z) dis hc hj ca (fun T _ big => if_neg (Finset.ssubset_iff_subset_ne.mp big).2.symm)]
+  rw [project_fiber O W C J a (lift O C z) dis hc hj ca (fun T _ big => ite_eq_right (Finset.ssubset_iff_subset_ne.mp big).2.symm)]
   apply Finset.sum_congr rfl
   intro K hK
   have hk := (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hK).1).1
@@ -209,10 +213,10 @@ theorem project_extend (O U : Finset V) (inc : O ⊆ U) (k : ℕ) (x : Weights V
   have zero (T : Finset V) (ht : T ∈ star (U.powersetCard k) I) (notOld : T ∉ star (O.powersetCard k) I) :
       extend O x T = 0 := by
     obtain ⟨r,sub⟩ := Finset.mem_filter.mp ht
-    exact if_neg fun ho => notOld (Finset.mem_filter.mpr ⟨Finset.mem_powersetCard.mpr
+    exact ite_eq_right fun ho => notOld (Finset.mem_filter.mpr ⟨Finset.mem_powersetCard.mpr
       ⟨ho,(Finset.mem_powersetCard.mp r).2⟩,sub⟩)
   exact (Finset.sum_subset sub zero).symm.trans (Finset.sum_congr rfl fun T ht =>
-    if_pos (Finset.mem_powersetCard.mp (Finset.mem_filter.mp ht).1).1)
+    ite_eq_left (Finset.mem_powersetCard.mp (Finset.mem_filter.mp ht).1).1)
 
 theorem divisible_extend {O U : Finset V} (inc : O ⊆ U) {a b : ℕ} {x : Weights V} (div : Divisible O a b x) :
     Divisible U a b (extend O x) := by
@@ -250,7 +254,7 @@ theorem old_filling_at (O W : Finset V) (dis : Disjoint O W) {a b : ℕ} (ab : b
     by_cases ho : T ⊆ O
     · refine (mem _).mpr ⟨T,Finset.mem_powersetCard.mpr ⟨ho,(Finset.mem_powersetCard.mp hT).2⟩,
         ?_,Finset.inter_subset_left⟩
-      simpa only [extend,if_pos ho] using nz
+      simpa only [extend,ite_eq_left ho] using nz
     · simp [extend,ho] at nz
   obtain ⟨blocks,eq,restr⟩ := eliminate O W dis ab todo (fun C hC => wilson C.card (size C hC).2) down size (extend O x)
     (divisible_extend Finset.subset_union_left div) supp

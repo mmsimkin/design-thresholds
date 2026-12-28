@@ -1,4 +1,8 @@
-import DesignThresholds.OrderedExtensions
+module
+
+public import DesignThresholds.OrderedExtensions
+
+@[expose] public section
 
 /-! Good full-demand faces and physical extension records for §6. -/
 noncomputable section
